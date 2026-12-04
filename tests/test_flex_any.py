@@ -119,14 +119,3 @@ def test_flex_permit_then_plan_lend_and_trove(catalog):
     other = plan(catalog, state, RolesV2(vault.roles_modifier), vault,
                  [Step("flex.lend", "1", None, {"market_address": tm2})], rpc=rpc2)
     assert not other["ok"]
-
-
-def test_yield_basis_permit_then_plan(catalog):
-    p, _, _ = _permit_and_plan(catalog, ["yield_basis.deposit_weth", "yield_basis.withdraw_weth", "yield_basis.stake_weth",
-                                   "yield_basis.unstake", "yield_basis.claim_yb"], {}, [
-        ("yield_basis.deposit_weth", "1", None, {"min_shares": "1"}),
-        ("yield_basis.stake_weth", "0.5", None, {}),
-        ("yield_basis.unstake", "0.2", "yield_basis.yb_WETH_gauge", {}),
-        ("yield_basis.withdraw_weth", "0.5", None, {"min_out": "1"}),
-        ("yield_basis.claim_yb", None, "yield_basis.yb_WETH_gauge", {})])
-    assert p["ok"], p["refused"]

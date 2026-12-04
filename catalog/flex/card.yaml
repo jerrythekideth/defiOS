@@ -91,6 +91,9 @@ notes: >
   works but costs gas; the app's DebtInFrontHelper gives better ones). Unendorsed markets
   (market_status 2) fail the lookup, exits included: if DADDY unendorses a market the Vault is in,
   the exit needs a card update (a per-market record) before it can be planned.
+  Example: the siUSD -> USDC market is TroveManager 0x0D50e97b521D62E1509Ca408ADE621658c367bed
+  (market_status 1 and Lender 0xd3E15f39A381620c1400cEBd06CF92AD100E0071 names it back, checked
+  2026-12-03): --param market_address=0x0D50e97b521D62E1509Ca408ADE621658c367bed.
 
 actions:
   lend:

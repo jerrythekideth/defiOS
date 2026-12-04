@@ -658,28 +658,18 @@ each `--param` name must be given as `--param name=value`.
 | `wrap` | ETH |  |  | ETH -> WETH |
 | `unwrap` | WETH |  |  | WETH -> ETH (ETH lands on the caller, i.e. the Avatar) |
 
-## yield_basis: Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)
+## yieldbasis: Yield Basis (WETH market 10, gauge, YB rewards)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
-| `deposit_weth` | WETH |  | min_shares | WETH -> yb-WETH (via LTDepositZap), credited to the Vault |
-| `deposit_stake_weth` | WETH |  | min_shares | WETH -> yb-WETH staked in its gauge (via LTDepositZap), credited to the Vault |
-| `withdraw_weth` | yb_WETH |  | min_out | yb-WETH -> WETH, paid to the Vault |
-| `stake_weth` | yb_WETH |  |  | yb-WETH -> its gauge (earn YB) |
-| `deposit_wbtc` | WBTC |  | min_shares | WBTC -> yb-WBTC (via LTDepositZap), credited to the Vault |
-| `deposit_stake_wbtc` | WBTC |  | min_shares | WBTC -> yb-WBTC staked in its gauge (via LTDepositZap), credited to the Vault |
-| `withdraw_wbtc` | yb_WBTC |  | min_out | yb-WBTC -> WBTC, paid to the Vault |
-| `stake_wbtc` | yb_WBTC |  |  | yb-WBTC -> its gauge (earn YB) |
-| `deposit_cbbtc` | cbBTC |  | min_shares | cbBTC -> yb-cbBTC (via LTDepositZap), credited to the Vault |
-| `deposit_stake_cbbtc` | cbBTC |  | min_shares | cbBTC -> yb-cbBTC staked in its gauge (via LTDepositZap), credited to the Vault |
-| `withdraw_cbbtc` | yb_cbBTC |  | min_out | yb-cbBTC -> cbBTC, paid to the Vault |
-| `stake_cbbtc` | yb_cbBTC |  |  | yb-cbBTC -> its gauge (earn YB) |
-| `deposit_tbtc` | tBTC |  | min_shares | tBTC -> yb-tBTC (via LTDepositZap), credited to the Vault |
-| `deposit_stake_tbtc` | tBTC |  | min_shares | tBTC -> yb-tBTC staked in its gauge (via LTDepositZap), credited to the Vault |
-| `withdraw_tbtc` | yb_tBTC |  | min_out | yb-tBTC -> tBTC, paid to the Vault |
-| `stake_tbtc` | yb_tBTC |  |  | yb-tBTC -> its gauge (earn YB) |
-| `unstake` |  | yb_WETH_gauge, yb_WBTC_gauge, yb_cbBTC_gauge, yb_tBTC_gauge |  | gauge shares -> yb-X LT, back to the Vault |
-| `claim_yb` |  | yb_WETH_gauge, yb_WBTC_gauge, yb_cbBTC_gauge, yb_tBTC_gauge |  | YB emissions of one gauge -> the Vault |
+| `deposit` | WETH |  | min_shares | WETH -> yb-WETH (market 10) for the Vault, debt computed onchain by the deposit zap |
+| `deposit_and_stake` | WETH |  | min_shares | WETH -> yb-WETH -> staked in the yb-WETH gauge for the Vault (earns YB, gives up part of the fees) |
+| `stake` | ybWETH |  |  | yb-WETH -> yb-WETH gauge for the Vault |
+| `unstake` | ybWETH_gauge |  |  | yb-WETH gauge shares -> yb-WETH back to the Vault |
+| `withdraw` | ybWETH |  | min_assets | yb-WETH -> WETH to the Vault (unstaked shares only) |
+| `emergency_withdraw` | ybWETH |  |  | yb-WETH -> WETH + crvUSD to the Vault, no oracle math (works while the market is killed) |
+| `emergency_withdraw_repay` | ybWETH |  | crvusd_in | yb-WETH -> WETH to the Vault, the Vault pays in the crvUSD the debt share needs |
+| `claim` |  |  |  | YB emissions of the yb-WETH gauge -> the Vault |
 
 ## yo: Yo (yoETH, yoUSD)
 

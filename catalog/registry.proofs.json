@@ -63,7 +63,12 @@
   "code": true,
   "proofs": [
    {
-    "id": "yb_WETH_gauge.YB() == $self",
+    "id": "ybWETH_gauge.YB() == $self",
+    "ok": true,
+    "got": "0x01791F726B4103694969820be083196cC7c045fF"
+   },
+   {
+    "id": "GaugeController.TOKEN() == $self",
     "ok": true,
     "got": "0x01791F726B4103694969820be083196cC7c045fF"
    }
@@ -696,6 +701,21 @@
   "name": "Aave Ethereum STG",
   "symbol": "aEthSTG"
  },
+ "1:0x1be14811a3a06f6af4fa64310a636e1df04c1c21": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "Factory.gauge_controller() == $self",
+    "ok": true,
+    "got": "0x1Be14811A3a06F6aF4fA64310a636e1Df04c1c21"
+   },
+   {
+    "id": "ybWETH_gauge.GC() == $self",
+    "ok": true,
+    "got": "0x1Be14811A3a06F6aF4fA64310a636e1Df04c1c21"
+   }
+  ]
+ },
  "1:0x1c0e06a0b1a4c160c17545ff2a951bfca57c0002": {
   "code": true,
   "proofs": [
@@ -1061,14 +1081,24 @@
   "code": true,
   "proofs": [
    {
-    "id": "factory.markets(10).lt == $self",
+    "id": "$self.admin() == Factory",
     "ok": true,
-    "got": "0x2B9c9f3BdcEb5d8E36a4704F08a78Fca53343cEa"
+    "got": "0x370a449FeBb9411c95bf897021377fe0B7D100c0"
+   },
+   {
+    "id": "$self.staker() == ybWETH_gauge",
+    "ok": true,
+    "got": "0xd829456FD63Ada7DE0657714A3A7A26DE403E3D8"
    },
    {
     "id": "$self.ASSET_TOKEN() == weth.WETH",
     "ok": true,
     "got": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+   },
+   {
+    "id": "$self.STABLECOIN() == stablecoins.crvUSD",
+    "ok": true,
+    "got": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E"
    }
   ],
   "name": "Yield Basis liquidity for WETH",
@@ -1432,9 +1462,19 @@
   "code": true,
   "proofs": [
    {
-    "id": "yb_WETH.admin() == $self",
+    "id": "ybWETH.admin() == $self",
     "ok": true,
     "got": "0x370a449FeBb9411c95bf897021377fe0B7D100c0"
+   },
+   {
+    "id": "$self.gauge_controller() == GaugeController",
+    "ok": true,
+    "got": "0x1Be14811A3a06F6aF4fA64310a636e1Df04c1c21"
+   },
+   {
+    "id": "$self.STABLECOIN() == stablecoins.crvUSD",
+    "ok": true,
+    "got": "0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E"
    }
   ]
  },
@@ -1856,6 +1896,16 @@
   ],
   "implementation": "0x83b7Ce402A0E756E901C4A9d1cAfa27cA9572afC",
   "admin": "0xD3cF979e676265e4f6379749DECe4708B9A22476"
+ },
+ "1:0x467947ee34af926cf1dcac093870f613c96b1e0c": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "Factory.emergency_admin() == $self",
+    "ok": true,
+    "got": "0x467947EE34aF926cF1DCac093870f613C96B1E0c"
+   }
+  ]
  },
  "1:0x4691c475be804fa85f91c2d6d0adf03114de3093": {
   "code": true,
@@ -2692,6 +2742,16 @@
   "name": "Aave Ethereum PT_sUSDE_25SEP2025",
   "symbol": "aEthPT_sUSDE_25SEP2025"
  },
+ "1:0x5f8d24f33cc5a1d5d1bf012261e6a2214c92233c": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "ybWETH.amm() == $self",
+    "ok": true,
+    "got": "0x5f8D24F33Cc5a1D5D1bf012261E6A2214C92233c"
+   }
+  ]
+ },
  "1:0x5f9190496e0dfc831c3bd307978de4a245e2f5cd": {
   "code": true,
   "proofs": [
@@ -2762,23 +2822,6 @@
   ],
   "implementation": "0xFF42Ce30054dcE7dc7C1282a9a497aa58eaBCe99"
  },
- "1:0x651d4b8168488fa163d85304662e8278d4c55baa": {
-  "code": true,
-  "proofs": [
-   {
-    "id": "factory.markets(7).lt == $self",
-    "ok": true,
-    "got": "0x651D4b8168488FA163D85304662E8278d4c55BAa"
-   },
-   {
-    "id": "$self.ASSET_TOKEN() == tokens.WBTC",
-    "ok": true,
-    "got": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
-   }
-  ],
-  "name": "Yield Basis liquidity for WBTC",
-  "symbol": "yb-WBTC"
- },
  "1:0x655568bdd6168325ec7e58bf39b21a856f906dc2": {
   "code": true,
   "proofs": [
@@ -2791,6 +2834,28 @@
   "implementation": "0xb27C52c7f84819e3157993489741cB60786aE330",
   "name": "Aave Ethereum Variable Debt STG",
   "symbol": "variableDebtEthSTG"
+ },
+ "1:0x656341ef90b622c6634e0573772ffb7f3669b9f3": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "ybWETH.CRYPTOPOOL() == $self",
+    "ok": true,
+    "got": "0x656341Ef90b622c6634e0573772FfB7f3669b9f3"
+   },
+   {
+    "id": "$self.coins(1) == weth.WETH",
+    "ok": true,
+    "got": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+   },
+   {
+    "id": "$self.POLICY() == ybWETH_policy",
+    "ok": true,
+    "got": "0xC4561F25034Bc70CED5f034E863dD150f2bA763a"
+   }
+  ],
+  "name": "Yield Basis WETH",
+  "symbol": "YB-WETH"
  },
  "1:0x657e8c867d8b37dcc18fa4caead9c45eb088c642": {
   "code": true,
@@ -3164,23 +3229,6 @@
   "name": "Aave Ethereum 1INCH",
   "symbol": "aEth1INCH"
  },
- "1:0x722fc3640ba007c3e9867ccdb0dca59f2e2f29f9": {
-  "code": true,
-  "proofs": [
-   {
-    "id": "factory.markets(8).lt == $self",
-    "ok": true,
-    "got": "0x722FC3640BA007C3E9867CCdB0dCa59F2e2F29F9"
-   },
-   {
-    "id": "$self.ASSET_TOKEN() == tokens.cbBTC",
-    "ok": true,
-    "got": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
-   }
-  ],
-  "name": "Yield Basis liquidity for cbBTC",
-  "symbol": "yb-cbBTC"
- },
  "1:0x72a19342e8f1838460ebfccef09f6585e32db86e": {
   "code": true,
   "proofs": [
@@ -3297,23 +3345,6 @@
   "implementation": "0x86C71796CcDB31c3997F8Ec5C2E3dB3e9e40b985",
   "name": "Spark Variable Debt tBTC",
   "symbol": "variableDebttBTC"
- },
- "1:0x771f7290428d830ecd41e980745c327e507823ec": {
-  "code": true,
-  "proofs": [
-   {
-    "id": "factory.markets(9).lt == $self",
-    "ok": true,
-    "got": "0x771F7290428d830ECd41E980745c327e507823Ec"
-   },
-   {
-    "id": "$self.ASSET_TOKEN() == tokens.tBTC",
-    "ok": true,
-    "got": "0x18084fbA666a33d37592fA2633fD49a74DD93a88"
-   }
-  ],
-  "name": "Yield Basis liquidity for tBTC",
-  "symbol": "yb-tBTC"
  },
  "1:0x779224df1c756b4edd899854f32a53e8c2b2ce5d": {
   "code": true,
@@ -4221,6 +4252,12 @@
   "code": true,
   "proofs": []
  },
+ "1:0x931d40dd07b25b91932b481b63631ea86d236e09": {
+  "code": true,
+  "proofs": [],
+  "name": "Yield Basis liquidity for WETH",
+  "symbol": "yb-WETH"
+ },
  "1:0x9355032d747f1e08f8720cd01950e652ee15cdb7": {
   "code": true,
   "proofs": [
@@ -4832,23 +4869,6 @@
   "name": "Aave Ethereum mUSD",
   "symbol": "aEthmUSD"
  },
- "1:0xaa0b1d265f23972eafb7d088e963bd31403a58f5": {
-  "code": true,
-  "proofs": [
-   {
-    "id": "factory.markets(7).staker == $self",
-    "ok": true,
-    "got": "0xAa0b1d265F23972eafB7d088e963BD31403A58F5"
-   },
-   {
-    "id": "$self.asset() == yb_WBTC",
-    "ok": true,
-    "got": "0x651D4b8168488FA163D85304662E8278d4c55BAa"
-   }
-  ],
-  "name": "YB Gauge: yb-WBTC",
-  "symbol": "g(yb-WBTC)"
- },
  "1:0xaa0c3f5f7dfd688c6e646f66cd2a6b66acdbe434": {
   "code": true,
   "proofs": [
@@ -5048,6 +5068,10 @@
   "implementation": "0xb27C52c7f84819e3157993489741cB60786aE330",
   "name": "Aave Ethereum Variable Debt rETH",
   "symbol": "variableDebtEthrETH"
+ },
+ "1:0xaea95d551154443e73565be724d59d63d72f8a7d": {
+  "code": true,
+  "proofs": []
  },
  "1:0xaeec321a209964aabfff539807ae882917e7b4db": {
   "code": true,
@@ -5819,6 +5843,21 @@
   "name": "Compound USDC",
   "symbol": "cUSDCv3"
  },
+ "1:0xc4561f25034bc70ced5f034e863dd150f2ba763a": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "ybWETH_pool.POLICY() == $self",
+    "ok": true,
+    "got": "0xC4561F25034Bc70CED5f034E863dD150f2bA763a"
+   },
+   {
+    "id": "$self.POOL() == ybWETH_pool",
+    "ok": true,
+    "got": "0x656341Ef90b622c6634e0573772FfB7f3669b9f3"
+   }
+  ]
+ },
  "1:0xc528f0c91cfae4fd86a68f6dfd4d7284707bec68": {
   "code": true,
   "proofs": [
@@ -6001,6 +6040,10 @@
   "implementation": "0xadC45Df3cf1584624C97338BEF33363BF5b97AdA",
   "name": "Aave Ethereum FBTC",
   "symbol": "aEthFBTC"
+ },
+ "1:0xcd0074f0ec6319b288b76103d2ba89768a4476fe": {
+  "code": true,
+  "proofs": []
  },
  "1:0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee": {
   "code": true,
@@ -6271,6 +6314,10 @@
   "name": "Curve DAO Token",
   "symbol": "CRV"
  },
+ "1:0xd5b450fdd5af5341436fc37a46bbec39ca8f92cb": {
+  "code": true,
+  "proofs": []
+ },
  "1:0xd5c3e3b566a42a6110513ac7670c1a86d76e13e6": {
   "code": true,
   "proofs": [
@@ -6305,14 +6352,19 @@
   "code": true,
   "proofs": [
    {
-    "id": "factory.markets(10).staker == $self",
-    "ok": true,
-    "got": "0xd829456FD63Ada7DE0657714A3A7A26DE403E3D8"
-   },
-   {
-    "id": "$self.asset() == yb_WETH",
+    "id": "$self.asset() == ybWETH",
     "ok": true,
     "got": "0x2B9c9f3BdcEb5d8E36a4704F08a78Fca53343cEa"
+   },
+   {
+    "id": "$self.FACTORY() == Factory",
+    "ok": true,
+    "got": "0x370a449FeBb9411c95bf897021377fe0B7D100c0"
+   },
+   {
+    "id": "$self.YB() == YB",
+    "ok": true,
+    "got": "0x01791F726B4103694969820be083196cC7c045fF"
    }
   ],
   "name": "YB Gauge: yb-WETH",
@@ -6611,6 +6663,12 @@
   "name": "Aave Ethereum Lido Variable Debt wstETH",
   "symbol": "variableDebtEthLidowstETH"
  },
+ "1:0xe4e656b5215a82009969219b1babb7c0757a3315": {
+  "code": true,
+  "proofs": [],
+  "name": "YB Gauge: yb-WETH",
+  "symbol": "g(yb-WETH)"
+ },
  "1:0xe5aec7d0e795456f90cebefba56470f0e5dfc075": {
   "code": true,
   "proofs": [
@@ -6665,22 +6723,9 @@
   "name": "Aave Ethereum Lido Variable Debt tETH",
   "symbol": "variableDebtEthLidotETH"
  },
- "1:0xe83d888fe3213dd3471de0bc1957e0f94f038483": {
+ "1:0xe862bc39b8d5f12d8c4117d3e2d493dc20051ec6": {
   "code": true,
-  "proofs": [
-   {
-    "id": "factory.markets(9).staker == $self",
-    "ok": true,
-    "got": "0xe83D888FE3213DD3471DE0bC1957E0f94F038483"
-   },
-   {
-    "id": "$self.asset() == yb_tBTC",
-    "ok": true,
-    "got": "0x771F7290428d830ECd41E980745c327e507823Ec"
-   }
-  ],
-  "name": "YB Gauge: yb-tBTC",
-  "symbol": "g(yb-tBTC)"
+  "proofs": []
  },
  "1:0xe95a203b1a91a908f9b9ce46459d101078c2c3cb": {
   "code": true,
@@ -7049,23 +7094,6 @@
     "got": "0xf8182E5827c06a47A985eC565A3bcd56437a97bE"
    }
   ]
- },
- "1:0xf8764cbcdb15a9e4c7ca1b0b8a578d9ebeec1b6f": {
-  "code": true,
-  "proofs": [
-   {
-    "id": "factory.markets(8).staker == $self",
-    "ok": true,
-    "got": "0xF8764cBcdb15a9E4c7CA1b0b8a578d9ebEEC1b6f"
-   },
-   {
-    "id": "$self.asset() == yb_cbBTC",
-    "ok": true,
-    "got": "0x722FC3640BA007C3E9867CCdB0dCa59F2e2F29F9"
-   }
-  ],
-  "name": "YB Gauge: yb-cbBTC",
-  "symbol": "g(yb-cbBTC)"
  },
  "1:0xf939e0a03fb07f59a73314e73794be0e57ac1b4e": {
   "code": true,

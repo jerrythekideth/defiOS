@@ -887,32 +887,22 @@
     "wrap"
    ]
   },
-  "yield_basis": {
-   "name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
+  "yieldbasis": {
+   "name": "Yield Basis (WETH market 10, gauge, YB rewards)",
    "status": "draft",
    "reviewed": false,
    "chains": [
     1
    ],
    "actions": [
-    "claim_yb",
-    "deposit_cbbtc",
-    "deposit_stake_cbbtc",
-    "deposit_stake_tbtc",
-    "deposit_stake_wbtc",
-    "deposit_stake_weth",
-    "deposit_tbtc",
-    "deposit_wbtc",
-    "deposit_weth",
-    "stake_cbbtc",
-    "stake_tbtc",
-    "stake_wbtc",
-    "stake_weth",
+    "claim",
+    "deposit",
+    "deposit_and_stake",
+    "emergency_withdraw",
+    "emergency_withdraw_repay",
+    "stake",
     "unstake",
-    "withdraw_cbbtc",
-    "withdraw_tbtc",
-    "withdraw_wbtc",
-    "withdraw_weth"
+    "withdraw"
    ]
   },
   "yo": {
@@ -1112,16 +1102,16 @@
    {
     "chain_id": 1,
     "address": "0x01791F726B4103694969820be083196cC7c045fF",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
     "name": "YB",
     "title": "Yield Basis",
-    "ref": "yield_basis.YB",
+    "ref": "yieldbasis.YB",
     "category": "governance",
     "kind": "erc20",
     "eoa": false,
     "aliases": [
-     "YB",
+     "yb",
      "yield basis token"
     ],
     "status": "verified",
@@ -1130,12 +1120,16 @@
     ],
     "card_reviewed": false,
     "sources": [
-     "card: catalog/yield_basis/card.yaml",
+     "card: catalog/yieldbasis/card.yaml",
      "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
     ],
     "proofs": [
      {
-      "id": "yb_WETH_gauge.YB() == $self",
+      "id": "ybWETH_gauge.YB() == $self",
+      "ok": true
+     },
+     {
+      "id": "GaugeController.TOKEN() == $self",
       "ok": true
      }
     ],
@@ -1143,7 +1137,8 @@
     "onchain": {
      "name": "Yield Basis",
      "symbol": "YB"
-    }
+    },
+    "note": "gauge emissions token; the only reward token of the yb-WETH gauge"
    }
   ],
   "1:0x018008bfb33d285247a21d44e50697654f754e63": [
@@ -2970,6 +2965,45 @@
     }
    }
   ],
+  "1:0x1be14811a3a06f6af4fa64310a636e1df04c1c21": [
+   {
+    "chain_id": 1,
+    "address": "0x1Be14811A3a06F6aF4fA64310a636e1Df04c1c21",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "GaugeController",
+    "title": null,
+    "ref": "yieldbasis.GaugeController",
+    "category": "config",
+    "kind": "yb_gauge_controller",
+    "eoa": false,
+    "aliases": [
+     "yb gauge controller"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: card, docs"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [
+     {
+      "id": "Factory.gauge_controller() == $self",
+      "ok": true
+     },
+     {
+      "id": "ybWETH_gauge.GC() == $self",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "gauge voting and YB emissions; distributor of YB to each gauge"
+   }
+  ],
   "1:0x1c0e06a0b1a4c160c17545ff2a951bfca57c0002": [
    {
     "chain_id": 1,
@@ -3994,34 +4028,46 @@
    {
     "chain_id": 1,
     "address": "0x2B9c9f3BdcEb5d8E36a4704F08a78Fca53343cEa",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_WETH",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH",
     "title": "Yield Basis liquidity for WETH",
-    "ref": "yield_basis.yb_WETH",
+    "ref": "yieldbasis.ybWETH",
     "category": "vault",
-    "kind": "yieldbasis_lt",
+    "kind": "yb_lt",
     "eoa": false,
     "aliases": [
      "yb-WETH",
-     "yield basis WETH"
+     "yb weth",
+     "yieldbasis weth",
+     "yield basis weth",
+     "yb-LP WETH"
     ],
     "status": "verified",
     "why": [
-     "independent sources: card, docs"
+     "independent sources: card, docs, explorer"
     ],
     "card_reviewed": false,
     "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+     "card: catalog/yieldbasis/card.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses",
+     "explorer: https://eth.blockscout.com/address/0x2B9c9f3BdcEb5d8E36a4704F08a78Fca53343cEa?tab=contract"
     ],
     "proofs": [
      {
-      "id": "factory.markets(10).lt == $self",
+      "id": "$self.admin() == Factory",
+      "ok": true
+     },
+     {
+      "id": "$self.staker() == ybWETH_gauge",
       "ok": true
      },
      {
       "id": "$self.ASSET_TOKEN() == weth.WETH",
+      "ok": true
+     },
+     {
+      "id": "$self.STABLECOIN() == stablecoins.crvUSD",
       "ok": true
      }
     ],
@@ -4030,7 +4076,7 @@
      "name": "Yield Basis liquidity for WETH",
      "symbol": "yb-WETH"
     },
-    "note": "Factory market 10: 2x-leveraged WETH/crvUSD Curve LP; the Vault only ever holds WETH and yb-WETH"
+    "note": "market 10. LT share token, not ERC-4626. deposit takes a caller-chosen crvUSD debt (see NOTES.md); withdraw / emergency_withdraw are called here directly"
    }
   ],
   "1:0x2c2163f120cf58631368981bc16e90190bc6c644": [
@@ -5051,37 +5097,44 @@
    {
     "chain_id": 1,
     "address": "0x370a449FeBb9411c95bf897021377fe0B7D100c0",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "factory",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "Factory",
     "title": null,
-    "ref": "yield_basis.factory",
+    "ref": "yieldbasis.Factory",
     "category": "config",
-    "kind": "yieldbasis_factory",
+    "kind": "yb_factory",
     "eoa": false,
     "aliases": [
-     "yield basis factory",
+     "yieldbasis factory",
      "yb factory"
     ],
     "status": "verified",
     "why": [
-     "independent sources: card, docs, explorer"
+     "independent sources: card, docs"
     ],
     "card_reviewed": false,
     "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses",
-     "explorer: https://eth.blockscout.com/address/0x370a449FeBb9411c95bf897021377fe0B7D100c0"
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
     ],
     "proofs": [
      {
-      "id": "yb_WETH.admin() == $self",
+      "id": "ybWETH.admin() == $self",
+      "ok": true
+     },
+     {
+      "id": "$self.gauge_controller() == GaugeController",
+      "ok": true
+     },
+     {
+      "id": "$self.STABLECOIN() == stablecoins.crvUSD",
       "ok": true
      }
     ],
     "proxy": {},
     "onchain": {},
-    "note": "market registry: market_count(), markets(i); admin of every LT"
+    "note": "market registry: markets(i) -> (asset_token, cryptopool, amm, lt, price_oracle, virtual_pool, staker); market_count() = 11 on 2026-11-04"
    }
   ],
   "1:0x377c3bd93f2a2984e1e7be6a5c22c525ed4a4815": [
@@ -6261,6 +6314,42 @@
     },
     "onchain": {},
     "note": "Aave DAO treasury; receives the v3 reserve factor"
+   }
+  ],
+  "1:0x467947ee34af926cf1dcac093870f613c96b1e0c": [
+   {
+    "chain_id": 1,
+    "address": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "emergency_admin",
+    "title": null,
+    "ref": "yieldbasis.emergency_admin",
+    "category": "multisig",
+    "kind": "safe",
+    "eoa": false,
+    "aliases": [
+     "curve emergency dao",
+     "yb emergency admin"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: card, docs"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [
+     {
+      "id": "Factory.emergency_admin() == $self",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "Curve Emergency DAO Safe: can kill / revive a market, and then emergency_withdraw for holders (to the holder only)"
    }
   ],
   "1:0x4691c475be804fa85f91c2d6d0adf03114de3093": [
@@ -8630,6 +8719,41 @@
     }
    }
   ],
+  "1:0x5f8d24f33cc5a1d5d1bf012261e6a2214c92233c": [
+   {
+    "chain_id": 1,
+    "address": "0x5f8D24F33Cc5a1D5D1bf012261E6A2214C92233c",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_levamm",
+    "title": null,
+    "ref": "yieldbasis.ybWETH_levamm",
+    "category": "market",
+    "kind": "yb_levamm",
+    "eoa": false,
+    "aliases": [
+     "yb weth levamm"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: card, docs"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [
+     {
+      "id": "ybWETH.amm() == $self",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "market 10 leveraged AMM: holds the pool LP and the crvUSD debt"
+   }
+  ],
   "1:0x5f9190496e0dfc831c3bd307978de4a245e2f5cd": [
    {
     "chain_id": 1,
@@ -8851,49 +8975,6 @@
     "onchain": {}
    }
   ],
-  "1:0x651d4b8168488fa163d85304662e8278d4c55baa": [
-   {
-    "chain_id": 1,
-    "address": "0x651D4b8168488FA163D85304662E8278d4c55BAa",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_WBTC",
-    "title": "Yield Basis liquidity for WBTC",
-    "ref": "yield_basis.yb_WBTC",
-    "category": "vault",
-    "kind": "yieldbasis_lt",
-    "eoa": false,
-    "aliases": [
-     "yb-WBTC",
-     "yield basis WBTC"
-    ],
-    "status": "verified",
-    "why": [
-     "independent sources: card, docs"
-    ],
-    "card_reviewed": false,
-    "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
-    ],
-    "proofs": [
-     {
-      "id": "factory.markets(7).lt == $self",
-      "ok": true
-     },
-     {
-      "id": "$self.ASSET_TOKEN() == tokens.WBTC",
-      "ok": true
-     }
-    ],
-    "proxy": {},
-    "onchain": {
-     "name": "Yield Basis liquidity for WBTC",
-     "symbol": "yb-WBTC"
-    },
-    "note": "Factory market 7: 2x-leveraged WBTC/crvUSD Curve LP; the Vault only ever holds WBTC and yb-WBTC"
-   }
-  ],
   "1:0x655568bdd6168325ec7e58bf39b21a856f906dc2": [
    {
     "chain_id": 1,
@@ -8929,6 +9010,53 @@
      "name": "Aave Ethereum Variable Debt STG",
      "symbol": "variableDebtEthSTG"
     }
+   }
+  ],
+  "1:0x656341ef90b622c6634e0573772ffb7f3669b9f3": [
+   {
+    "chain_id": 1,
+    "address": "0x656341Ef90b622c6634e0573772FfB7f3669b9f3",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_pool",
+    "title": null,
+    "ref": "yieldbasis.ybWETH_pool",
+    "category": "market",
+    "kind": "curve_twocrypto",
+    "eoa": false,
+    "aliases": [
+     "yb weth cryptopool",
+     "yb-WETH pool"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: card, docs"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [
+     {
+      "id": "ybWETH.CRYPTOPOOL() == $self",
+      "ok": true
+     },
+     {
+      "id": "$self.coins(1) == weth.WETH",
+      "ok": true
+     },
+     {
+      "id": "$self.POLICY() == ybWETH_policy",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {
+     "name": "Yield Basis WETH",
+     "symbol": "YB-WETH"
+    },
+    "note": "Curve Twocrypto v3 crvUSD (coin 0) / WETH (coin 1) pool of market 10; the LEVAMM holds its LP"
    }
   ],
   "1:0x657e8c867d8b37dcc18fa4caead9c45eb088c642": [
@@ -9984,49 +10112,6 @@
     }
    }
   ],
-  "1:0x722fc3640ba007c3e9867ccdb0dca59f2e2f29f9": [
-   {
-    "chain_id": 1,
-    "address": "0x722FC3640BA007C3E9867CCdB0dCa59F2e2F29F9",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_cbBTC",
-    "title": "Yield Basis liquidity for cbBTC",
-    "ref": "yield_basis.yb_cbBTC",
-    "category": "vault",
-    "kind": "yieldbasis_lt",
-    "eoa": false,
-    "aliases": [
-     "yb-cbBTC",
-     "yield basis cbBTC"
-    ],
-    "status": "verified",
-    "why": [
-     "independent sources: card, docs"
-    ],
-    "card_reviewed": false,
-    "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
-    ],
-    "proofs": [
-     {
-      "id": "factory.markets(8).lt == $self",
-      "ok": true
-     },
-     {
-      "id": "$self.ASSET_TOKEN() == tokens.cbBTC",
-      "ok": true
-     }
-    ],
-    "proxy": {},
-    "onchain": {
-     "name": "Yield Basis liquidity for cbBTC",
-     "symbol": "yb-cbBTC"
-    },
-    "note": "Factory market 8: 2x-leveraged cbBTC/crvUSD Curve LP; the Vault only ever holds cbBTC and yb-cbBTC"
-   }
-  ],
   "1:0x72a19342e8f1838460ebfccef09f6585e32db86e": [
    {
     "chain_id": 1,
@@ -10363,49 +10448,6 @@
      "name": "Spark Variable Debt tBTC",
      "symbol": "variableDebttBTC"
     }
-   }
-  ],
-  "1:0x771f7290428d830ecd41e980745c327e507823ec": [
-   {
-    "chain_id": 1,
-    "address": "0x771F7290428d830ECd41E980745c327e507823Ec",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_tBTC",
-    "title": "Yield Basis liquidity for tBTC",
-    "ref": "yield_basis.yb_tBTC",
-    "category": "vault",
-    "kind": "yieldbasis_lt",
-    "eoa": false,
-    "aliases": [
-     "yb-tBTC",
-     "yield basis tBTC"
-    ],
-    "status": "verified",
-    "why": [
-     "independent sources: card, docs"
-    ],
-    "card_reviewed": false,
-    "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
-    ],
-    "proofs": [
-     {
-      "id": "factory.markets(9).lt == $self",
-      "ok": true
-     },
-     {
-      "id": "$self.ASSET_TOKEN() == tokens.tBTC",
-      "ok": true
-     }
-    ],
-    "proxy": {},
-    "onchain": {
-     "name": "Yield Basis liquidity for tBTC",
-     "symbol": "yb-tBTC"
-    },
-    "note": "Factory market 9: 2x-leveraged tBTC/crvUSD Curve LP; the Vault only ever holds tBTC and yb-tBTC"
    }
   ],
   "1:0x779224df1c756b4edd899854f32a53e8c2b2ce5d": [
@@ -13022,6 +13064,40 @@
     "note": "BoringSolver; boringRedeemSolve / boringRedeemSelfSolve are not needed (Veda solves the queue)"
    }
   ],
+  "1:0x931d40dd07b25b91932b481b63631ea86d236e09": [
+   {
+    "chain_id": 1,
+    "address": "0x931d40dD07b25B91932b481B63631Ea86d236e09",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_market6",
+    "title": null,
+    "ref": "yieldbasis.ybWETH_market6",
+    "category": "vault",
+    "kind": "yb_lt",
+    "eoa": false,
+    "aliases": [
+     "yb-WETH legacy",
+     "yb weth market 6"
+    ],
+    "status": "retired",
+    "why": [
+     "marked retired in the card"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [],
+    "proxy": {},
+    "onchain": {
+     "name": "Yield Basis liquidity for WETH",
+     "symbol": "yb-WETH"
+    },
+    "note": "deprecated WETH market 6 (Factory.markets(6)); exit with withdraw on this LT"
+   }
+  ],
   "1:0x9355032d747f1e08f8720cd01950e652ee15cdb7": [
    {
     "chain_id": 1,
@@ -14804,49 +14880,6 @@
     }
    }
   ],
-  "1:0xaa0b1d265f23972eafb7d088e963bd31403a58f5": [
-   {
-    "chain_id": 1,
-    "address": "0xAa0b1d265F23972eafB7d088e963BD31403A58F5",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_WBTC_gauge",
-    "title": "Yield Basis gauge for yb-WBTC",
-    "ref": "yield_basis.yb_WBTC_gauge",
-    "category": "staking",
-    "kind": "yieldbasis_gauge",
-    "eoa": false,
-    "aliases": [
-     "g(yb-WBTC)",
-     "yb-WBTC gauge"
-    ],
-    "status": "verified",
-    "why": [
-     "independent sources: card, docs"
-    ],
-    "card_reviewed": false,
-    "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
-    ],
-    "proofs": [
-     {
-      "id": "factory.markets(7).staker == $self",
-      "ok": true
-     },
-     {
-      "id": "$self.asset() == yb_WBTC",
-      "ok": true
-     }
-    ],
-    "proxy": {},
-    "onchain": {
-     "name": "YB Gauge: yb-WBTC",
-     "symbol": "g(yb-WBTC)"
-    },
-    "note": "ERC-4626 over yb-WBTC, earns YB; shares are not 1:1 with the LT (previewRedeem)"
-   }
-  ],
   "1:0xaa0c3f5f7dfd688c6e646f66cd2a6b66acdbe434": [
    {
     "chain_id": 1,
@@ -15389,6 +15422,34 @@
      "name": "Aave Ethereum Variable Debt rETH",
      "symbol": "variableDebtEthrETH"
     }
+   }
+  ],
+  "1:0xaea95d551154443e73565be724d59d63d72f8a7d": [
+   {
+    "chain_id": 1,
+    "address": "0xAEa95d551154443E73565bE724d59D63d72f8A7d",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_policy_v1",
+    "title": null,
+    "ref": "yieldbasis.ybWETH_policy_v1",
+    "category": "config",
+    "kind": "yb_oraclized_policy",
+    "eoa": false,
+    "aliases": [],
+    "status": "retired",
+    "why": [
+     "marked retired in the card"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [],
+    "proxy": {},
+    "onchain": {},
+    "note": "former yb-WETH pool policy; ybWETH_pool.POLICY() no longer names it"
    }
   ],
   "1:0xaeec321a209964aabfff539807ae882917e7b4db": [
@@ -17523,6 +17584,46 @@
     "note": "Comet proxy: base-token receipt (supplied USDC) and the spender for supply approvals"
    }
   ],
+  "1:0xc4561f25034bc70ced5f034e863dd150f2ba763a": [
+   {
+    "chain_id": 1,
+    "address": "0xC4561F25034Bc70CED5f034E863dD150f2bA763a",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_policy",
+    "title": null,
+    "ref": "yieldbasis.ybWETH_policy",
+    "category": "config",
+    "kind": "yb_oraclized_policy",
+    "eoa": false,
+    "aliases": [
+     "YBOraclizedPolicy",
+     "yb weth pool policy"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: card, explorer"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "explorer: https://eth.blockscout.com/address/0xC4561F25034Bc70CED5f034E863dD150f2bA763a?tab=contract (YBOraclizedPolicy, Vyper 0.4.3)"
+    ],
+    "proofs": [
+     {
+      "id": "ybWETH_pool.POLICY() == $self",
+      "ok": true
+     },
+     {
+      "id": "$self.POOL() == ybWETH_pool",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "pool fee / price_scale policy with the LT deposit gate: an LT.deposit whose debt is off the LEVAMM ratio by > ratio_tolerance reverts (\"LT deviation\"). Replaced 0xAEa9\u20268A7d onchain (pool.POLICY(), read 2026-12-03)"
+   }
+  ],
   "1:0xc528f0c91cfae4fd86a68f6dfd4d7284707bec68": [
    {
     "chain_id": 1,
@@ -18047,6 +18148,34 @@
      "name": "Aave Ethereum FBTC",
      "symbol": "aEthFBTC"
     }
+   }
+  ],
+  "1:0xcd0074f0ec6319b288b76103d2ba89768a4476fe": [
+   {
+    "chain_id": 1,
+    "address": "0xCd0074f0eC6319b288b76103D2ba89768a4476Fe",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "LTSwapZap",
+    "title": null,
+    "ref": "yieldbasis.LTSwapZap",
+    "category": "router",
+    "kind": "yb_swap_zap",
+    "eoa": false,
+    "aliases": [],
+    "status": "verified",
+    "why": [
+     "independent sources: card, docs"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [],
+    "proxy": {},
+    "onchain": {},
+    "note": "not reviewed; UI route: see ui_routes_to_avoid"
    }
   ],
   "1:0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee": [
@@ -18834,6 +18963,34 @@
     }
    }
   ],
+  "1:0xd5b450fdd5af5341436fc37a46bbec39ca8f92cb": [
+   {
+    "chain_id": 1,
+    "address": "0xd5b450fDD5aF5341436Fc37A46BBEc39CA8F92CB",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "LTMigrator",
+    "title": null,
+    "ref": "yieldbasis.LTMigrator",
+    "category": "router",
+    "kind": "yb_lt_migrator",
+    "eoa": false,
+    "aliases": [],
+    "status": "verified",
+    "why": [
+     "independent sources: card, docs"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [],
+    "proxy": {},
+    "onchain": {},
+    "note": "legacy market -> current market migration; not reviewed"
+   }
+  ],
   "1:0xd5c3e3b566a42a6110513ac7670c1a86d76e13e6": [
    {
     "chain_id": 1,
@@ -18917,17 +19074,18 @@
    {
     "chain_id": 1,
     "address": "0xd829456FD63Ada7DE0657714A3A7A26DE403E3D8",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_WETH_gauge",
-    "title": "Yield Basis gauge for yb-WETH",
-    "ref": "yield_basis.yb_WETH_gauge",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_gauge",
+    "title": "YB Gauge: yb-WETH",
+    "ref": "yieldbasis.ybWETH_gauge",
     "category": "staking",
-    "kind": "yieldbasis_gauge",
+    "kind": "erc4626",
     "eoa": false,
     "aliases": [
      "g(yb-WETH)",
-     "yb-WETH gauge"
+     "yb-WETH gauge",
+     "yb weth gauge"
     ],
     "status": "verified",
     "why": [
@@ -18935,16 +19093,20 @@
     ],
     "card_reviewed": false,
     "sources": [
-     "card: catalog/yield_basis/card.yaml",
+     "card: catalog/yieldbasis/card.yaml",
      "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
     ],
     "proofs": [
      {
-      "id": "factory.markets(10).staker == $self",
+      "id": "$self.asset() == ybWETH",
       "ok": true
      },
      {
-      "id": "$self.asset() == yb_WETH",
+      "id": "$self.FACTORY() == Factory",
+      "ok": true
+     },
+     {
+      "id": "$self.YB() == YB",
       "ok": true
      }
     ],
@@ -18953,7 +19115,7 @@
      "name": "YB Gauge: yb-WETH",
      "symbol": "g(yb-WETH)"
     },
-    "note": "ERC-4626 over yb-WETH, earns YB; shares are not 1:1 with the LT (previewRedeem)"
+    "note": "staked yb-WETH earns YB emissions and gives up part of the pool fees (docs: Staked and unstaked economics)"
    }
   ],
   "1:0xd90da2df915b87fe1621a7f2201fbf4ff2cca031": [
@@ -19827,6 +19989,38 @@
     }
    }
   ],
+  "1:0xe4e656b5215a82009969219b1babb7c0757a3315": [
+   {
+    "chain_id": 1,
+    "address": "0xe4e656B5215a82009969219b1bAbB7c0757A3315",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_market6_gauge",
+    "title": null,
+    "ref": "yieldbasis.ybWETH_market6_gauge",
+    "category": "staking",
+    "kind": "erc4626",
+    "eoa": false,
+    "aliases": [
+     "yb-WETH legacy gauge"
+    ],
+    "status": "retired",
+    "why": [
+     "marked retired in the card"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    ],
+    "proofs": [],
+    "proxy": {},
+    "onchain": {
+     "name": "YB Gauge: yb-WETH",
+     "symbol": "g(yb-WETH)"
+    }
+   }
+  ],
   "1:0xe5aec7d0e795456f90cebefba56470f0e5dfc075": [
    {
     "chain_id": 1,
@@ -19974,47 +20168,32 @@
     }
    }
   ],
-  "1:0xe83d888fe3213dd3471de0bc1957e0f94f038483": [
+  "1:0xe862bc39b8d5f12d8c4117d3e2d493dc20051ec6": [
    {
     "chain_id": 1,
-    "address": "0xe83D888FE3213DD3471DE0bC1957E0f94F038483",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_tBTC_gauge",
-    "title": "Yield Basis gauge for yb-tBTC",
-    "ref": "yield_basis.yb_tBTC_gauge",
-    "category": "staking",
-    "kind": "yieldbasis_gauge",
+    "address": "0xE862bC39B8D5F12D8c4117d3e2D493Dc20051EC6",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "StakeZap",
+    "title": null,
+    "ref": "yieldbasis.StakeZap",
+    "category": "router",
+    "kind": "yb_stake_zap",
     "eoa": false,
-    "aliases": [
-     "g(yb-tBTC)",
-     "yb-tBTC gauge"
-    ],
+    "aliases": [],
     "status": "verified",
     "why": [
      "independent sources: card, docs"
     ],
     "card_reviewed": false,
     "sources": [
-     "card: catalog/yield_basis/card.yaml",
+     "card: catalog/yieldbasis/registry.yaml",
      "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
     ],
-    "proofs": [
-     {
-      "id": "factory.markets(9).staker == $self",
-      "ok": true
-     },
-     {
-      "id": "$self.asset() == yb_tBTC",
-      "ok": true
-     }
-    ],
+    "proofs": [],
     "proxy": {},
-    "onchain": {
-     "name": "YB Gauge: yb-tBTC",
-     "symbol": "g(yb-tBTC)"
-    },
-    "note": "ERC-4626 over yb-tBTC, earns YB; shares are not 1:1 with the LT (previewRedeem)"
+    "onchain": {},
+    "note": "UI route: see ui_routes_to_avoid"
    }
   ],
   "1:0xe95a203b1a91a908f9b9ce46459d101078c2c3cb": [
@@ -20668,33 +20847,32 @@
    {
     "chain_id": 1,
     "address": "0xF3a2bf354C28a1e0C84033f3ba3379e223F56E6A",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "zap",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "deposit_zap",
     "title": null,
-    "ref": "yield_basis.zap",
+    "ref": "yieldbasis.deposit_zap",
     "category": "router",
-    "kind": "yieldbasis_lt_deposit_zap",
+    "kind": "yb_lt_deposit_zap",
     "eoa": false,
     "aliases": [
      "LTDepositZap",
-     "yield basis zap",
-     "yb deposit zap"
+     "yb deposit zap",
+     "yieldbasis deposit zap"
     ],
     "status": "verified",
     "why": [
-     "independent sources: card, docs, explorer"
+     "independent sources: card, explorer"
     ],
     "card_reviewed": false,
     "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses",
-     "explorer: https://eth.blockscout.com/address/0xF3a2bf354C28a1e0C84033f3ba3379e223F56E6A (verified Vyper source)"
+     "card: catalog/yieldbasis/card.yaml",
+     "explorer: https://eth.blockscout.com/address/0xF3a2bf354C28a1e0C84033f3ba3379e223F56E6A?tab=contract (LTDepositZap, @author Yield Basis)"
     ],
     "proofs": [],
     "proxy": {},
     "onchain": {},
-    "note": "Yield Basis's own deposit helper: pulls the asset, solves the crvUSD `debt` onchain and calls lt.deposit(assets, debt, min_shares, receiver). Its `lt` param is NOT checked against the Factory: the role must pin `lt` to a catalogued LT and `receiver` to the Vault (the actions do).\n"
+    "note": "Yield Basis' LTDepositZap. Stateless and unprivileged: it pulls the asset, computes the crvUSD debt at the LEVAMM book ratio inside the transaction and calls LT.deposit (and gauge.deposit when stake = true) for `receiver`. Not on the docs address page; deployed by 0xa39E4d6bb25A8E55552D6D9ab1f5f8889DDdC80d, the deployer of the Factory, GaugeController and StakeZap. It has no getter that ties it to a market, so no onchain proof.\n"
    }
   ],
   "1:0xf403c135812408bfbe8713b5a23a04b3d48aae31": [
@@ -21111,49 +21289,6 @@
     "proxy": {},
     "onchain": {},
     "note": "Safe, 2-of-5 at 2026-10-26; curator() of KPK_USDC_Prime"
-   }
-  ],
-  "1:0xf8764cbcdb15a9e4c7ca1b0b8a578d9ebeec1b6f": [
-   {
-    "chain_id": 1,
-    "address": "0xF8764cBcdb15a9E4c7CA1b0b8a578d9ebEEC1b6f",
-    "protocol": "yield_basis",
-    "protocol_name": "Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)",
-    "name": "yb_cbBTC_gauge",
-    "title": "Yield Basis gauge for yb-cbBTC",
-    "ref": "yield_basis.yb_cbBTC_gauge",
-    "category": "staking",
-    "kind": "yieldbasis_gauge",
-    "eoa": false,
-    "aliases": [
-     "g(yb-cbBTC)",
-     "yb-cbBTC gauge"
-    ],
-    "status": "verified",
-    "why": [
-     "independent sources: card, docs"
-    ],
-    "card_reviewed": false,
-    "sources": [
-     "card: catalog/yield_basis/card.yaml",
-     "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
-    ],
-    "proofs": [
-     {
-      "id": "factory.markets(8).staker == $self",
-      "ok": true
-     },
-     {
-      "id": "$self.asset() == yb_cbBTC",
-      "ok": true
-     }
-    ],
-    "proxy": {},
-    "onchain": {
-     "name": "YB Gauge: yb-cbBTC",
-     "symbol": "g(yb-cbBTC)"
-    },
-    "note": "ERC-4626 over yb-cbBTC, earns YB; shares are not 1:1 with the LT (previewRedeem)"
    }
   ],
   "1:0xf939e0a03fb07f59a73314e73794be0e57ac1b4e": [
@@ -21845,13 +21980,6 @@
    "to_ref": "curve.MtEthena_gauge"
   },
   {
-   "from": "1:0x18084fba666a33d37592fa2633fd49a74dd93a88",
-   "relation": "underlying_of",
-   "to": "1:0x771f7290428d830ecd41e980745c327e507823ec",
-   "from_ref": "tokens.tBTC",
-   "to_ref": "yield_basis.yb_tBTC"
-  },
-  {
    "from": "1:0x1897a8997241c1cd4bd0698647e4eb7213535c24",
    "relation": "reads_from",
    "to": "1:0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
@@ -21922,13 +22050,6 @@
    "to_ref": "curve.stETH_ng_f_gauge"
   },
   {
-   "from": "1:0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
-   "relation": "underlying_of",
-   "to": "1:0x651d4b8168488fa163d85304662e8278d4c55baa",
-   "from_ref": "tokens.WBTC",
-   "to_ref": "yield_basis.yb_WBTC"
-  },
-  {
    "from": "1:0x2a1e7cf85e533348ac5770514bf713544a11f856",
    "relation": "underlying_of",
    "to": "1:0xac15fffdca77fc86770beaba20cbc1bc2d00494c",
@@ -21939,8 +22060,8 @@
    "from": "1:0x2b9c9f3bdceb5d8e36a4704f08a78fca53343cea",
    "relation": "underlying_of",
    "to": "1:0xd829456fd63ada7de0657714a3a7a26de403e3d8",
-   "from_ref": "yield_basis.yb_WETH",
-   "to_ref": "yield_basis.yb_WETH_gauge"
+   "from_ref": "yieldbasis.ybWETH",
+   "to_ref": "yieldbasis.ybWETH_gauge"
   },
   {
    "from": "1:0x2c683fad51da2cd17793219cc86439c1875c353e",
@@ -21983,6 +22104,13 @@
    "to": "1:0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
    "from_ref": "kpk.KPK_wARS_Yield_adapter",
    "to_ref": "morpho_vaults.morpho_blue"
+  },
+  {
+   "from": "1:0x370a449febb9411c95bf897021377fe0b7d100c0",
+   "relation": "admin_of",
+   "to": "1:0x2b9c9f3bdceb5d8e36a4704f08a78fca53343cea",
+   "from_ref": "yieldbasis.Factory",
+   "to_ref": "yieldbasis.ybWETH"
   },
   {
    "from": "1:0x390f3595bca2df7d23783dfd126427cceb997bf4",
@@ -22265,13 +22393,6 @@
    "to_ref": "convex.stkCvxCrv"
   },
   {
-   "from": "1:0x651d4b8168488fa163d85304662e8278d4c55baa",
-   "relation": "underlying_of",
-   "to": "1:0xaa0b1d265f23972eafb7d088e963bd31403a58f5",
-   "from_ref": "yield_basis.yb_WBTC",
-   "to_ref": "yield_basis.yb_WBTC_gauge"
-  },
-  {
    "from": "1:0x6b175474e89094c44da98b954eedeac495271d0f",
    "relation": "receipt_of",
    "to": "1:0xf6e72db5454dd049d0788e411b06cfaf16853042",
@@ -22391,25 +22512,11 @@
    "to_ref": "curve.3Crv_gauge"
   },
   {
-   "from": "1:0x722fc3640ba007c3e9867ccdb0dca59f2e2f29f9",
-   "relation": "underlying_of",
-   "to": "1:0xf8764cbcdb15a9e4c7ca1b0b8a578d9ebeec1b6f",
-   "from_ref": "yield_basis.yb_cbBTC",
-   "to_ref": "yield_basis.yb_cbBTC_gauge"
-  },
-  {
    "from": "1:0x75a2f59ec37c18962c53b0244d60b53f749df25e",
    "relation": "underlying_of",
    "to": "1:0x44d8fab7cd8b7877d5f79974c2f501af6e65abba",
    "from_ref": "convex.cvxcrvUSDUSDC_f",
    "to_ref": "convex.cvxcrvUSDUSDC_f_rewards"
-  },
-  {
-   "from": "1:0x771f7290428d830ecd41e980745c327e507823ec",
-   "relation": "underlying_of",
-   "to": "1:0xe83d888fe3213dd3471de0bc1957e0f94f038483",
-   "from_ref": "yield_basis.yb_tBTC",
-   "to_ref": "yield_basis.yb_tBTC_gauge"
   },
   {
    "from": "1:0x7a2ce012fe37db488c24e31f5e38816cad82b45e",
@@ -22648,6 +22755,13 @@
    "to": "1:0xd5cce260e7a755ddf0fb9cdf06443d593aaeaa13",
    "from_ref": "kpk.owner_safe",
    "to_ref": "kpk.KPK_USDC_Yield"
+  },
+  {
+   "from": "1:0x931d40dd07b25b91932b481b63631ea86d236e09",
+   "relation": "underlying_of",
+   "to": "1:0xe4e656b5215a82009969219b1babb7c0757a3315",
+   "from_ref": "yieldbasis.ybWETH_market6",
+   "to_ref": "yieldbasis.ybWETH_market6_gauge"
   },
   {
    "from": "1:0x939e4c11e391a28cd81248163f3a2e595f12ce5e",
@@ -23074,7 +23188,7 @@
    "relation": "underlying_of",
    "to": "1:0x2b9c9f3bdceb5d8e36a4704f08a78fca53343cea",
    "from_ref": "weth.WETH",
-   "to_ref": "yield_basis.yb_WETH"
+   "to_ref": "yieldbasis.ybWETH"
   },
   {
    "from": "1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
@@ -23121,6 +23235,13 @@
   {
    "from": "1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
    "relation": "underlying_of",
+   "to": "1:0x656341ef90b622c6634e0573772ffb7f3669b9f3",
+   "from_ref": "weth.WETH",
+   "to_ref": "yieldbasis.ybWETH_pool"
+  },
+  {
+   "from": "1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "relation": "underlying_of",
    "to": "1:0x85b78aca6deae198fbf201c82daf6ca21942acc6",
    "from_ref": "weth.WETH",
    "to_ref": "origin_arm.LidoARM"
@@ -23138,6 +23259,13 @@
    "to": "1:0x91b7d78bf92db564221f6b5aee744d1727d1dd1e",
    "from_ref": "weth.WETH",
    "to_ref": "aave_v3.variableDebtEthLidoWETH"
+  },
+  {
+   "from": "1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "relation": "underlying_of",
+   "to": "1:0x931d40dd07b25b91932b481b63631ea86d236e09",
+   "from_ref": "weth.WETH",
+   "to_ref": "yieldbasis.ybWETH_market6"
   },
   {
    "from": "1:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
@@ -23257,13 +23385,6 @@
    "to": "1:0xbb50a5341368751024ddf33385ba8cf61fe65ff9",
    "from_ref": "kpk.curator_eth_prime_safe",
    "to_ref": "kpk.KPK_ETH_Prime"
-  },
-  {
-   "from": "1:0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
-   "relation": "underlying_of",
-   "to": "1:0x722fc3640ba007c3e9867ccdb0dca59f2e2f29f9",
-   "from_ref": "tokens.cbBTC",
-   "to_ref": "yield_basis.yb_cbBTC"
   },
   {
    "from": "1:0xcbc72d92b2dc8187414f6734718563898740c0bc",
@@ -23649,6 +23770,13 @@
    "to": "1:0x4ef53d2caa51c447fdfeeedee8f07fd1962c9ee6",
    "from_ref": "kpk.curator_usdc_prime_safe",
    "to_ref": "kpk.KPK_USDC_Prime"
+  },
+  {
+   "from": "1:0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+   "relation": "underlying_of",
+   "to": "1:0x656341ef90b622c6634e0573772ffb7f3669b9f3",
+   "from_ref": "stablecoins.crvUSD",
+   "to_ref": "yieldbasis.ybWETH_pool"
   },
   {
    "from": "1:0xf9a9cfd3229e985b91f99bc866d42938044ffa1c",
