@@ -5,7 +5,7 @@ from defios.catalog import Catalog
 from defios.check import run_check
 from defios.config import VaultConfig
 
-from .conftest import AVATAR, CREDIT_ACCOUNT, OPERATOR, ROLES, ROOT
+from .conftest import AVATAR, CREDIT_ACCOUNT, OPERATOR, ROLES, ROOT, catalog_at_fixture_block
 
 
 @pytest.fixture(scope="module")
@@ -14,7 +14,7 @@ def result(role_state):
     vault = VaultConfig(name="t", chain_id=1, avatar=AVATAR, roles_modifier=ROLES, role_key="MANAGER_ROLE",
                         operator=OPERATOR, book_vars={"gearbox_v3.credit_account": CREDIT_ACCOUNT,
                                                        "cowswap.sell_token": "weth.WETH"})
-    return run_check(Catalog.load(ROOT / "catalog"), st, adapter, vault)
+    return run_check(catalog_at_fixture_block(), st, adapter, vault)
 
 
 def status(result, proto, action):
@@ -40,6 +40,18 @@ def test_gearbox_credit_account_calls_unscoped(result):
     for a in ("open_credit_account", "credit_account_multicall", "close_credit_account"):
         assert status(result, "gearbox_v3", a) == "unsafe"
     assert len(lint_codes(result, "unscoped_calls")) == 3
+
+
+def test_gearbox_old_facade_is_dead_with_current_catalog(role_state):
+    """With today's catalog (v3.11 facade) the fixture's v3.10 credit-account permissions are dead."""
+    adapter, st = role_state
+    vault = VaultConfig(name="t", chain_id=1, avatar=AVATAR, roles_modifier=ROLES, role_key="MANAGER_ROLE",
+                        operator=OPERATOR, book_vars={"gearbox_v3.credit_account": CREDIT_ACCOUNT})
+    res = run_check(Catalog.load(ROOT / "catalog"), st, adapter, vault, ["gearbox_v3"])
+    for a in ("open_credit_account", "credit_account_multicall", "close_credit_account"):
+        assert status(res, "gearbox_v3", a) == "missing"
+    dead = [l for l in res["lints"] if l["code"] == "known_dead"]
+    assert any("v3.11" in str(l) for l in dead), dead
 
 
 def test_avant(result):

@@ -266,6 +266,44 @@ each `--param` name must be given as `--param name=value`.
 | `RLUSD_USDC_remove_one` | RLUSD_USDC |  | i, min_out | RLUSD_USDC -> one coin of RLUSD_USDC (pick it with i), paid to the Vault |
 | `RLUSD_USDC_remove` | RLUSD_USDC |  | min0, min1 | RLUSD_USDC -> every coin of RLUSD_USDC in pool proportions, paid to the Vault |
 | `RLUSD_USDC_stake` | RLUSD_USDC |  |  | RLUSD_USDC -> RLUSD_USDC_gauge (stake the LP in its gauge to earn CRV) |
+| `steth_pool_swap_ETH_to_stETH` | ETH |  | min_out | ETH -> stETH (swap in steth_pool), paid to the Vault |
+| `steth_pool_swap_stETH_to_ETH` | stETH |  | min_out | stETH -> ETH (swap in steth_pool), paid to the Vault |
+| `threepool_swap_DAI_to_USDC` | DAI |  | min_out | DAI -> USDC (swap in threepool), paid to the Vault |
+| `threepool_swap_DAI_to_USDT` | DAI |  | min_out | DAI -> USDT (swap in threepool), paid to the Vault |
+| `threepool_swap_USDC_to_DAI` | USDC |  | min_out | USDC -> DAI (swap in threepool), paid to the Vault |
+| `threepool_swap_USDC_to_USDT` | USDC |  | min_out | USDC -> USDT (swap in threepool), paid to the Vault |
+| `threepool_swap_USDT_to_DAI` | USDT |  | min_out | USDT -> DAI (swap in threepool), paid to the Vault |
+| `threepool_swap_USDT_to_USDC` | USDT |  | min_out | USDT -> USDC (swap in threepool), paid to the Vault |
+| `cvxeth_pool_swap_WETH_to_CVX` | WETH |  | min_out | WETH -> CVX (swap in cvxeth_pool), paid to the Vault |
+| `cvxeth_pool_swap_CVX_to_WETH` | CVX |  | min_out | CVX -> WETH (swap in cvxeth_pool), paid to the Vault |
+| `osETH_rETH_swap_osETH_to_rETH` | osETH |  | min_out | osETH -> rETH (swap in osETH_rETH), paid to the Vault |
+| `osETH_rETH_swap_rETH_to_osETH` | rETH |  | min_out | rETH -> osETH (swap in osETH_rETH), paid to the Vault |
+| `stETH_ng_f_swap_ETH_to_stETH` | ETH |  | min_out | ETH -> stETH (swap in stETH_ng_f), paid to the Vault |
+| `stETH_ng_f_swap_stETH_to_ETH` | stETH |  | min_out | stETH -> ETH (swap in stETH_ng_f), paid to the Vault |
+| `weeth_ng_swap_WETH_to_weETH` | WETH |  | min_out | WETH -> weETH (swap in weeth_ng), paid to the Vault |
+| `weeth_ng_swap_weETH_to_WETH` | weETH |  | min_out | weETH -> WETH (swap in weeth_ng), paid to the Vault |
+| `crvUSDUSDT_f_swap_USDT_to_crvUSD` | USDT |  | min_out | USDT -> crvUSD (swap in crvUSDUSDT_f), paid to the Vault |
+| `crvUSDUSDT_f_swap_crvUSD_to_USDT` | crvUSD |  | min_out | crvUSD -> USDT (swap in crvUSDUSDT_f), paid to the Vault |
+| `crvUSDUSDC_f_swap_USDC_to_crvUSD` | USDC |  | min_out | USDC -> crvUSD (swap in crvUSDUSDC_f), paid to the Vault |
+| `crvUSDUSDC_f_swap_crvUSD_to_USDC` | crvUSD |  | min_out | crvUSD -> USDC (swap in crvUSDUSDC_f), paid to the Vault |
+| `crvUSDTWBTCWETH_swap_USDT_to_WBTC` | USDT |  | min_out | USDT -> WBTC (swap in crvUSDTWBTCWETH), paid to the Vault |
+| `crvUSDTWBTCWETH_swap_USDT_to_WETH` | USDT |  | min_out | USDT -> WETH (swap in crvUSDTWBTCWETH), paid to the Vault |
+| `crvUSDTWBTCWETH_swap_WBTC_to_USDT` | WBTC |  | min_out | WBTC -> USDT (swap in crvUSDTWBTCWETH), paid to the Vault |
+| `crvUSDTWBTCWETH_swap_WBTC_to_WETH` | WBTC |  | min_out | WBTC -> WETH (swap in crvUSDTWBTCWETH), paid to the Vault |
+| `crvUSDTWBTCWETH_swap_WETH_to_USDT` | WETH |  | min_out | WETH -> USDT (swap in crvUSDTWBTCWETH), paid to the Vault |
+| `crvUSDTWBTCWETH_swap_WETH_to_WBTC` | WETH |  | min_out | WETH -> WBTC (swap in crvUSDTWBTCWETH), paid to the Vault |
+| `BTCGHOETH_swap_GHO_to_cbBTC` | GHO |  | min_out | GHO -> cbBTC (swap in BTCGHOETH), paid to the Vault |
+| `BTCGHOETH_swap_GHO_to_WETH` | GHO |  | min_out | GHO -> WETH (swap in BTCGHOETH), paid to the Vault |
+| `BTCGHOETH_swap_cbBTC_to_GHO` | cbBTC |  | min_out | cbBTC -> GHO (swap in BTCGHOETH), paid to the Vault |
+| `BTCGHOETH_swap_cbBTC_to_WETH` | cbBTC |  | min_out | cbBTC -> WETH (swap in BTCGHOETH), paid to the Vault |
+| `BTCGHOETH_swap_WETH_to_GHO` | WETH |  | min_out | WETH -> GHO (swap in BTCGHOETH), paid to the Vault |
+| `BTCGHOETH_swap_WETH_to_cbBTC` | WETH |  | min_out | WETH -> cbBTC (swap in BTCGHOETH), paid to the Vault |
+| `USDeUSDC_swap_USDe_to_USDC` | USDe |  | min_out | USDe -> USDC (swap in USDeUSDC), paid to the Vault |
+| `USDeUSDC_swap_USDC_to_USDe` | USDC |  | min_out | USDC -> USDe (swap in USDeUSDC), paid to the Vault |
+| `MtEthena_swap_sDAI_to_sUSDe` | sDAI |  | min_out | sDAI -> sUSDe (swap in MtEthena), paid to the Vault |
+| `MtEthena_swap_sUSDe_to_sDAI` | sUSDe |  | min_out | sUSDe -> sDAI (swap in MtEthena), paid to the Vault |
+| `RLUSD_USDC_swap_USDC_to_RLUSD` | USDC |  | min_out | USDC -> RLUSD (swap in RLUSD_USDC), paid to the Vault |
+| `RLUSD_USDC_swap_RLUSD_to_USDC` | RLUSD |  | min_out | RLUSD -> USDC (swap in RLUSD_USDC), paid to the Vault |
 | `unstake` |  | steCRV_gauge, 3Crv_gauge, crvCVXETH_gauge, osETH_rETH_gauge, ETH_ETH_gauge, stETH_ng_f_gauge, OETH_WETH_gauge, weeth_ng_gauge, crvUSDUSDT_f_gauge, crvUSDUSDC_f_gauge, crvUSDTWBTCWETH_gauge, BTCGHOETH_gauge, USDeUSDC_gauge, MtEthena_gauge, RLUSD_USDC_gauge |  | gauge token -> its Curve LP (unstake), back to the Vault |
 | `claim_crv` |  | steCRV_gauge, 3Crv_gauge, crvCVXETH_gauge, osETH_rETH_gauge, ETH_ETH_gauge, stETH_ng_f_gauge, OETH_WETH_gauge, weeth_ng_gauge, crvUSDUSDT_f_gauge, crvUSDUSDC_f_gauge, crvUSDTWBTCWETH_gauge, BTCGHOETH_gauge, USDeUSDC_gauge, MtEthena_gauge, RLUSD_USDC_gauge |  | CRV emissions of one gauge -> the Vault |
 | `claim_rewards` |  | steCRV_gauge, crvCVXETH_gauge, osETH_rETH_gauge, ETH_ETH_gauge, stETH_ng_f_gauge, OETH_WETH_gauge, weeth_ng_gauge, crvUSDUSDT_f_gauge, crvUSDUSDC_f_gauge, crvUSDTWBTCWETH_gauge, BTCGHOETH_gauge, USDeUSDC_gauge, MtEthena_gauge, RLUSD_USDC_gauge |  | extra (non-CRV) gauge rewards -> the Vault |
@@ -298,6 +336,21 @@ each `--param` name must be given as `--param name=value`.
 | `withdraw_liquid_eth` |  |  | deadline, discount_bps | Liquid ETH shares -> asset via the on-chain queue (solved by Veda; paid to the requester) |
 | `deposit_liquid_usd` | USDC |  | min_out | USDC -> Liquid USD shares (minted to msg.sender) |
 | `withdraw_liquid_usd` |  |  | deadline, discount_bps | Liquid USD shares -> USDC via the on-chain queue (solved by Veda; paid to the requester) |
+
+## flex: Flex (flexmeow): fixed-rate CDP markets, TroveManager + Yearn V3 Lender per market
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `lend` | the borrow_token |  | market_address | borrow token -> Lender shares of Flex market `market_address`, credited to the Vault |
+| `withdraw` | the borrow_token |  |  | Lender of Flex market `market_address` -> borrow token (exact assets), paid to the Vault |
+| `redeem` | the lender |  |  | Lender shares of Flex market `market_address` -> borrow token, paid to the Vault (later, via auction, beyond idle) |
+| `open_trove` | the collateral_token |  | debt, market_address, max_upfront_fee, min_borrow_out, min_collateral_out, next_id, owner_index, prev_id, rate | collateral -> new trove on Flex market `market_address`, borrow token to the Vault |
+| `add_collateral` | the collateral_token |  | market_address, trove_id | collateral -> existing trove on Flex market `market_address` |
+| `remove_collateral` | the collateral_token |  | trove_id | collateral out of a Vault trove on Flex market `market_address`, to the Vault |
+| `borrow` | the borrow_token |  | max_upfront_fee, min_borrow_out, min_collateral_out, trove_id | more borrow token from a Vault trove on Flex market `market_address`, to the Vault |
+| `repay` | the borrow_token |  | market_address, trove_id | borrow token -> repay debt of a Vault trove on Flex market `market_address` |
+| `close_trove` | the borrow_token |  | market_address, trove_id | repay all debt of a Vault trove on Flex market `market_address`, collateral back to the Vault |
+| `adjust_interest_rate` |  |  | max_upfront_fee, next_id, prev_id, rate, trove_id | change the fixed rate of a Vault trove on Flex market `market_address` |
 
 ## fluid: Fluid lending (fTokens fUSDC, fUSDT, fWETH, fwstETH)
 
@@ -339,6 +392,8 @@ each `--param` name must be given as `--param name=value`.
 |---|---|---|---|---|
 | `lend` | wstETH |  |  | wstETH -> kpkwstETH pool shares |
 | `withdraw` | kpkwstETH |  |  | kpkwstETH shares -> wstETH |
+| `lend_weth` | WETH |  |  | WETH -> kpkWETH pool shares |
+| `withdraw_weth` | kpkWETH |  |  | kpkWETH shares -> WETH |
 | `open_credit_account` |  |  |  | open a credit account owned by the Avatar, with an initial multicall |
 | `credit_account_multicall` |  |  |  | adjust an existing credit account (add/withdraw collateral, borrow, repay, adapter swaps) |
 | `close_credit_account` |  |  |  | repay and close a credit account; remaining collateral goes back to the owner |
@@ -602,6 +657,29 @@ each `--param` name must be given as `--param name=value`.
 |---|---|---|---|---|
 | `wrap` | ETH |  |  | ETH -> WETH |
 | `unwrap` | WETH |  |  | WETH -> ETH (ETH lands on the caller, i.e. the Avatar) |
+
+## yield_basis: Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_weth` | WETH |  | min_shares | WETH -> yb-WETH (via LTDepositZap), credited to the Vault |
+| `deposit_stake_weth` | WETH |  | min_shares | WETH -> yb-WETH staked in its gauge (via LTDepositZap), credited to the Vault |
+| `withdraw_weth` | yb_WETH |  | min_out | yb-WETH -> WETH, paid to the Vault |
+| `stake_weth` | yb_WETH |  |  | yb-WETH -> its gauge (earn YB) |
+| `deposit_wbtc` | WBTC |  | min_shares | WBTC -> yb-WBTC (via LTDepositZap), credited to the Vault |
+| `deposit_stake_wbtc` | WBTC |  | min_shares | WBTC -> yb-WBTC staked in its gauge (via LTDepositZap), credited to the Vault |
+| `withdraw_wbtc` | yb_WBTC |  | min_out | yb-WBTC -> WBTC, paid to the Vault |
+| `stake_wbtc` | yb_WBTC |  |  | yb-WBTC -> its gauge (earn YB) |
+| `deposit_cbbtc` | cbBTC |  | min_shares | cbBTC -> yb-cbBTC (via LTDepositZap), credited to the Vault |
+| `deposit_stake_cbbtc` | cbBTC |  | min_shares | cbBTC -> yb-cbBTC staked in its gauge (via LTDepositZap), credited to the Vault |
+| `withdraw_cbbtc` | yb_cbBTC |  | min_out | yb-cbBTC -> cbBTC, paid to the Vault |
+| `stake_cbbtc` | yb_cbBTC |  |  | yb-cbBTC -> its gauge (earn YB) |
+| `deposit_tbtc` | tBTC |  | min_shares | tBTC -> yb-tBTC (via LTDepositZap), credited to the Vault |
+| `deposit_stake_tbtc` | tBTC |  | min_shares | tBTC -> yb-tBTC staked in its gauge (via LTDepositZap), credited to the Vault |
+| `withdraw_tbtc` | yb_tBTC |  | min_out | yb-tBTC -> tBTC, paid to the Vault |
+| `stake_tbtc` | yb_tBTC |  |  | yb-tBTC -> its gauge (earn YB) |
+| `unstake` |  | yb_WETH_gauge, yb_WBTC_gauge, yb_cbBTC_gauge, yb_tBTC_gauge |  | gauge shares -> yb-X LT, back to the Vault |
+| `claim_yb` |  | yb_WETH_gauge, yb_WBTC_gauge, yb_cbBTC_gauge, yb_tBTC_gauge |  | YB emissions of one gauge -> the Vault |
 
 ## yo: Yo (yoETH, yoUSD)
 

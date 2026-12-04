@@ -55,3 +55,15 @@ def role_state(fixture_logs):
 
 
 os.environ.setdefault("DEFIOS_CATALOG", str(ROOT / "catalog"))
+
+
+def catalog_at_fixture_block():
+    """The fixture role is from block 20012010, when Gearbox's credit manager still used the v3.10 facade.
+    Point `credit_facade` back at it so the credit-account checks test the role, not the later migration."""
+    from defios.catalog import Catalog
+    cat = Catalog.load(ROOT / "catalog")
+    gb = cat.cards["gearbox_v3"].contracts
+    gb["credit_facade"] = {**gb["credit_facade"], "address": gb["credit_facade_v3_10"]["address"]}
+    raw = cat.cards["gearbox_v3"].raw
+    raw["dead_permissions"] = [d for d in raw.get("dead_permissions") or [] if d.get("target") != "credit_facade_v3_10"]
+    return cat

@@ -1,0 +1,378 @@
+protocol: yield_basis
+name: Yield Basis (leveraged Curve LP vaults, LT tokens + gauges)
+chain_id: 1
+status: draft
+reviewed: false
+sources:
+  - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+  - "explorer: verified Vyper source on eth.blockscout.com (LT, LTDepositZap, LiquidityGauge); signatures copied from the ABI"
+adding: >
+  Every market is a Factory.markets(i) tuple (asset_token, cryptopool, amm, lt, price_oracle,
+  virtual_pool, staker). Key the LT by its symbol (yb-X -> yb_X) with `markets(i).lt` as proof and
+  ASSET_TOKEN() == the asset; key the gauge `<lt>_gauge` with `markets(i).staker` as proof and
+  asset() == the LT. Use the newest index for an asset (older WETH market 6 and markets 0-5 are
+  deprecated). The asset must be a verified catalog token.
+
+contracts:
+  factory:
+    address: "0x370a449FeBb9411c95bf897021377fe0B7D100c0"
+    category: config
+    kind: yieldbasis_factory
+    aliases: ["yield basis factory", "yb factory"]
+    note: "market registry: market_count(), markets(i); admin of every LT"
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+      - "explorer: https://eth.blockscout.com/address/0x370a449FeBb9411c95bf897021377fe0B7D100c0"
+    proofs:
+      - { from: yb_WETH, read: "admin() returns (address)", expect: $self }
+  zap:
+    address: "0xF3a2bf354C28a1e0C84033f3ba3379e223F56E6A"
+    category: router
+    kind: yieldbasis_lt_deposit_zap
+    aliases: [LTDepositZap, "yield basis zap", "yb deposit zap"]
+    note: >
+      Yield Basis's own deposit helper: pulls the asset, solves the crvUSD `debt` onchain and calls
+      lt.deposit(assets, debt, min_shares, receiver). Its `lt` param is NOT checked against the
+      Factory: the role must pin `lt` to a catalogued LT and `receiver` to the Vault (the actions do).
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+      - "explorer: https://eth.blockscout.com/address/0xF3a2bf354C28a1e0C84033f3ba3379e223F56E6A (verified Vyper source)"
+  YB:
+    address: "0x01791F726B4103694969820be083196cC7c045fF"
+    name: "Yield Basis"
+    category: governance
+    kind: erc20
+    decimals: 18
+    aliases: [YB, "yield basis token"]
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: yb_WETH_gauge, read: "YB() returns (address)", expect: $self }
+  yb_WETH:
+    address: "0x2B9c9f3BdcEb5d8E36a4704F08a78Fca53343cEa"
+    name: "Yield Basis liquidity for WETH"
+    category: vault
+    kind: yieldbasis_lt
+    decimals: 18
+    aliases: ["yb-WETH", "yield basis WETH"]
+    note: "Factory market 10: 2x-leveraged WETH/crvUSD Curve LP; the Vault only ever holds WETH and yb-WETH"
+    edges: { underlying: weth.WETH }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [10], field: lt, expect: $self }
+      - { read: "ASSET_TOKEN() returns (address)", expect: weth.WETH }
+  yb_WETH_gauge:
+    address: "0xd829456FD63Ada7DE0657714A3A7A26DE403E3D8"
+    name: "Yield Basis gauge for yb-WETH"
+    category: staking
+    kind: yieldbasis_gauge
+    decimals: 18
+    aliases: ["g(yb-WETH)", "yb-WETH gauge"]
+    note: "ERC-4626 over yb-WETH, earns YB; shares are not 1:1 with the LT (previewRedeem)"
+    edges: { underlying: yb_WETH }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [10], field: staker, expect: $self }
+      - { read: "asset() returns (address)", expect: yb_WETH }
+  yb_WBTC:
+    address: "0x651D4b8168488FA163D85304662E8278d4c55BAa"
+    name: "Yield Basis liquidity for WBTC"
+    category: vault
+    kind: yieldbasis_lt
+    decimals: 18
+    aliases: ["yb-WBTC", "yield basis WBTC"]
+    note: "Factory market 7: 2x-leveraged WBTC/crvUSD Curve LP; the Vault only ever holds WBTC and yb-WBTC"
+    edges: { underlying: tokens.WBTC }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [7], field: lt, expect: $self }
+      - { read: "ASSET_TOKEN() returns (address)", expect: tokens.WBTC }
+  yb_WBTC_gauge:
+    address: "0xAa0b1d265F23972eafB7d088e963BD31403A58F5"
+    name: "Yield Basis gauge for yb-WBTC"
+    category: staking
+    kind: yieldbasis_gauge
+    decimals: 18
+    aliases: ["g(yb-WBTC)", "yb-WBTC gauge"]
+    note: "ERC-4626 over yb-WBTC, earns YB; shares are not 1:1 with the LT (previewRedeem)"
+    edges: { underlying: yb_WBTC }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [7], field: staker, expect: $self }
+      - { read: "asset() returns (address)", expect: yb_WBTC }
+  yb_cbBTC:
+    address: "0x722FC3640BA007C3E9867CCdB0dCa59F2e2F29F9"
+    name: "Yield Basis liquidity for cbBTC"
+    category: vault
+    kind: yieldbasis_lt
+    decimals: 18
+    aliases: ["yb-cbBTC", "yield basis cbBTC"]
+    note: "Factory market 8: 2x-leveraged cbBTC/crvUSD Curve LP; the Vault only ever holds cbBTC and yb-cbBTC"
+    edges: { underlying: tokens.cbBTC }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [8], field: lt, expect: $self }
+      - { read: "ASSET_TOKEN() returns (address)", expect: tokens.cbBTC }
+  yb_cbBTC_gauge:
+    address: "0xF8764cBcdb15a9E4c7CA1b0b8a578d9ebEEC1b6f"
+    name: "Yield Basis gauge for yb-cbBTC"
+    category: staking
+    kind: yieldbasis_gauge
+    decimals: 18
+    aliases: ["g(yb-cbBTC)", "yb-cbBTC gauge"]
+    note: "ERC-4626 over yb-cbBTC, earns YB; shares are not 1:1 with the LT (previewRedeem)"
+    edges: { underlying: yb_cbBTC }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [8], field: staker, expect: $self }
+      - { read: "asset() returns (address)", expect: yb_cbBTC }
+  yb_tBTC:
+    address: "0x771F7290428d830ECd41E980745c327e507823Ec"
+    name: "Yield Basis liquidity for tBTC"
+    category: vault
+    kind: yieldbasis_lt
+    decimals: 18
+    aliases: ["yb-tBTC", "yield basis tBTC"]
+    note: "Factory market 9: 2x-leveraged tBTC/crvUSD Curve LP; the Vault only ever holds tBTC and yb-tBTC"
+    edges: { underlying: tokens.tBTC }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [9], field: lt, expect: $self }
+      - { read: "ASSET_TOKEN() returns (address)", expect: tokens.tBTC }
+  yb_tBTC_gauge:
+    address: "0xe83D888FE3213DD3471DE0bC1957E0f94F038483"
+    name: "Yield Basis gauge for yb-tBTC"
+    category: staking
+    kind: yieldbasis_gauge
+    decimals: 18
+    aliases: ["g(yb-tBTC)", "yb-tBTC gauge"]
+    note: "ERC-4626 over yb-tBTC, earns YB; shares are not 1:1 with the LT (previewRedeem)"
+    edges: { underlying: yb_tBTC }
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+    proofs:
+      - { from: factory, read: "markets(uint256 i) returns (address asset_token, address cryptopool, address amm, address lt, address price_oracle, address virtual_pool, address staker)", args: [9], field: staker, expect: $self }
+      - { read: "asset() returns (address)", expect: yb_tBTC }
+
+ui_routes_to_avoid:
+  - ui: "Yield Basis app, migrate"
+    via: "LTMigrator / LTMigratorGated"
+    why: "not needed to enter or exit; not in this card"
+  - ui: "Yield Basis app, HybridVault"
+    via: "user-created HybridVault (needs crvUSD)"
+    why: "per-user vault contracts the factory deploys on demand; not covered"
+  - ui: "Yield Basis app, deposit and stake in one step"
+    via: "StakeZap.deposit_and_stake / withdraw_and_unstake"
+    why: "needs an off-chain debt figure and a gauge-share approval to the zap; use the LTDepositZap stake=true path and gauge.redeem + lt.withdraw"
+
+notes: >
+  Yield Basis LTs are a 2x-leveraged LP position in a crvUSD/<asset> Curve pool; the LT borrows the
+  crvUSD itself, so the Vault deposits and withdraws only the asset. pricePerShare can fall. Deposits
+  go through LTDepositZap because lt.deposit needs a `debt` value that only an onchain solve gets
+  right. Always pass min_shares / min_out (zap.preview_deposit / lt.preview_withdraw minus slippage):
+  0 is sandwichable. A staked position exits in two steps: <gauge>.redeem, then <lt>.withdraw. If an
+  LT is killed (is_killed()), withdraw reverts and only emergency_withdraw works (it may need crvUSD);
+  no action here covers that. Gauge claim(reward, user) is callable by anyone for any user; pin user.
+
+reads:
+  - { id: yb_WETH_shares, target: yb_WETH, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_WETH_gauge_shares, target: yb_WETH_gauge, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_WETH_price_per_share, target: yb_WETH, sig: "pricePerShare() returns (uint256)", decimals: 18 }
+  - { id: yb_WETH_killed, target: yb_WETH, sig: "is_killed() returns (bool)" }
+  - { id: yb_WBTC_shares, target: yb_WBTC, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_WBTC_gauge_shares, target: yb_WBTC_gauge, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_WBTC_price_per_share, target: yb_WBTC, sig: "pricePerShare() returns (uint256)", decimals: 18 }
+  - { id: yb_WBTC_killed, target: yb_WBTC, sig: "is_killed() returns (bool)" }
+  - { id: yb_cbBTC_shares, target: yb_cbBTC, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_cbBTC_gauge_shares, target: yb_cbBTC_gauge, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_cbBTC_price_per_share, target: yb_cbBTC, sig: "pricePerShare() returns (uint256)", decimals: 18 }
+  - { id: yb_cbBTC_killed, target: yb_cbBTC, sig: "is_killed() returns (bool)" }
+  - { id: yb_tBTC_shares, target: yb_tBTC, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_tBTC_gauge_shares, target: yb_tBTC_gauge, sig: "balanceOf(address account) returns (uint256)", args: [$AVATAR], decimals: 18 }
+  - { id: yb_tBTC_price_per_share, target: yb_tBTC, sig: "pricePerShare() returns (uint256)", decimals: 18 }
+  - { id: yb_tBTC_killed, target: yb_tBTC, sig: "is_killed() returns (bool)" }
+
+actions:
+  deposit_weth:
+    summary: "WETH -> yb-WETH (via LTDepositZap), credited to the Vault"
+    input: weth.WETH
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_WETH, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: false }
+    note: "--param min_shares=<raw yb-WETH> = zap.preview_deposit(yb_WETH, assets, false) minus slippage. Earns trading fees, no YB"
+  deposit_stake_weth:
+    summary: "WETH -> yb-WETH staked in its gauge (via LTDepositZap), credited to the Vault"
+    input: weth.WETH
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_WETH, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: true }
+    note: "--param min_shares=<raw gauge shares> = zap.preview_deposit(yb_WETH, assets, true) minus slippage. Earns YB instead of the fee yield"
+  withdraw_weth:
+    summary: "yb-WETH -> WETH, paid to the Vault"
+    input: yb_WETH
+    calls:
+      - target: yb_WETH
+        sig: "withdraw(uint256 shares, uint256 min_assets, address receiver)"
+        args: { shares: $amount, min_assets: $min_out, receiver: $AVATAR }
+    note: "--param min_out=<raw WETH> = yb_WETH.preview_withdraw(shares) minus slippage. Burns the caller's own shares; reverts if the LT is killed"
+  stake_weth:
+    summary: "yb-WETH -> its gauge (earn YB)"
+    input: yb_WETH
+    calls:
+      - target: yb_WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: yb_WETH_gauge, amount: $amount }
+      - target: yb_WETH_gauge
+        sig: "deposit(uint256 assets, address receiver)"
+        args: { assets: $amount, receiver: $AVATAR }
+  deposit_wbtc:
+    summary: "WBTC -> yb-WBTC (via LTDepositZap), credited to the Vault"
+    input: tokens.WBTC
+    calls:
+      - target: tokens.WBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_WBTC, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: false }
+    note: "--param min_shares=<raw yb-WBTC> = zap.preview_deposit(yb_WBTC, assets, false) minus slippage. Earns trading fees, no YB"
+  deposit_stake_wbtc:
+    summary: "WBTC -> yb-WBTC staked in its gauge (via LTDepositZap), credited to the Vault"
+    input: tokens.WBTC
+    calls:
+      - target: tokens.WBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_WBTC, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: true }
+    note: "--param min_shares=<raw gauge shares> = zap.preview_deposit(yb_WBTC, assets, true) minus slippage. Earns YB instead of the fee yield"
+  withdraw_wbtc:
+    summary: "yb-WBTC -> WBTC, paid to the Vault"
+    input: yb_WBTC
+    calls:
+      - target: yb_WBTC
+        sig: "withdraw(uint256 shares, uint256 min_assets, address receiver)"
+        args: { shares: $amount, min_assets: $min_out, receiver: $AVATAR }
+    note: "--param min_out=<raw WBTC> = yb_WBTC.preview_withdraw(shares) minus slippage. Burns the caller's own shares; reverts if the LT is killed"
+  stake_wbtc:
+    summary: "yb-WBTC -> its gauge (earn YB)"
+    input: yb_WBTC
+    calls:
+      - target: yb_WBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: yb_WBTC_gauge, amount: $amount }
+      - target: yb_WBTC_gauge
+        sig: "deposit(uint256 assets, address receiver)"
+        args: { assets: $amount, receiver: $AVATAR }
+  deposit_cbbtc:
+    summary: "cbBTC -> yb-cbBTC (via LTDepositZap), credited to the Vault"
+    input: tokens.cbBTC
+    calls:
+      - target: tokens.cbBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_cbBTC, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: false }
+    note: "--param min_shares=<raw yb-cbBTC> = zap.preview_deposit(yb_cbBTC, assets, false) minus slippage. Earns trading fees, no YB"
+  deposit_stake_cbbtc:
+    summary: "cbBTC -> yb-cbBTC staked in its gauge (via LTDepositZap), credited to the Vault"
+    input: tokens.cbBTC
+    calls:
+      - target: tokens.cbBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_cbBTC, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: true }
+    note: "--param min_shares=<raw gauge shares> = zap.preview_deposit(yb_cbBTC, assets, true) minus slippage. Earns YB instead of the fee yield"
+  withdraw_cbbtc:
+    summary: "yb-cbBTC -> cbBTC, paid to the Vault"
+    input: yb_cbBTC
+    calls:
+      - target: yb_cbBTC
+        sig: "withdraw(uint256 shares, uint256 min_assets, address receiver)"
+        args: { shares: $amount, min_assets: $min_out, receiver: $AVATAR }
+    note: "--param min_out=<raw cbBTC> = yb_cbBTC.preview_withdraw(shares) minus slippage. Burns the caller's own shares; reverts if the LT is killed"
+  stake_cbbtc:
+    summary: "yb-cbBTC -> its gauge (earn YB)"
+    input: yb_cbBTC
+    calls:
+      - target: yb_cbBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: yb_cbBTC_gauge, amount: $amount }
+      - target: yb_cbBTC_gauge
+        sig: "deposit(uint256 assets, address receiver)"
+        args: { assets: $amount, receiver: $AVATAR }
+  deposit_tbtc:
+    summary: "tBTC -> yb-tBTC (via LTDepositZap), credited to the Vault"
+    input: tokens.tBTC
+    calls:
+      - target: tokens.tBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_tBTC, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: false }
+    note: "--param min_shares=<raw yb-tBTC> = zap.preview_deposit(yb_tBTC, assets, false) minus slippage. Earns trading fees, no YB"
+  deposit_stake_tbtc:
+    summary: "tBTC -> yb-tBTC staked in its gauge (via LTDepositZap), credited to the Vault"
+    input: tokens.tBTC
+    calls:
+      - target: tokens.tBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: zap, amount: $amount }
+      - target: zap
+        sig: "deposit(address lt, uint256 assets, uint256 min_shares, address receiver, bool stake)"
+        args: { lt: yb_tBTC, assets: $amount, min_shares: $min_shares, receiver: $AVATAR, stake: true }
+    note: "--param min_shares=<raw gauge shares> = zap.preview_deposit(yb_tBTC, assets, true) minus slippage. Earns YB instead of the fee yield"
+  withdraw_tbtc:
+    summary: "yb-tBTC -> tBTC, paid to the Vault"
+    input: yb_tBTC
+    calls:
+      - target: yb_tBTC
+        sig: "withdraw(uint256 shares, uint256 min_assets, address receiver)"
+        args: { shares: $amount, min_assets: $min_out, receiver: $AVATAR }
+    note: "--param min_out=<raw tBTC> = yb_tBTC.preview_withdraw(shares) minus slippage. Burns the caller's own shares; reverts if the LT is killed"
+  stake_tbtc:
+    summary: "yb-tBTC -> its gauge (earn YB)"
+    input: yb_tBTC
+    calls:
+      - target: yb_tBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: yb_tBTC_gauge, amount: $amount }
+      - target: yb_tBTC_gauge
+        sig: "deposit(uint256 assets, address receiver)"
+        args: { assets: $amount, receiver: $AVATAR }
+  unstake:
+    summary: "gauge shares -> yb-X LT, back to the Vault"
+    tokens: [yb_WETH_gauge, yb_WBTC_gauge, yb_cbBTC_gauge, yb_tBTC_gauge]
+    calls:
+      - target: $token
+        sig: "redeem(uint256 shares, address receiver, address owner)"
+        args: { shares: $amount, receiver: $AVATAR, owner: $AVATAR }
+    note: "--token <gauge>; amount in gauge shares (previewRedeem gives the LT out). Then withdraw_<asset> to get the asset"
+  claim_yb:
+    summary: "YB emissions of one gauge -> the Vault"
+    tokens: [yb_WETH_gauge, yb_WBTC_gauge, yb_cbBTC_gauge, yb_tBTC_gauge]
+    calls:
+      - target: $token
+        sig: "claim(address reward, address user)"
+        args: { reward: YB, user: $AVATAR }
+    note: "--token <gauge>; anyone can claim for any user, the reward always goes to `user` (pinned to the Vault)"

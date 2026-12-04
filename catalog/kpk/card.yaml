@@ -32,7 +32,7 @@ contracts:
     kind: erc4626
     decimals: 18
     aliases: [gearbox weth pool, WETH Market]
-    note: "Gearbox v3 lending pool (WETH); the scyETH credit manager borrows from it. Not called by any action"
+    note: "Gearbox v3 lending pool (WETH); the scyETH credit manager borrows from it. gearbox_v3.lend_weth / withdraw_weth target"
     edges: { underlying: weth.WETH }
     proofs:
       - { from: gearbox_v3.credit_manager, read: "pool() returns (address)", expect: $self }

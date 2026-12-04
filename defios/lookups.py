@@ -23,6 +23,7 @@ contracts before anything uses it:
         kind: address
         check_any:                       # at least one catalogued factory must answer true
           - { target: metamorpho_factory, read: "isMetaMorpho(address) returns (bool)" }
+          # or a status read: { target: registry, read: "market_status(address) returns (uint8)", expect: 1 }
         reads: { asset: "asset() returns (address)" }   # read on the address itself
         tokens: [asset]
 
@@ -30,7 +31,8 @@ Vars: `any_vault` (the address: a call target or an address arg, pinned with Equ
 
 An address lookup may also read a multi-output signature (one field per named output), `derived:
 {field: {from: <field>, read: …}}` (read on an address it read), `derived_tokens:` (fields, or `$self`, that the
-proof vouches for as tokens: decimals and symbol read onchain), `uncatalogued_code:` (address fields whose code
+proof vouches for as tokens: decimals and symbol read onchain), `require_self:` (address fields that must equal
+the lookup address: a contract it names points back at it), `uncatalogued_code:` (address fields whose code
 the proof does not fix: a warning) and `warn:`. Every address field is pinned like the lookup address.
 `plan` records each address lookup (`_lookup_proofs` -> calls.json `lookups`); `reprove` runs them again
 for `propose`.
@@ -145,10 +147,14 @@ def check_address(catalog: Catalog, proto: str, spec: dict, address: str, rpc, b
     for chk in spec.get("check_any") or []:
         target = catalog.resolve_contract(chk["target"], proto, book_vars)
         try:
-            ok = _read(rpc, target, chk["read"], [address])[0]
+            v = _read(rpc, target, chk["read"], [address])[0]
         except Exception:  # noqa: BLE001 - a factory that reverts does not vouch for the address
-            ok = False
-        if ok is True:
+            v = None
+        if "expect" in chk:  # a status read (Flex Registry.market_status == ENDORSED)
+            ok = isinstance(v, int) and not isinstance(v, bool) and v == chk["expect"]
+        else:
+            ok = v is True
+        if ok:
             return f"{chk['target']}.{parse_signature(chk['read']).name}"
     return None
 
@@ -205,6 +211,10 @@ def resolve(catalog: Catalog, proto: str, action: dict, params: dict, rpc, book_
                                    + ", ".join(f"{c['target']}.{c['read'].split('(')[0]}" for c in spec["check_any"])
                                    + "; refusing")
             fields = _address_fields(rpc, addr, spec, where)
+            for f in spec.get("require_self") or []:
+                if str(fields.get(f) or "").lower() != addr.lower():
+                    raise LookupFailed(f"{where}: {f} is {fields.get(f)}, not {addr}: the contracts do not point "
+                                       f"back at each other; refusing")
             _check_tokens(catalog, where, spec, fields)
             out[name] = addr
             pinned = out.setdefault(PINNED, set())
