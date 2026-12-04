@@ -1,8 +1,8 @@
 {
  "_meta": {
   "1": {
-   "block": 26342157,
-   "checked": "2026-11-04"
+   "block": 26551752,
+   "checked": "2026-12-03"
   }
  },
  "1:0x0000000f2eb9f69274678c76222b35eec7588a65": {
@@ -557,7 +557,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "tBTC v2",
@@ -647,7 +647,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Euro Coin",
@@ -868,7 +868,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Wrapped BTC",
@@ -1606,7 +1606,7 @@
     "got": "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925"
    }
   ],
-  "implementation": "0xAbc1195C5d34DDeBc36885a980A3009BB6f6Db9E",
+  "implementation": "0xd8E843ABa728b375Acc45E47d08F1879bF7B80B9",
   "admin": "0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779",
   "name": "Compound USDT",
   "symbol": "cUSDTv3"
@@ -1778,7 +1778,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Gho Token",
@@ -2104,7 +2104,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "USDe",
@@ -2201,7 +2201,7 @@
     "got": "0x4e033931ad43597d96D6bcc25c280717730B58B1"
    }
   ],
-  "implementation": "0x78680A9AC74B093571e7a5b76636248F031D9bC2"
+  "implementation": "0x13Fa6017A1d0479ad3117e7E80B785Cc1372D0F3"
  },
  "1:0x4e2a4d9b3df7aae73b418bd39f3af9e148e3f479": {
   "code": true,
@@ -2244,6 +2244,16 @@
   ],
   "name": "Curve.fi crvUSDUSDT-f Gauge Deposit",
   "symbol": "crvUSDUSDT-f-gauge"
+ },
+ "1:0x4e8341c77c94cce982ab96d92bb28d69f4638290": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "registry.DADDY() == $self",
+    "ok": true,
+    "got": "0x4e8341C77c94cCE982AB96d92BB28D69f4638290"
+   }
+  ]
  },
  "1:0x4e89b83f426fed3f2ef7bb2d7eb5b53e288e1a13": {
   "code": true,
@@ -2358,7 +2368,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "ChainLink Token",
@@ -2391,7 +2401,7 @@
     "got": "0x52Aa899454998Be5b000Ad077a46Bbe360F4e497"
    }
   ],
-  "implementation": "0xCc331daf69752BEcE3DC98dBC63eAcd5092266A2",
+  "implementation": "0x8bDD171da967345a23Af927051E8860E6b9fAFe7",
   "admin": "0x2386DC45AdDed673317eF068992F19421B481F4c"
  },
  "1:0x5300a1a15135ea4dc7ad5a167152c01efc9b192a": {
@@ -2590,7 +2600,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Lido DAO Token",
@@ -2841,7 +2851,7 @@
    {
     "id": "$self.POLICY() == ybWETH_policy",
     "ok": true,
-    "got": "0xAEa95d551154443E73565bE724d59D63d72f8A7d"
+    "got": "0xC4561F25034Bc70CED5f034E863dD150f2bA763a"
    }
   ],
   "name": "Yield Basis WETH",
@@ -2853,7 +2863,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "ether.fi BTC",
@@ -3026,7 +3036,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Dai Stablecoin",
@@ -3053,7 +3063,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "PayPal USD",
@@ -3185,6 +3195,16 @@
   "implementation": "0x6175ddEc3B9b38c88157C10A01ed4A3fa8639cC6",
   "name": "Spark USDG",
   "symbol": "spUSDG"
+ },
+ "1:0x6ff7c7e338afc2804e815415205e1ecb69682430": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.creditManager() == credit_manager",
+    "ok": true,
+    "got": "0x79C6C1ce5B12abCC3E407ce8C160eE1160250921"
+   }
+  ]
  },
  "1:0x70ee0a6db4f5a2dc4d9c0b57be97b9987e75bafd": {
   "code": true,
@@ -3400,7 +3420,7 @@
    {
     "id": "$self.creditFacade() == credit_facade",
     "ok": true,
-    "got": "0x9515AB9BB73A9642F1a93Ba7C2790e9d08227f9a"
+    "got": "0x6FF7C7e338afC2804E815415205E1eCB69682430"
    }
   ],
   "name": "Tier #I"
@@ -3609,7 +3629,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Wrapped liquid staked Ether 2.0",
@@ -3621,7 +3641,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0x5D4Aa78B08Bc7C530e21bf7447988b1Be7991322",
@@ -3719,10 +3739,10 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
-  "implementation": "0xE15382BC6968a50C5Ff5aF193D03de6BE4d0270f",
+  "implementation": "0x78C6f7b9192d72Df65f68514E55dF506BB2A3029",
   "admin": "0xbae061C73876952aa2C5e483B74DfA785425f879",
   "name": "Lombard Staked Bitcoin",
   "symbol": "LBTC"
@@ -3733,7 +3753,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0x9747a0d261c2d56Eb93f542068e5d1E23170fa9e",
@@ -3795,7 +3815,7 @@
     "got": "0x84db6eE82b7Cf3b47E8F19270abdE5718B936670"
    }
   ],
-  "implementation": "0xEcce8778214Fd9fe37C141a00cFf19853Ef5Bc4A",
+  "implementation": "0x0dA3f9b08D80172C4516E9d855b10A86e5FA12CA",
   "admin": "0xCc4E08A5BFA887621Ad68826a0D5913d7a2cb392"
  },
  "1:0x853d955acef822db058eb8505911ed77f175b99e": {
@@ -3804,7 +3824,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Frax",
@@ -3891,7 +3911,7 @@
     "got": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
    }
   ],
-  "implementation": "0x728a138A4823392C2EFA55e028d434F526fE03CF"
+  "implementation": "0x4295Fe69b3e978Eb511e4558B4407AD871612fCb"
  },
  "1:0x880a371ce2c5dbb2eb47ec0023b358e8ae80071b": {
   "code": true,
@@ -4192,6 +4212,16 @@
   "implementation": "0xb3d4f2C2123f8C3CA85aE7A6D48aA2ef049c79bA",
   "admin": "0xcAb791D0D44eBaC17378fF2AF6356c012F15c9e6"
  },
+ "1:0x9117440a7d03238905d1c8908157bd7a547c77c8": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.DADDY() == daddy",
+    "ok": true,
+    "got": "0x4e8341C77c94cCE982AB96d92BB28D69f4638290"
+   }
+  ]
+ },
  "1:0x91b7d78bf92db564221f6b5aee744d1727d1dd1e": {
   "code": true,
   "proofs": [
@@ -4301,13 +4331,7 @@
  },
  "1:0x9515ab9bb73a9642f1a93ba7c2790e9d08227f9a": {
   "code": true,
-  "proofs": [
-   {
-    "id": "$self.creditManager() == credit_manager",
-    "ok": true,
-    "got": "0x79C6C1ce5B12abCC3E407ce8C160eE1160250921"
-   }
-  ]
+  "proofs": []
  },
  "1:0x9518c9063eb0262d791f38d8d6eb0aca33c63ed0": {
   "code": true,
@@ -4512,7 +4536,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Staked USDe",
@@ -4579,7 +4603,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "USD Coin",
@@ -4591,7 +4615,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0x7159107483e623707C18C6E06cBc095bd0717783",
@@ -4613,7 +4637,7 @@
     "got": "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925"
    }
   ],
-  "implementation": "0xb647A44d6893e5328F3E307FAdA767197daF4f51",
+  "implementation": "0x2a0c96f742DBe81BAb9B13628f7F070fF1a5C8f9",
   "admin": "0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779",
   "name": "Compound WETH",
   "symbol": "cWETHv3"
@@ -4672,7 +4696,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0x4C22fFd479637EA0eD61D451CBe6355627283358",
@@ -5014,7 +5038,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Rocket Pool ETH",
@@ -5047,13 +5071,7 @@
  },
  "1:0xaea95d551154443e73565be724d59d63d72f8a7d": {
   "code": true,
-  "proofs": [
-   {
-    "id": "ybWETH_pool.POLICY() == $self",
-    "ok": true,
-    "got": "0xAEa95d551154443E73565bE724d59D63d72f8A7d"
-   }
-  ]
+  "proofs": []
  },
  "1:0xaeec321a209964aabfff539807ae882917e7b4db": {
   "code": true,
@@ -5299,7 +5317,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Balancer",
@@ -5530,7 +5548,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Coinbase Wrapped Staked ETH",
@@ -5552,7 +5570,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0x9bD289b14Dd6E0782aF82eEb3FCfeed4354CDA2C",
@@ -5610,7 +5628,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Wrapped Ether",
@@ -5678,7 +5696,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0x9D6d77a21702b9AFcF924983fbFB84AAAAe79589",
@@ -5820,10 +5838,25 @@
     "got": "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925"
    }
   ],
-  "implementation": "0x63e749153BaF1838f63cA22c275370BD2B1cEB15",
+  "implementation": "0x0B07565A8ef48170e15918b251EbD95109B23255",
   "admin": "0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779",
   "name": "Compound USDC",
   "symbol": "cUSDCv3"
+ },
+ "1:0xc4561f25034bc70ced5f034e863dd150f2ba763a": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "ybWETH_pool.POLICY() == $self",
+    "ok": true,
+    "got": "0xC4561F25034Bc70CED5f034E863dD150f2bA763a"
+   },
+   {
+    "id": "$self.POOL() == ybWETH_pool",
+    "ok": true,
+    "got": "0x656341Ef90b622c6634e0573772FfB7f3669b9f3"
+   }
+  ]
  },
  "1:0xc528f0c91cfae4fd86a68f6dfd4d7284707bec68": {
   "code": true,
@@ -5947,7 +5980,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Coinbase Wrapped BTC",
@@ -6018,7 +6051,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3",
@@ -6189,7 +6222,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0xD1A622566F277AA76c3C47A30469432AAec95E38",
@@ -6392,7 +6425,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Tether USD",
@@ -6428,7 +6461,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0x1923DfeE706A8E78157416C29cBCCFDe7cdF4102",
@@ -6565,7 +6598,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "implementation": "0xFACd5ff359aDf87822374275699Dd518aAf9a65F",
@@ -6703,7 +6736,7 @@
     "got": "0xE95A203B1a91a908F9B9CE46459d101078c2c3cb"
    }
   ],
-  "implementation": "0xE672E0E0101A7F58d728751E2a5e6Da5Ff1FDa64",
+  "implementation": "0xDCB25C59D9DFc4A8B2E7A3a3DEDBcB3ff06D5A06",
   "admin": "0xCc4E08A5BFA887621Ad68826a0D5913d7a2cb392",
   "name": "Ankr Staked ETH",
   "symbol": "ankrETH"
@@ -6880,7 +6913,7 @@
    {
     "id": "aave_v3.pool.getReservesList() contains $self",
     "ok": true,
-    "got": "67 addresses"
+    "got": "68 addresses"
    }
   ],
   "name": "Staked ETH",

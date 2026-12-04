@@ -700,7 +700,16 @@ def validate_card(catalog: Catalog, card: Card) -> list[str]:
             for chk in lk.get("check_any") or []:
                 try:
                     sig = parse_signature(chk.get("read") or "")
-                    if [p.type for p in sig.params] != ["address"] or [p.type for p in sig.outputs] != ["bool"]:
+                    outs = [p.type for p in sig.outputs]
+                    if "expect" in chk:  # a status read: (address) returns (uintN) == expect
+                        exp = chk["expect"]
+                        if (len(outs) != 1 or not outs[0].startswith("uint") or not isinstance(exp, int)
+                                or isinstance(exp, bool) or exp <= 0):
+                            errs.append(f"{card.protocol} lookup {lname}: check {sig.name} with `expect` must be "
+                                        f"(address) returns (uintN) and expect a positive integer")
+                        if [p.type for p in sig.params] != ["address"]:
+                            errs.append(f"{card.protocol} lookup {lname}: check {sig.name} must take (address)")
+                    elif [p.type for p in sig.params] != ["address"] or outs != ["bool"]:
                         errs.append(f"{card.protocol} lookup {lname}: check {sig.name} must be (address) returns (bool)")
                     if not catalog.resolve_contract(chk.get("target", ""), card.protocol):
                         errs.append(f"{card.protocol} lookup {lname}: check target {chk.get('target')} has no address")
@@ -711,6 +720,9 @@ def validate_card(catalog: Catalog, card: Card) -> list[str]:
             except CardError as e:
                 errs.append(f"{card.protocol} lookup {lname}: {e}")
                 fields = {}
+            for f in lk.get("require_self") or []:
+                if fields.get(f) != "address":
+                    errs.append(f"{card.protocol} lookup {lname}: require_self field {f!r} is not an address field")
             for key in ("tokens", "derived_tokens", "uncatalogued_code"):
                 for f in lk.get(key) or []:
                     if f == "$self" and key == "derived_tokens":

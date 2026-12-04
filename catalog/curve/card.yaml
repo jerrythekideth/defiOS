@@ -719,6 +719,458 @@ actions:
       - target: RLUSD_USDC_gauge
         sig: "deposit(uint256 _value)"
         args: { _value: $amount }
+  steth_pool_swap_ETH_to_stETH:
+    summary: "ETH -> stETH (swap in steth_pool), paid to the Vault"
+    input: ETH
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: steth_pool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+        send: true
+    note: "--param min_out=<raw units of stETH> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = ETH, 1 = stETH"
+  steth_pool_swap_stETH_to_ETH:
+    summary: "stETH -> ETH (swap in steth_pool), paid to the Vault"
+    input: lido.stETH
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: lido.stETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: steth_pool, amount: $amount }
+      - target: steth_pool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of ETH> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); ETH out is paid as native ETH; coins: 0 = ETH, 1 = stETH"
+  threepool_swap_DAI_to_USDC:
+    summary: "DAI -> USDC (swap in threepool), paid to the Vault"
+    input: stablecoins.DAI
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stablecoins.DAI
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: threepool, amount: $amount }
+      - target: threepool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDC> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = DAI, 1 = USDC, 2 = USDT"
+  threepool_swap_DAI_to_USDT:
+    summary: "DAI -> USDT (swap in threepool), paid to the Vault"
+    input: stablecoins.DAI
+    defaults: { i: 0, j: 2 }
+    calls:
+      - target: stablecoins.DAI
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: threepool, amount: $amount }
+      - target: threepool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDT> = get_dy(0, 2, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = DAI, 1 = USDC, 2 = USDT"
+  threepool_swap_USDC_to_DAI:
+    summary: "USDC -> DAI (swap in threepool), paid to the Vault"
+    input: stablecoins.USDC
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: stablecoins.USDC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: threepool, amount: $amount }
+      - target: threepool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of DAI> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = DAI, 1 = USDC, 2 = USDT"
+  threepool_swap_USDC_to_USDT:
+    summary: "USDC -> USDT (swap in threepool), paid to the Vault"
+    input: stablecoins.USDC
+    defaults: { i: 1, j: 2 }
+    calls:
+      - target: stablecoins.USDC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: threepool, amount: $amount }
+      - target: threepool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDT> = get_dy(1, 2, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = DAI, 1 = USDC, 2 = USDT"
+  threepool_swap_USDT_to_DAI:
+    summary: "USDT -> DAI (swap in threepool), paid to the Vault"
+    input: stablecoins.USDT
+    defaults: { i: 2, j: 0 }
+    calls:
+      - target: stablecoins.USDT
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: threepool, amount: $amount }
+      - target: threepool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of DAI> = get_dy(2, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = DAI, 1 = USDC, 2 = USDT"
+  threepool_swap_USDT_to_USDC:
+    summary: "USDT -> USDC (swap in threepool), paid to the Vault"
+    input: stablecoins.USDT
+    defaults: { i: 2, j: 1 }
+    calls:
+      - target: stablecoins.USDT
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: threepool, amount: $amount }
+      - target: threepool
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDC> = get_dy(2, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = DAI, 1 = USDC, 2 = USDT"
+  cvxeth_pool_swap_WETH_to_CVX:
+    summary: "WETH -> CVX (swap in cvxeth_pool), paid to the Vault"
+    input: weth.WETH
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: cvxeth_pool, amount: $amount }
+      - target: cvxeth_pool
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of CVX> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = WETH, 1 = CVX"
+  cvxeth_pool_swap_CVX_to_WETH:
+    summary: "CVX -> WETH (swap in cvxeth_pool), paid to the Vault"
+    input: convex.CVX
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: convex.CVX
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: cvxeth_pool, amount: $amount }
+      - target: cvxeth_pool
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WETH> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = WETH, 1 = CVX"
+  osETH_rETH_swap_osETH_to_rETH:
+    summary: "osETH -> rETH (swap in osETH_rETH), paid to the Vault"
+    input: stakewise_v3.osETH
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stakewise_v3.osETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: osETH_rETH, amount: $amount }
+      - target: osETH_rETH
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of rETH> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = osETH, 1 = rETH"
+  osETH_rETH_swap_rETH_to_osETH:
+    summary: "rETH -> osETH (swap in osETH_rETH), paid to the Vault"
+    input: rocket_pool.rETH
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: rocket_pool.rETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: osETH_rETH, amount: $amount }
+      - target: osETH_rETH
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of osETH> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = osETH, 1 = rETH"
+  stETH_ng_f_swap_ETH_to_stETH:
+    summary: "ETH -> stETH (swap in stETH_ng_f), paid to the Vault"
+    input: ETH
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stETH_ng_f
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+        send: true
+    note: "--param min_out=<raw units of stETH> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = ETH, 1 = stETH"
+  stETH_ng_f_swap_stETH_to_ETH:
+    summary: "stETH -> ETH (swap in stETH_ng_f), paid to the Vault"
+    input: lido.stETH
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: lido.stETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: stETH_ng_f, amount: $amount }
+      - target: stETH_ng_f
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of ETH> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); ETH out is paid as native ETH; coins: 0 = ETH, 1 = stETH"
+  weeth_ng_swap_WETH_to_weETH:
+    summary: "WETH -> weETH (swap in weeth_ng), paid to the Vault"
+    input: weth.WETH
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: weeth_ng, amount: $amount }
+      - target: weeth_ng
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of weETH> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = WETH, 1 = weETH"
+  weeth_ng_swap_weETH_to_WETH:
+    summary: "weETH -> WETH (swap in weeth_ng), paid to the Vault"
+    input: etherfi.weETH
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: etherfi.weETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: weeth_ng, amount: $amount }
+      - target: weeth_ng
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WETH> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = WETH, 1 = weETH"
+  crvUSDUSDT_f_swap_USDT_to_crvUSD:
+    summary: "USDT -> crvUSD (swap in crvUSDUSDT_f), paid to the Vault"
+    input: stablecoins.USDT
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stablecoins.USDT
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDUSDT_f, amount: $amount }
+      - target: crvUSDUSDT_f
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of crvUSD> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = crvUSD"
+  crvUSDUSDT_f_swap_crvUSD_to_USDT:
+    summary: "crvUSD -> USDT (swap in crvUSDUSDT_f), paid to the Vault"
+    input: stablecoins.crvUSD
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: stablecoins.crvUSD
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDUSDT_f, amount: $amount }
+      - target: crvUSDUSDT_f
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDT> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = crvUSD"
+  crvUSDUSDC_f_swap_USDC_to_crvUSD:
+    summary: "USDC -> crvUSD (swap in crvUSDUSDC_f), paid to the Vault"
+    input: stablecoins.USDC
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stablecoins.USDC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDUSDC_f, amount: $amount }
+      - target: crvUSDUSDC_f
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of crvUSD> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDC, 1 = crvUSD"
+  crvUSDUSDC_f_swap_crvUSD_to_USDC:
+    summary: "crvUSD -> USDC (swap in crvUSDUSDC_f), paid to the Vault"
+    input: stablecoins.crvUSD
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: stablecoins.crvUSD
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDUSDC_f, amount: $amount }
+      - target: crvUSDUSDC_f
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDC> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDC, 1 = crvUSD"
+  crvUSDTWBTCWETH_swap_USDT_to_WBTC:
+    summary: "USDT -> WBTC (swap in crvUSDTWBTCWETH), paid to the Vault"
+    input: stablecoins.USDT
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stablecoins.USDT
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDTWBTCWETH, amount: $amount }
+      - target: crvUSDTWBTCWETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WBTC> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = WBTC, 2 = WETH"
+  crvUSDTWBTCWETH_swap_USDT_to_WETH:
+    summary: "USDT -> WETH (swap in crvUSDTWBTCWETH), paid to the Vault"
+    input: stablecoins.USDT
+    defaults: { i: 0, j: 2 }
+    calls:
+      - target: stablecoins.USDT
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDTWBTCWETH, amount: $amount }
+      - target: crvUSDTWBTCWETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WETH> = get_dy(0, 2, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = WBTC, 2 = WETH"
+  crvUSDTWBTCWETH_swap_WBTC_to_USDT:
+    summary: "WBTC -> USDT (swap in crvUSDTWBTCWETH), paid to the Vault"
+    input: tokens.WBTC
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: tokens.WBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDTWBTCWETH, amount: $amount }
+      - target: crvUSDTWBTCWETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDT> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = WBTC, 2 = WETH"
+  crvUSDTWBTCWETH_swap_WBTC_to_WETH:
+    summary: "WBTC -> WETH (swap in crvUSDTWBTCWETH), paid to the Vault"
+    input: tokens.WBTC
+    defaults: { i: 1, j: 2 }
+    calls:
+      - target: tokens.WBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDTWBTCWETH, amount: $amount }
+      - target: crvUSDTWBTCWETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WETH> = get_dy(1, 2, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = WBTC, 2 = WETH"
+  crvUSDTWBTCWETH_swap_WETH_to_USDT:
+    summary: "WETH -> USDT (swap in crvUSDTWBTCWETH), paid to the Vault"
+    input: weth.WETH
+    defaults: { i: 2, j: 0 }
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDTWBTCWETH, amount: $amount }
+      - target: crvUSDTWBTCWETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDT> = get_dy(2, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = WBTC, 2 = WETH"
+  crvUSDTWBTCWETH_swap_WETH_to_WBTC:
+    summary: "WETH -> WBTC (swap in crvUSDTWBTCWETH), paid to the Vault"
+    input: weth.WETH
+    defaults: { i: 2, j: 1 }
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: crvUSDTWBTCWETH, amount: $amount }
+      - target: crvUSDTWBTCWETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WBTC> = get_dy(2, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDT, 1 = WBTC, 2 = WETH"
+  BTCGHOETH_swap_GHO_to_cbBTC:
+    summary: "GHO -> cbBTC (swap in BTCGHOETH), paid to the Vault"
+    input: stablecoins.GHO
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stablecoins.GHO
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: BTCGHOETH, amount: $amount }
+      - target: BTCGHOETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of cbBTC> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = GHO, 1 = cbBTC, 2 = WETH"
+  BTCGHOETH_swap_GHO_to_WETH:
+    summary: "GHO -> WETH (swap in BTCGHOETH), paid to the Vault"
+    input: stablecoins.GHO
+    defaults: { i: 0, j: 2 }
+    calls:
+      - target: stablecoins.GHO
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: BTCGHOETH, amount: $amount }
+      - target: BTCGHOETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WETH> = get_dy(0, 2, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = GHO, 1 = cbBTC, 2 = WETH"
+  BTCGHOETH_swap_cbBTC_to_GHO:
+    summary: "cbBTC -> GHO (swap in BTCGHOETH), paid to the Vault"
+    input: tokens.cbBTC
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: tokens.cbBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: BTCGHOETH, amount: $amount }
+      - target: BTCGHOETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of GHO> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = GHO, 1 = cbBTC, 2 = WETH"
+  BTCGHOETH_swap_cbBTC_to_WETH:
+    summary: "cbBTC -> WETH (swap in BTCGHOETH), paid to the Vault"
+    input: tokens.cbBTC
+    defaults: { i: 1, j: 2 }
+    calls:
+      - target: tokens.cbBTC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: BTCGHOETH, amount: $amount }
+      - target: BTCGHOETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of WETH> = get_dy(1, 2, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = GHO, 1 = cbBTC, 2 = WETH"
+  BTCGHOETH_swap_WETH_to_GHO:
+    summary: "WETH -> GHO (swap in BTCGHOETH), paid to the Vault"
+    input: weth.WETH
+    defaults: { i: 2, j: 0 }
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: BTCGHOETH, amount: $amount }
+      - target: BTCGHOETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of GHO> = get_dy(2, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = GHO, 1 = cbBTC, 2 = WETH"
+  BTCGHOETH_swap_WETH_to_cbBTC:
+    summary: "WETH -> cbBTC (swap in BTCGHOETH), paid to the Vault"
+    input: weth.WETH
+    defaults: { i: 2, j: 1 }
+    calls:
+      - target: weth.WETH
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: BTCGHOETH, amount: $amount }
+      - target: BTCGHOETH
+        sig: "exchange(uint256 i, uint256 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of cbBTC> = get_dy(2, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = GHO, 1 = cbBTC, 2 = WETH"
+  USDeUSDC_swap_USDe_to_USDC:
+    summary: "USDe -> USDC (swap in USDeUSDC), paid to the Vault"
+    input: ethena.USDe
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: ethena.USDe
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: USDeUSDC, amount: $amount }
+      - target: USDeUSDC
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDC> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDe, 1 = USDC"
+  USDeUSDC_swap_USDC_to_USDe:
+    summary: "USDC -> USDe (swap in USDeUSDC), paid to the Vault"
+    input: stablecoins.USDC
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: stablecoins.USDC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: USDeUSDC, amount: $amount }
+      - target: USDeUSDC
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDe> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDe, 1 = USDC"
+  MtEthena_swap_sDAI_to_sUSDe:
+    summary: "sDAI -> sUSDe (swap in MtEthena), paid to the Vault"
+    input: sky.sDAI
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: sky.sDAI
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: MtEthena, amount: $amount }
+      - target: MtEthena
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of sUSDe> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = sDAI, 1 = sUSDe"
+  MtEthena_swap_sUSDe_to_sDAI:
+    summary: "sUSDe -> sDAI (swap in MtEthena), paid to the Vault"
+    input: ethena.sUSDe
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: ethena.sUSDe
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: MtEthena, amount: $amount }
+      - target: MtEthena
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of sDAI> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = sDAI, 1 = sUSDe"
+  RLUSD_USDC_swap_USDC_to_RLUSD:
+    summary: "USDC -> RLUSD (swap in RLUSD_USDC), paid to the Vault"
+    input: stablecoins.USDC
+    defaults: { i: 0, j: 1 }
+    calls:
+      - target: stablecoins.USDC
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: RLUSD_USDC, amount: $amount }
+      - target: RLUSD_USDC
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of RLUSD> = get_dy(0, 1, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDC, 1 = RLUSD"
+  RLUSD_USDC_swap_RLUSD_to_USDC:
+    summary: "RLUSD -> USDC (swap in RLUSD_USDC), paid to the Vault"
+    input: tokens.RLUSD
+    defaults: { i: 1, j: 0 }
+    calls:
+      - target: tokens.RLUSD
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: RLUSD_USDC, amount: $amount }
+      - target: RLUSD_USDC
+        sig: "exchange(int128 i, int128 j, uint256 dx, uint256 min_dy)"
+        args: { i: $i, j: $j, dx: $amount, min_dy: $min_out }
+    note: "--param min_out=<raw units of USDC> = get_dy(1, 0, dx) minus your slippage; output goes to msg.sender (the Vault); coins: 0 = USDC, 1 = RLUSD"
   unstake:
     summary: "gauge token -> its Curve LP (unstake), back to the Vault"
     tokens: [steCRV_gauge, 3Crv_gauge, crvCVXETH_gauge, osETH_rETH_gauge, ETH_ETH_gauge, stETH_ng_f_gauge, OETH_WETH_gauge, weeth_ng_gauge, crvUSDUSDT_f_gauge, crvUSDUSDC_f_gauge, crvUSDTWBTCWETH_gauge, BTCGHOETH_gauge, USDeUSDC_gauge, MtEthena_gauge, RLUSD_USDC_gauge]

@@ -2,8 +2,8 @@
  "schema": "defios.registry/1",
  "proofs_checked": {
   "1": {
-   "block": 26342157,
-   "checked": "2026-11-04"
+   "block": 26551752,
+   "checked": "2026-12-03"
   }
  },
  "protocols": {
@@ -258,6 +258,12 @@
     "BTCGHOETH_remove",
     "BTCGHOETH_remove_one",
     "BTCGHOETH_stake",
+    "BTCGHOETH_swap_GHO_to_WETH",
+    "BTCGHOETH_swap_GHO_to_cbBTC",
+    "BTCGHOETH_swap_WETH_to_GHO",
+    "BTCGHOETH_swap_WETH_to_cbBTC",
+    "BTCGHOETH_swap_cbBTC_to_GHO",
+    "BTCGHOETH_swap_cbBTC_to_WETH",
     "ETH_ETH_add_WETH",
     "ETH_ETH_remove",
     "ETH_ETH_remove_one",
@@ -267,6 +273,8 @@
     "MtEthena_remove",
     "MtEthena_remove_one",
     "MtEthena_stake",
+    "MtEthena_swap_sDAI_to_sUSDe",
+    "MtEthena_swap_sUSDe_to_sDAI",
     "OETH_WETH_add_WETH",
     "OETH_WETH_remove",
     "OETH_WETH_remove_one",
@@ -275,11 +283,15 @@
     "RLUSD_USDC_remove",
     "RLUSD_USDC_remove_one",
     "RLUSD_USDC_stake",
+    "RLUSD_USDC_swap_RLUSD_to_USDC",
+    "RLUSD_USDC_swap_USDC_to_RLUSD",
     "USDeUSDC_add_USDC",
     "USDeUSDC_add_USDe",
     "USDeUSDC_remove",
     "USDeUSDC_remove_one",
     "USDeUSDC_stake",
+    "USDeUSDC_swap_USDC_to_USDe",
+    "USDeUSDC_swap_USDe_to_USDC",
     "claim_crv",
     "claim_rewards",
     "crvUSDTWBTCWETH_add_USDT",
@@ -287,46 +299,72 @@
     "crvUSDTWBTCWETH_remove",
     "crvUSDTWBTCWETH_remove_one",
     "crvUSDTWBTCWETH_stake",
+    "crvUSDTWBTCWETH_swap_USDT_to_WBTC",
+    "crvUSDTWBTCWETH_swap_USDT_to_WETH",
+    "crvUSDTWBTCWETH_swap_WBTC_to_USDT",
+    "crvUSDTWBTCWETH_swap_WBTC_to_WETH",
+    "crvUSDTWBTCWETH_swap_WETH_to_USDT",
+    "crvUSDTWBTCWETH_swap_WETH_to_WBTC",
     "crvUSDUSDC_f_add_USDC",
     "crvUSDUSDC_f_add_crvUSD",
     "crvUSDUSDC_f_remove",
     "crvUSDUSDC_f_remove_one",
     "crvUSDUSDC_f_stake",
+    "crvUSDUSDC_f_swap_USDC_to_crvUSD",
+    "crvUSDUSDC_f_swap_crvUSD_to_USDC",
     "crvUSDUSDT_f_add_USDT",
     "crvUSDUSDT_f_add_crvUSD",
     "crvUSDUSDT_f_remove",
     "crvUSDUSDT_f_remove_one",
     "crvUSDUSDT_f_stake",
+    "crvUSDUSDT_f_swap_USDT_to_crvUSD",
+    "crvUSDUSDT_f_swap_crvUSD_to_USDT",
     "cvxeth_pool_add_CVX",
     "cvxeth_pool_add_WETH",
     "cvxeth_pool_remove",
     "cvxeth_pool_remove_one",
     "cvxeth_pool_stake",
+    "cvxeth_pool_swap_CVX_to_WETH",
+    "cvxeth_pool_swap_WETH_to_CVX",
     "osETH_rETH_remove",
     "osETH_rETH_remove_one",
     "osETH_rETH_stake",
+    "osETH_rETH_swap_osETH_to_rETH",
+    "osETH_rETH_swap_rETH_to_osETH",
     "stETH_ng_f_add_ETH",
     "stETH_ng_f_add_stETH",
     "stETH_ng_f_remove",
     "stETH_ng_f_remove_one",
     "stETH_ng_f_stake",
+    "stETH_ng_f_swap_ETH_to_stETH",
+    "stETH_ng_f_swap_stETH_to_ETH",
     "steth_pool_add_ETH",
     "steth_pool_add_stETH",
     "steth_pool_remove",
     "steth_pool_remove_one",
     "steth_pool_stake",
+    "steth_pool_swap_ETH_to_stETH",
+    "steth_pool_swap_stETH_to_ETH",
     "threepool_add_DAI",
     "threepool_add_USDC",
     "threepool_add_USDT",
     "threepool_remove",
     "threepool_remove_one",
     "threepool_stake",
+    "threepool_swap_DAI_to_USDC",
+    "threepool_swap_DAI_to_USDT",
+    "threepool_swap_USDC_to_DAI",
+    "threepool_swap_USDC_to_USDT",
+    "threepool_swap_USDT_to_DAI",
+    "threepool_swap_USDT_to_USDC",
     "unstake",
     "weeth_ng_add_WETH",
     "weeth_ng_add_weETH",
     "weeth_ng_remove",
     "weeth_ng_remove_one",
-    "weeth_ng_stake"
+    "weeth_ng_stake",
+    "weeth_ng_swap_WETH_to_weETH",
+    "weeth_ng_swap_weETH_to_WETH"
    ]
   },
   "dialectic": {
@@ -371,6 +409,26 @@
     "request_unstake_weeth",
     "withdraw_liquid_eth",
     "withdraw_liquid_usd"
+   ]
+  },
+  "flex": {
+   "name": "Flex (flexmeow): fixed-rate CDP markets, TroveManager + Yearn V3 Lender per market",
+   "status": "draft",
+   "reviewed": false,
+   "chains": [
+    1
+   ],
+   "actions": [
+    "add_collateral",
+    "adjust_interest_rate",
+    "borrow",
+    "close_trove",
+    "lend",
+    "open_trove",
+    "redeem",
+    "remove_collateral",
+    "repay",
+    "withdraw"
    ]
   },
   "fluid": {
@@ -428,8 +486,10 @@
     "close_credit_account",
     "credit_account_multicall",
     "lend",
+    "lend_weth",
     "open_credit_account",
-    "withdraw"
+    "withdraw",
+    "withdraw_weth"
    ]
   },
   "infinifi": {
@@ -5455,7 +5515,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0xAbc1195C5d34DDeBc36885a980A3009BB6f6Db9E",
+     "implementation": "0xd8E843ABa728b375Acc45E47d08F1879bF7B80B9",
      "admin": "0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779"
     },
     "onchain": {
@@ -7118,7 +7178,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0x78680A9AC74B093571e7a5b76636248F031D9bC2"
+     "implementation": "0x13Fa6017A1d0479ad3117e7E80B785Cc1372D0F3"
     },
     "onchain": {},
     "note": "Aave v3 Prime market Pool"
@@ -7240,6 +7300,41 @@
      "symbol": "crvUSDUSDT-f-gauge"
     },
     "note": "Curve gauge for crvUSDUSDT_f: deposit the LP to earn CRV (claim with minter.mint(gauge))"
+   }
+  ],
+  "1:0x4e8341c77c94cce982ab96d92bb28d69f4638290": [
+   {
+    "chain_id": 1,
+    "address": "0x4e8341C77c94cCE982AB96d92BB28D69f4638290",
+    "protocol": "flex",
+    "protocol_name": "Flex (flexmeow): fixed-rate CDP markets, TroveManager + Yearn V3 Lender per market",
+    "name": "daddy",
+    "title": null,
+    "ref": "flex.daddy",
+    "category": "config",
+    "kind": "flex_daddy",
+    "eoa": false,
+    "aliases": [
+     "flex daddy"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: card, explorer"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/flex/card.yaml",
+     "explorer: https://eth.blockscout.com/address/0x4e8341C77c94cCE982AB96d92BB28D69f4638290 (verified daddy.vy)"
+    ],
+    "proofs": [
+     {
+      "id": "registry.DADDY() == $self",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "Flex governance contract (daddy.vy); owned by a 3/5 Safe. Endorses markets in the Registry"
    }
   ],
   "1:0x4e89b83f426fed3f2ef7bb2d7eb5b53e288e1a13": [
@@ -7622,7 +7717,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0xCc331daf69752BEcE3DC98dBC63eAcd5092266A2",
+     "implementation": "0x8bDD171da967345a23Af927051E8860E6b9fAFe7",
      "admin": "0x2386DC45AdDed673317eF068992F19421B481F4c"
     },
     "onchain": {},
@@ -9909,6 +10004,43 @@
     }
    }
   ],
+  "1:0x6ff7c7e338afc2804e815415205e1ecb69682430": [
+   {
+    "chain_id": 1,
+    "address": "0x6FF7C7e338afC2804E815415205E1eCB69682430",
+    "protocol": "gearbox_v3",
+    "protocol_name": "Gearbox v3 (lending pool + credit accounts)",
+    "name": "credit_facade",
+    "title": null,
+    "ref": "gearbox_v3.credit_facade",
+    "category": "market",
+    "kind": "gearbox_credit_facade_v3_11",
+    "eoa": false,
+    "aliases": [
+     "gearbox credit account",
+     "gearbox leverage",
+     "CA",
+     "credit facade"
+    ],
+    "status": "verified",
+    "why": [
+     "source card + onchain proof: $self.creditManager() == credit_manager"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/gearbox_v3/card.yaml"
+    ],
+    "proofs": [
+     {
+      "id": "$self.creditManager() == credit_manager",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "v3.11 (version() = 311); replaced the v3.10 facade on this credit manager"
+   }
+  ],
   "1:0x70ee0a6db4f5a2dc4d9c0b57be97b9987e75bafd": [
    {
     "chain_id": 1,
@@ -11433,7 +11565,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0xE15382BC6968a50C5Ff5aF193D03de6BE4d0270f",
+     "implementation": "0x78C6f7b9192d72Df65f68514E55dF506BB2A3029",
      "admin": "0xbae061C73876952aa2C5e483B74DfA785425f879"
     },
     "onchain": {
@@ -11650,7 +11782,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0xEcce8778214Fd9fe37C141a00cFf19853Ef5Bc4A",
+     "implementation": "0x0dA3f9b08D80172C4516E9d855b10A86e5FA12CA",
      "admin": "0xCc4E08A5BFA887621Ad68826a0D5913d7a2cb392"
     },
     "onchain": {},
@@ -11951,7 +12083,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0x728a138A4823392C2EFA55e028d434F526fE03CF"
+     "implementation": "0x4295Fe69b3e978Eb511e4558B4407AD871612fCb"
     },
     "onchain": {},
     "note": "Pool proxy; also the spender for supply/repay approvals"
@@ -12794,6 +12926,43 @@
     "note": "StrataCDO behind the USDe tranches (srUSDe.cdo())"
    }
   ],
+  "1:0x9117440a7d03238905d1c8908157bd7a547c77c8": [
+   {
+    "chain_id": 1,
+    "address": "0x9117440a7D03238905d1C8908157Bd7a547c77c8",
+    "protocol": "flex",
+    "protocol_name": "Flex (flexmeow): fixed-rate CDP markets, TroveManager + Yearn V3 Lender per market",
+    "name": "registry",
+    "title": null,
+    "ref": "flex.registry",
+    "category": "config",
+    "kind": "flex_registry",
+    "eoa": false,
+    "aliases": [
+     "flex registry",
+     "flexmeow registry"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: address-book, card, explorer"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/flex/card.yaml",
+     "address-book: https://github.com/flexmeow/flex-contracts/blob/main/script/README.md (current Registry)",
+     "explorer: https://eth.blockscout.com/address/0x9117440a7D03238905d1C8908157Bd7a547c77c8 (verified registry.vy)"
+    ],
+    "proofs": [
+     {
+      "id": "$self.DADDY() == daddy",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "market_status(tm): 1 ENDORSED, 2 UNENDORSED, 0 never endorsed. endorse / unendorse only by DADDY"
+   }
+  ],
   "1:0x91b7d78bf92db564221f6b5aee744d1727d1dd1e": [
    {
     "chain_id": 1,
@@ -13005,7 +13174,7 @@
      "name": "WETH Market",
      "symbol": "kpkWETH"
     },
-    "note": "Gearbox v3 lending pool (WETH); the scyETH credit manager borrows from it. Not called by any action"
+    "note": "Gearbox v3 lending pool (WETH); the scyETH credit manager borrows from it. gearbox_v3.lend_weth / withdraw_weth target"
    }
   ],
   "1:0x939e4c11e391a28cd81248163f3a2e595f12ce5e": [
@@ -13133,34 +13302,25 @@
     "address": "0x9515AB9BB73A9642F1a93Ba7C2790e9d08227f9a",
     "protocol": "gearbox_v3",
     "protocol_name": "Gearbox v3 (lending pool + credit accounts)",
-    "name": "credit_facade",
+    "name": "credit_facade_v3_10",
     "title": null,
-    "ref": "gearbox_v3.credit_facade",
+    "ref": "gearbox_v3.credit_facade_v3_10",
     "category": "market",
     "kind": "gearbox_credit_facade_v3_10",
     "eoa": false,
-    "aliases": [
-     "gearbox credit account",
-     "gearbox leverage",
-     "CA",
-     "credit facade"
-    ],
-    "status": "verified",
+    "aliases": [],
+    "status": "retired",
     "why": [
-     "source card + onchain proof: $self.creditManager() == credit_manager"
+     "marked retired in the card"
     ],
     "card_reviewed": false,
     "sources": [
      "card: catalog/gearbox_v3/card.yaml"
     ],
-    "proofs": [
-     {
-      "id": "$self.creditManager() == credit_manager",
-      "ok": true
-     }
-    ],
+    "proofs": [],
     "proxy": {},
-    "onchain": {}
+    "onchain": {},
+    "note": "replaced by credit_facade (v3.11): credit_manager.creditFacade() no longer names it, so every call through it reverts"
    }
   ],
   "1:0x9518c9063eb0262d791f38d8d6eb0aca33c63ed0": [
@@ -14037,7 +14197,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0xb647A44d6893e5328F3E307FAdA767197daF4f51",
+     "implementation": "0x2a0c96f742DBe81BAb9B13628f7F070fF1a5C8f9",
      "admin": "0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779"
     },
     "onchain": {
@@ -15270,34 +15430,26 @@
     "address": "0xAEa95d551154443E73565bE724d59D63d72f8A7d",
     "protocol": "yieldbasis",
     "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
-    "name": "ybWETH_policy",
+    "name": "ybWETH_policy_v1",
     "title": null,
-    "ref": "yieldbasis.ybWETH_policy",
+    "ref": "yieldbasis.ybWETH_policy_v1",
     "category": "config",
     "kind": "yb_oraclized_policy",
     "eoa": false,
-    "aliases": [
-     "YBOraclizedPolicy",
-     "yb weth pool policy"
-    ],
-    "status": "verified",
+    "aliases": [],
+    "status": "retired",
     "why": [
-     "independent sources: card, docs"
+     "marked retired in the card"
     ],
     "card_reviewed": false,
     "sources": [
      "card: catalog/yieldbasis/registry.yaml",
      "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
     ],
-    "proofs": [
-     {
-      "id": "ybWETH_pool.POLICY() == $self",
-      "ok": true
-     }
-    ],
+    "proofs": [],
     "proxy": {},
     "onchain": {},
-    "note": "pool fee / price_scale policy with the LT deposit gate: an LT.deposit whose debt is off the LEVAMM ratio by > ratio_tolerance reverts (\"LT deviation\")"
+    "note": "former yb-WETH pool policy; ybWETH_pool.POLICY() no longer names it"
    }
   ],
   "1:0xaeec321a209964aabfff539807ae882917e7b4db": [
@@ -17422,7 +17574,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0x63e749153BaF1838f63cA22c275370BD2B1cEB15",
+     "implementation": "0x0B07565A8ef48170e15918b251EbD95109B23255",
      "admin": "0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779"
     },
     "onchain": {
@@ -17430,6 +17582,46 @@
      "symbol": "cUSDCv3"
     },
     "note": "Comet proxy: base-token receipt (supplied USDC) and the spender for supply approvals"
+   }
+  ],
+  "1:0xc4561f25034bc70ced5f034e863dd150f2ba763a": [
+   {
+    "chain_id": 1,
+    "address": "0xC4561F25034Bc70CED5f034E863dD150f2bA763a",
+    "protocol": "yieldbasis",
+    "protocol_name": "Yield Basis (WETH market 10, gauge, YB rewards)",
+    "name": "ybWETH_policy",
+    "title": null,
+    "ref": "yieldbasis.ybWETH_policy",
+    "category": "config",
+    "kind": "yb_oraclized_policy",
+    "eoa": false,
+    "aliases": [
+     "YBOraclizedPolicy",
+     "yb weth pool policy"
+    ],
+    "status": "verified",
+    "why": [
+     "independent sources: card, explorer"
+    ],
+    "card_reviewed": false,
+    "sources": [
+     "card: catalog/yieldbasis/registry.yaml",
+     "explorer: https://eth.blockscout.com/address/0xC4561F25034Bc70CED5f034E863dD150f2bA763a?tab=contract (YBOraclizedPolicy, Vyper 0.4.3)"
+    ],
+    "proofs": [
+     {
+      "id": "ybWETH_pool.POLICY() == $self",
+      "ok": true
+     },
+     {
+      "id": "$self.POOL() == ybWETH_pool",
+      "ok": true
+     }
+    ],
+    "proxy": {},
+    "onchain": {},
+    "note": "pool fee / price_scale policy with the LT deposit gate: an LT.deposit whose debt is off the LEVAMM ratio by > ratio_tolerance reverts (\"LT deviation\"). Replaced 0xAEa9\u20268A7d onchain (pool.POLICY(), read 2026-12-03)"
    }
   ],
   "1:0xc528f0c91cfae4fd86a68f6dfd4d7284707bec68": [
@@ -20035,7 +20227,7 @@
      }
     ],
     "proxy": {
-     "implementation": "0xE672E0E0101A7F58d728751E2a5e6Da5Ff1FDa64",
+     "implementation": "0xDCB25C59D9DFc4A8B2E7A3a3DEDBcB3ff06D5A06",
      "admin": "0xCc4E08A5BFA887621Ad68826a0D5913d7a2cb392"
     },
     "onchain": {

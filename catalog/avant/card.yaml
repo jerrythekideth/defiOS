@@ -4,7 +4,7 @@ chain_id: 1
 status: draft
 reviewed: false
 sources:
-  - "verified source on Blockscout: AvantCoin, StakedAvantCoinV2, AvantMintingV2 (checked 2026-10-14)"
+  - "verified source on Blockscout: AvantCoin, StakedAvantCoinV2, AvantMintingV2 (checked 2026-10-14; mint / redeem signatures copied from the verified ABI 2026-12-03)"
   - "operator review draft, 2026-10-14 (vault-specific parts removed)"
   - "docs: https://docs.avantprotocol.com/security/contract-addresses (avUSD / savUSD on Ethereum are CCIP-bridged, read 2026-11-02)"
 
@@ -185,11 +185,15 @@ actions:
 
 dead_permissions:
   - target: minting
-    sig: "TODO: AvantMintingV2.mint signature not recorded yet"
+    sig: "mint((uint8 order_type, uint256 expiry, uint256 nonce, address benefactor, address beneficiary, address collateral_asset, uint256 collateral_amount, uint256 avantcoin_amount) order, (address[] addresses, uint256[] ratios) route, (uint8 signature_type, bytes signature_bytes) signature)"
     why: "mint is onlyRole(MINTER_ROLE): a vault's own call can never succeed"
   - target: minting
-    sig: "TODO: AvantMintingV2.redeem signature not recorded yet"
+    sig: "redeem((uint8 order_type, uint256 expiry, uint256 nonce, address benefactor, address beneficiary, address collateral_asset, uint256 collateral_amount, uint256 avantcoin_amount) order, (uint8 signature_type, bytes signature_bytes) signature)"
     why: "redeem is onlyRole(REDEEMER_ROLE)"
 
 not_needed:
+  - >
+    minting.setDelegatedSigner(address): lets one key sign RFQ orders for the Vault. Do not
+    permit it: the order's beneficiary is not fixed by the contract, so the delegate could
+    sign a redeem paying someone else.
   - "savETH.approve(...) for unstaking: cooldownShares burns the caller's own shares and unstake pays out from the silo"

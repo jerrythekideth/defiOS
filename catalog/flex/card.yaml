@@ -1,69 +1,192 @@
 protocol: flex
-name: "Flex Protocol (siUSD Trove Manager)"
+name: "Flex (flexmeow): fixed-rate CDP markets, TroveManager + Yearn V3 Lender per market"
 chain_id: 1
 status: draft
 reviewed: false
 sources:
-  - "Flex Protocol siUSD trove manager: 0x0d50e97b521d62e1509ca408ade621658c367bed"
-  - "Function selectors provided by Jerry 2026-11-03"
+  - "docs: https://flexmeow.com"
+  - "address-book: https://github.com/flexmeow/flex-contracts/blob/main/script/README.md"
+  - "explorer: verified Vyper source (registry.vy, trove_manager.vy) and Solidity (Lender.sol) on eth.blockscout.com"
+adding: >
+  Markets are not listed one by one: every action takes `--param market_address=<TroveManager>`
+  (the address in flexmeow.com/borrow/<addr>/borrow) and the lookups prove it onchain:
+  Registry.market_status(tm) must be 1 (ENDORSED, set only by DADDY) and the market's Lender must
+  name the TroveManager back (TROVE_MANAGER()). Anyone can deploy a market through the Factory, so
+  the Factory is not a trust anchor; only the Registry is. A Registry redeploy (the repo lists older
+  ones) means a new `registry` record.
 
 contracts:
-  trove_manager:
-    address: "0x0d50e97b521d62e1509ca408ade621658c367bed"
-    category: lending
-    kind: trove_manager
-    decimals: 18
-    aliases: [flex trove manager, siUSD trove manager]
-    note: "Flex Protocol siUSD lending: open, manage, and close troves"
-  siUSD:
-    ref: infinifi.siUSD
+  registry:
+    address: "0x9117440a7D03238905d1C8908157Bd7a547c77c8"
+    category: config
+    kind: flex_registry
+    aliases: ["flex registry", "flexmeow registry"]
+    note: "market_status(tm): 1 ENDORSED, 2 UNENDORSED, 0 never endorsed. endorse / unendorse only by DADDY"
+    sources:
+      - "address-book: https://github.com/flexmeow/flex-contracts/blob/main/script/README.md (current Registry)"
+      - "explorer: https://eth.blockscout.com/address/0x9117440a7D03238905d1C8908157Bd7a547c77c8 (verified registry.vy)"
+    proofs:
+      - { read: "DADDY() returns (address)", expect: daddy }
+  daddy:
+    address: "0x4e8341C77c94cCE982AB96d92BB28D69f4638290"
+    category: config
+    kind: flex_daddy
+    aliases: ["flex daddy"]
+    note: "Flex governance contract (daddy.vy); owned by a 3/5 Safe. Endorses markets in the Registry"
+    sources:
+      - "explorer: https://eth.blockscout.com/address/0x4e8341C77c94cCE982AB96d92BB28D69f4638290 (verified daddy.vy)"
+    proofs:
+      - { from: registry, read: "DADDY() returns (address)", expect: $self }
+
+# Any endorsed Flex market by its TroveManager address (--param market_address=0x…).
+lookups:
+  any_market:
+    param: market_address
+    kind: address
+    check_any:
+      - { target: registry, read: "market_status(address) returns (uint8)", expect: 1 }
+    reads:
+      lender: "lender() returns (address)"
+      borrow_token: "borrow_token() returns (address)"
+    derived:
+      lender_tm: { from: lender, read: "TROVE_MANAGER() returns (address)" }
+    require_self: [lender_tm]
+    tokens: [borrow_token]
+    derived_tokens: [lender]
+    warn: "Lender liquidity is mostly lent out: a withdraw beyond idle reverts, a redeem beyond idle is paid later via auctions."
+  any_trove_market:
+    param: market_address
+    kind: address
+    check_any:
+      - { target: registry, read: "market_status(address) returns (uint8)", expect: 1 }
+    reads:
+      lender: "lender() returns (address)"
+      borrow_token: "borrow_token() returns (address)"
+      collateral_token: "collateral_token() returns (address)"
+    derived:
+      lender_tm: { from: lender, read: "TROVE_MANAGER() returns (address)" }
+    require_self: [lender_tm]
+    tokens: [collateral_token, borrow_token]
+    warn: "A trove can be redeemed against (lowest interest rate first) and liquidated below the market's minimum collateral ratio."
+
+ui_routes_to_avoid:
+  - ui: "flexmeow.com leverage / one-click loop"
+    via: "LeverageZapper (OLD 0xbF3E…, NG 0x221d…, NGUnsafe), Swap Executor, Enso"
+    why: "swaps through opaque router bytecode via the TroveManager callback; never permit"
+  - ui: "TroveManager.approve(operator, approved)"
+    via: "operator approval"
+    why: "an operator can borrow and remove collateral from every trove of the owner; never permit"
+  - ui: "open_trove / borrow overloads with `owner` or `data`"
+    via: "10/11-arg open_trove, 6/7-arg borrow"
+    why: "`owner` hands the trove to someone else; `data` triggers a callback to msg.sender"
+
+notes: >
+  Each market is one TroveManager (collateral -> borrow token at a fixed rate the borrower picks)
+  and one Lender (Yearn V3 tokenized strategy, e.g. ysWETH) that supplies the borrow token. A
+  trove's id is keccak256(abi.encode(owner, owner_index)), owned by the caller (the Vault): borrowed
+  and released tokens go to msg.sender, repaid debt is pulled from msg.sender to the Lender.
+  Borrowing beyond the Lender's idle liquidity redeems other troves and airdrops the shortfall later,
+  so the Vault can receive less now than asked (min_borrow_out). Low-rate troves are redeemed first;
+  keep the rate competitive (adjust_interest_rate). prev_id / next_id are sorted-list hints (0, 0
+  works but costs gas; the app's DebtInFrontHelper gives better ones). Unendorsed markets
+  (market_status 2) fail the lookup, exits included: if DADDY unendorses a market the Vault is in,
+  the exit needs a card update (a per-market record) before it can be planned.
+  Example: the siUSD -> USDC market is TroveManager 0x0D50e97b521D62E1509Ca408ADE621658c367bed
+  (market_status 1 and Lender 0xd3E15f39A381620c1400cEBd06CF92AD100E0071 names it back, checked
+  2026-12-03): --param market_address=0x0D50e97b521D62E1509Ca408ADE621658c367bed.
 
 actions:
-  open_trove:
-    summary: "Open new siUSD trove (owner scoped to Vault)"
+  lend:
+    summary: "borrow token -> Lender shares of Flex market `market_address`, credited to the Vault"
+    token_from: any_market.borrow_token
     calls:
-      - target: trove_manager
-        sig: "openTrove(...)"
-        selectors: ["0xf70d8c11", "0x18ee2f0a"]
-  add_collateral:
-    summary: "Add collateral to trove"
+      - target: $token
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: $any_market.lender, amount: $amount }
+      - target: $any_market.lender
+        sig: "deposit(uint256 assets, address receiver)"
+        args: { assets: $amount, receiver: $AVATAR }
+    note: "--param market_address=<TroveManager>. Deposits sit idle until borrowers take them"
+  withdraw:
+    summary: "Lender of Flex market `market_address` -> borrow token (exact assets), paid to the Vault"
+    token_from: any_market.borrow_token
     calls:
-      - target: trove_manager
-        sig: "addCollateral()"
-        selector: "0x650f939c"
-  remove_collateral:
-    summary: "Remove collateral from trove"
-    calls:
-      - target: trove_manager
-        sig: "removeCollateral()"
-        selector: "0x6a48f8b3"
-  borrow:
-    summary: "Borrow siUSD against collateral"
-    calls:
-      - target: trove_manager
-        sig: "borrow(...)"
-        selectors: ["0xf8e61b69", "0x36a3cf45"]
-  repay:
-    summary: "Repay siUSD debt"
-    calls:
-      - target: trove_manager
-        sig: "repay()"
-        selector: "0xd8aed145"
-  adjust_interest_rate:
-    summary: "Adjust trove interest rate"
-    calls:
-      - target: trove_manager
-        sig: "adjustInterestRate()"
-        selector: "0x3665ead8"
-  close_trove:
-    summary: "Close siUSD trove"
-    calls:
-      - target: trove_manager
-        sig: "closeTrove()"
-        selector: "0xaa665baf"
+      - target: $any_market.lender
+        sig: "withdraw(uint256 assets, address receiver, address owner)"
+        args: { assets: $amount, receiver: $AVATAR, owner: $AVATAR }
+    note: "--param market_address. maxLoss 0: reverts if the Lender cannot pay `assets` from idle liquidity now"
   redeem:
-    summary: "Redeem siUSD for collateral"
+    summary: "Lender shares of Flex market `market_address` -> borrow token, paid to the Vault (later, via auction, beyond idle)"
+    token_from: any_market.lender
     calls:
-      - target: trove_manager
-        sig: "redeem()"
-        selector: "0x7bde82f2"
+      - target: $any_market.lender
+        sig: "redeem(uint256 shares, address receiver, address owner)"
+        args: { shares: $amount, receiver: $AVATAR, owner: $AVATAR }
+    note: "--param market_address. Beyond idle liquidity the Lender redeems troves through auctions and the proceeds reach the Vault later"
+  open_trove:
+    summary: "collateral -> new trove on Flex market `market_address`, borrow token to the Vault"
+    token_from: any_trove_market.collateral_token
+    calls:
+      - target: $token
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: $any_trove_market, amount: $amount }
+      - target: $any_trove_market
+        sig: "open_trove(uint256 owner_index, uint256 collateral_amount, uint256 debt_amount, uint256 prev_id, uint256 next_id, uint256 annual_interest_rate, uint256 max_upfront_fee, uint256 min_borrow_out, uint256 min_collateral_out)"
+        args: { owner_index: $owner_index, collateral_amount: $amount, debt_amount: $debt, prev_id: $prev_id, next_id: $next_id, annual_interest_rate: $rate, max_upfront_fee: $max_upfront_fee, min_borrow_out: $min_borrow_out, min_collateral_out: $min_collateral_out }
+    note: "--param market_address owner_index debt prev_id next_id rate max_upfront_fee min_borrow_out min_collateral_out (raw; rate 1e18 = 100%/yr). The trove is owned by the Vault; trove_id = keccak256(abi.encode(Vault, owner_index))"
+  add_collateral:
+    summary: "collateral -> existing trove on Flex market `market_address`"
+    token_from: any_trove_market.collateral_token
+    calls:
+      - target: $token
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: $any_trove_market, amount: $amount }
+      - target: $any_trove_market
+        sig: "add_collateral(uint256 trove_id, uint256 collateral_amount)"
+        args: { trove_id: $trove_id, collateral_amount: $amount }
+    note: "--param market_address trove_id"
+  remove_collateral:
+    summary: "collateral out of a Vault trove on Flex market `market_address`, to the Vault"
+    token_from: any_trove_market.collateral_token
+    calls:
+      - target: $any_trove_market
+        sig: "remove_collateral(uint256 trove_id, uint256 collateral_amount)"
+        args: { trove_id: $trove_id, collateral_amount: $amount }
+    note: "--param market_address trove_id. Only the trove owner (the Vault) can call it; tokens go to msg.sender"
+  borrow:
+    summary: "more borrow token from a Vault trove on Flex market `market_address`, to the Vault"
+    token_from: any_trove_market.borrow_token
+    calls:
+      - target: $any_trove_market
+        sig: "borrow(uint256 trove_id, uint256 debt_amount, uint256 max_upfront_fee, uint256 min_borrow_out, uint256 min_collateral_out)"
+        args: { trove_id: $trove_id, debt_amount: $amount, max_upfront_fee: $max_upfront_fee, min_borrow_out: $min_borrow_out, min_collateral_out: $min_collateral_out }
+    note: "--param market_address trove_id max_upfront_fee min_borrow_out min_collateral_out"
+  repay:
+    summary: "borrow token -> repay debt of a Vault trove on Flex market `market_address`"
+    token_from: any_trove_market.borrow_token
+    calls:
+      - target: $token
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: $any_trove_market, amount: $amount }
+      - target: $any_trove_market
+        sig: "repay(uint256 trove_id, uint256 debt_amount)"
+        args: { trove_id: $trove_id, debt_amount: $amount }
+    note: "--param market_address trove_id. Pulled from the Vault, paid to the market's Lender. Reverts (!repay_cooldown) within repay_cooldown() seconds (600 on the wstETH market) of the last debt increase"
+  close_trove:
+    summary: "repay all debt of a Vault trove on Flex market `market_address`, collateral back to the Vault"
+    token_from: any_trove_market.borrow_token
+    calls:
+      - target: $token
+        sig: "approve(address spender, uint256 amount)"
+        args: { spender: $any_trove_market, amount: $amount }
+      - target: $any_trove_market
+        sig: "close_trove(uint256 trove_id)"
+        args: { trove_id: $trove_id }
+    note: "--param market_address trove_id. Amount = get_trove_debt_after_interest(trove_id) plus a small margin (interest accrues per second); the plan revokes the unused allowance. Same repay cooldown as repay"
+  adjust_interest_rate:
+    summary: "change the fixed rate of a Vault trove on Flex market `market_address`"
+    calls:
+      - target: $any_trove_market
+        sig: "adjust_interest_rate(uint256 trove_id, uint256 new_annual_interest_rate, uint256 prev_id, uint256 next_id, uint256 max_upfront_fee)"
+        args: { trove_id: $trove_id, new_annual_interest_rate: $rate, prev_id: $prev_id, next_id: $next_id, max_upfront_fee: $max_upfront_fee }
+    note: "--param market_address trove_id rate prev_id next_id max_upfront_fee. May charge an upfront fee"

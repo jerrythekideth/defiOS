@@ -56,15 +56,24 @@ contracts:
     proofs:
       - { from: ybWETH, read: "amm() returns (address)", expect: $self }
   ybWETH_policy:
-    address: "0xAEa95d551154443E73565bE724d59D63d72f8A7d"
+    address: "0xC4561F25034Bc70CED5f034E863dD150f2bA763a"
     category: config
     kind: yb_oraclized_policy
     aliases: [YBOraclizedPolicy, yb weth pool policy]
-    note: "pool fee / price_scale policy with the LT deposit gate: an LT.deposit whose debt is off the LEVAMM ratio by > ratio_tolerance reverts (\"LT deviation\")"
+    note: "pool fee / price_scale policy with the LT deposit gate: an LT.deposit whose debt is off the LEVAMM ratio by > ratio_tolerance reverts (\"LT deviation\"). Replaced 0xAEa9…8A7d onchain (pool.POLICY(), read 2026-12-03)"
     sources:
-      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
+      - "explorer: https://eth.blockscout.com/address/0xC4561F25034Bc70CED5f034E863dD150f2bA763a?tab=contract (YBOraclizedPolicy, Vyper 0.4.3)"
     proofs:
       - { from: ybWETH_pool, read: "POLICY() returns (address)", expect: $self }
+      - { read: "POOL() returns (address)", expect: ybWETH_pool }
+  ybWETH_policy_v1:
+    address: "0xAEa95d551154443E73565bE724d59D63d72f8A7d"
+    category: config
+    kind: yb_oraclized_policy
+    status: retired
+    note: "former yb-WETH pool policy; ybWETH_pool.POLICY() no longer names it"
+    sources:
+      - "docs: https://docs.yieldbasis.com/user/reference/contract-addresses"
   StakeZap:
     address: "0xE862bC39B8D5F12D8c4117d3e2D493Dc20051EC6"
     category: router

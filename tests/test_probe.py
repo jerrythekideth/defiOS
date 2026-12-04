@@ -7,7 +7,7 @@ from defios.check import run_check
 from defios.config import VaultConfig
 from defios.roles.conditions import Status
 
-from .conftest import AVATAR, CREDIT_ACCOUNT, OPERATOR, ROLES, ROOT
+from .conftest import AVATAR, CREDIT_ACCOUNT, OPERATOR, ROLES, ROOT, catalog_at_fixture_block
 
 
 class ChainLikeRpc:
@@ -36,7 +36,7 @@ def test_probe_overrides_offline(role_state):
     vault = VaultConfig(name="t", chain_id=1, avatar=AVATAR, roles_modifier=ROLES, role_key="MANAGER_ROLE",
                         operator=OPERATOR, book_vars={"gearbox_v3.credit_account": CREDIT_ACCOUNT})
     rpc = ChainLikeRpc(adapter, st)
-    res = run_check(Catalog.load(ROOT / "catalog"), st, adapter, vault, ["gearbox_v3", "avant"], rpc)
+    res = run_check(catalog_at_fixture_block(), st, adapter, vault, ["gearbox_v3", "avant"], rpc)
     assert res["probe"] and rpc.calls > 10
     lend = res["actions"]["gearbox_v3"]["lend"]
     dep = [c for c in lend["calls"] if c["selector"] == "0x6e553f65"][0]

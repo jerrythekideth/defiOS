@@ -218,6 +218,22 @@ any_market.sy` makes it the action's `$token`; a `derived_tokens` entry needs no
 catalog record. `plan` records the lookup in calls.json (`lookups`), and
 `propose` re-proves it before it accepts a derived address as a call target.
 
+A registry that keeps a status instead of a bool, and contracts that must name
+each other (a Flex market and its Lender):
+
+```yaml
+lookups:
+  any_market:
+    param: market_address
+    kind: address
+    check_any:
+      - { target: registry, read: "market_status(address) returns (uint8)", expect: 1 }   # (address) returns (uintN) == expect
+    reads: { lender: "lender() returns (address)" }
+    derived:
+      lender_tm: { from: lender, read: "TROVE_MANAGER() returns (address)" }
+    require_self: [lender_tm]      # address fields that must equal the lookup address, or the lookup refuses
+```
+
 ## Dead permissions
 
 ```yaml
