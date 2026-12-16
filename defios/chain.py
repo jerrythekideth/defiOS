@@ -15,6 +15,15 @@ from eth_abi import encode as abi_encode
 from eth_utils import keccak, to_checksum_address
 
 ETHERSCAN_API = "https://api.etherscan.io/v2/api"
+# Etherscan-compatible explorers for chains the free Etherscan v2 plan doesn't cover.
+# Override any chain with EXPLORER_API_URL_<chain id>.
+EXPLORER_API = {
+    43114: "https://api.routescan.io/v2/network/mainnet/evm/43114/etherscan/api",  # Avalanche C-Chain (Routescan)
+}
+
+
+def explorer_api(chain_id: int) -> str:
+    return os.environ.get(f"EXPLORER_API_URL_{chain_id}", "").strip() or EXPLORER_API.get(chain_id, ETHERSCAN_API)
 
 
 class ChainError(RuntimeError):
@@ -144,7 +153,7 @@ class Etherscan:
         q = {"chainid": str(self.chain_id), "apikey": self.api_key, **params}
         for attempt in range(4):
             try:
-                r = requests.get(ETHERSCAN_API, params=q, timeout=self.timeout)
+                r = requests.get(explorer_api(self.chain_id), params=q, timeout=self.timeout)
                 d = r.json()
             except (requests.RequestException, ValueError) as e:
                 if attempt == 3:
