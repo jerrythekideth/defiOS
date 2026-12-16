@@ -13,8 +13,8 @@ import yaml
 from eth_utils import is_address, to_checksum_address
 
 CHAINS = {"eth": 1, "mainnet": 1, "ethereum": 1, "gno": 100, "gnosis": 100, "arb1": 42161,
-          "base": 8453, "oeth": 10, "optimism": 10}
-SAFE_TX_SERVICE = {1: "eth", 100: "gnosis-chain", 42161: "arbitrum", 8453: "base", 10: "optimism"}
+          "base": 8453, "oeth": 10, "optimism": 10, "avax": 43114, "avalanche": 43114}
+SAFE_TX_SERVICE = {1: "eth", 100: "gnosis-chain", 42161: "arbitrum", 8453: "base", 10: "optimism", 43114: "avax"}
 
 
 class ConfigError(ValueError):
