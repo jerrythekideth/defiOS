@@ -127,6 +127,7 @@ your-permissions/           public or private audit trail of permission batches
 | `defios doctor` | Vault modules + guard, Roles version / owner / avatar / target, Operator enabled + role member, proposer is an Operator delegate, keys present |
 | `defios sync` | replays the role, runs card reads, checks every action, pulls both Safe queues, writes `books/<vault>/book.yaml` and `role.lock.json` (with a diff against the previous lock) |
 | `defios state` | sync, then a plain summary of holdings and allowed / missing / unsafe actions |
+| `defios reads [--protocol X] [--no-balances]` | live card `reads:` and token balances pinned to the latest block, without the role replay: seconds instead of a minute. For watchers and quick checks; protocols default to defios.yaml `protocols`, else the last book |
 | `defios check` | per-action `allowed` / `missing` / `unsafe` / `needs_signature` plus role lints |
 | `defios decode <batch.json>` | decodes a Tx Builder batch of Roles changes, conditions as a tree |
 | `defios plan <card>.<action>[=amount] … [--token T] [--intent json]` | M2: resolves card/alias, converts amounts with token decimals, builds every call (approves included, receivers = Vault), checks each against the role (+ eth_call probe with RPC); refuses missing/unsafe (exit 3), else writes `calls.json` and prints the Operator Safe tx preview. Flow: plan → human reads → propose dry run → `--send` |

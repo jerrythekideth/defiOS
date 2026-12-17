@@ -57,6 +57,7 @@ def main(ctx, root, config, vault, fmt, logs_file, offline):
     defios doctor   check Vault / Roles / Operator / proposer wiring
     defios sync     rebuild books/<vault>/ (role.lock.json, book.yaml) from chain
     defios state    sync, then say what the vault holds and can do
+    defios reads    live card reads + balances now (fast; no role replay)
     defios check    allowed / missing / unsafe per card action, plus role lints
     defios plan     intent -> engine-built, role-checked calls -> calls.json
     defios permit   card actions -> Roles permission batch for the Vault (Safe Tx Builder JSON)
@@ -155,6 +156,21 @@ def state(ctx, no_sync):
             from .sync import sync as run
             book = run(cfg, vault, catalog, rpc, logs_file=ctx.obj["logs_file"])["book"]
         _emit(ctx, book, plain_state(book))
+    _run(go)
+
+
+@main.command()
+@click.option("--protocol", "protocols", multiple=True,
+              help="Limit to these card ids (default: defios.yaml protocols, else the cards found by the last sync).")
+@click.option("--no-balances", is_flag=True, help="Card reads only, skip token balances.")
+@click.pass_context
+def reads(ctx, protocols, no_balances):
+    """Live card reads + balances at the latest block, without replaying the role (seconds, not minutes)."""
+    def go():
+        from .reads import live_reads, summarize
+        cfg, vault, catalog, rpc = _setup(ctx)
+        res = live_reads(cfg, vault, catalog, rpc, list(protocols) or None, balances=not no_balances)
+        _emit(ctx, res, summarize(res))
     _run(go)
 
 
