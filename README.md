@@ -1,44 +1,44 @@
 # defiOS
 
-An agent-agnostic toolkit that lets any LLM agent operate a Safe ("Vault")
-through a [Zodiac Roles](https://github.com/gnosisguild/zodiac-modifier-roles)
-modifier, safely:
+**A database of DeFi protocols for AI agents that operate a Safe through a
+[Zodiac Roles](https://github.com/gnosisguild/zodiac-modifier-roles) modifier.**
 
-* **know** every protocol it may touch: protocol cards with contracts, aliases,
-  exact calls, which parameters must be the Vault, reads, UI routes to avoid;
-* **read** the vault's real state from chain: the role is rebuilt from the
-  Roles modifier's own events on every command;
-* **find** missing and unsafe permissions: every card action is encoded by the
-  engine, evaluated against the decoded role, and attacked with hostile
-  variants (receiver = someone else, arbitrary inner call);
-* **plan** transactions: an intent (`gearbox_v3.lend --amount 1`) becomes
-  engine-built calls, each checked against the role; refused if anything is
-  missing or unsafe;
-* **propose** them to the Operator Safe for humans to sign; later milestones:
-  simulate, and produce permission batches for humans to propose.
+For every protocol it covers: the contracts (verified, with proofs), every action as the exact function calls it
+makes, and every parameter of every call: what it is, whether to pin it to your Safe, whitelist it or leave it free,
+and what can go wrong if you don't. An agent reads it and builds tight Roles permissions ("let my role supply these 5
+tokens and borrow these 2 on Aave", "swap these tokens for those on CoW") without inventing a single address.
 
-The LLM chooses intents and parameters. The engine writes every address and
-every byte. Humans sign.
+46 protocols · 461 actions · 715 function calls · Ethereum mainnet (other chains in progress).
 
-> Status: **M1 read-only** (`doctor`, `sync`, `state`, `check`, `decode`) plus the
-> **M2 so far**: `plan` (intent → role-checked calls.json), `propose` (dry run by
-> default) and balance reads.
-> All cards are `status: draft`, `reviewed: false`.
+## Two ways to use it
+
+1. **Read it (no code).** Point your agent at [`skills/defios-permissions`](skills/defios-permissions/SKILL.md).
+   It looks actions up in [`catalog/permissions.json`](catalog/permissions.json), applies the scoping advice in
+   [`catalog/SCOPING.md`](catalog/SCOPING.md), and writes a Zodiac Roles permissions JSON for the Safe's owners to
+   apply (Zodiac Roles app or `zodiac-roles-sdk`). Worked examples in
+   [`skills/defios-permissions/examples`](skills/defios-permissions/examples).
+2. **Run the optional engine** (`defios`, Python). For agents that operate a vault day to day: it reads the live
+   role and positions from chain, merges permissions against what the role already allows, attacks each call with
+   hostile variants, plans transactions, simulates them on a fork and queues them for humans to sign. Manual:
+   [`AGENTS.md`](AGENTS.md) and [`skills/defios`](skills/defios/SKILL.md). Quickstart below.
 
 ## Map for agents: where to find what
 
-Read [`AGENTS.md`](AGENTS.md) first (rules and flows). Then:
-
 | you need | look in |
 |---|---|
-| the action for a request ("supply USDC on Aave", "bridge USDC to Arbitrum") | [`catalog/ACTIONS.md`](catalog/ACTIONS.md): every card action on one page, with its input token, token list, required `--param`s and a one-line summary. Grep it, then open the card |
-| the exact calls of an action, its notes, what to read | `catalog/<card>/card.yaml` → `actions:` / `reads:` |
-| an address, or what an address is | `defios whois 0x…`; records live in `catalog/<card>/card.yaml` `contracts:` and `catalog/<card>/registry.yaml`; all of them in [`catalog/index.json`](catalog/index.json) |
-| a token (address, decimals, verified or not) | [`catalog/TOKENS.md`](catalog/TOKENS.md) (generated whitelist; how to use it: [`skills/defios-tokens`](skills/defios-tokens/SKILL.md)), then the card that owns it: `stablecoins`, `weth`, `lido`, `ethena`, `etherfi`, … and [`catalog/tokens`](catalog/tokens/card.yaml) for the rest (WBTC, cbBTC, LINK, …) |
-| a curated vault or pool (kpkUSDC, kpkwstETH …) | the curator's card ([`catalog/kpk`](catalog/kpk)); the protocol card's actions take it with `--token` |
-| the card format | [`catalog/SCHEMA.md`](catalog/SCHEMA.md) (cards, actions), [`catalog/REGISTRY.md`](catalog/REGISTRY.md) (records, proofs, categories) |
-| how to add a protocol, market, vault or action | [`catalog/ADDING.md`](catalog/ADDING.md), then the card's own `adding:` field |
-| how to propose one (PR or request) | [`CONTRIBUTING.md`](CONTRIBUTING.md): set-up, checks, fork run, PR template; or open a *New protocol / action request* issue |
+| the action for a request ("supply USDC on Aave", "bridge USDC to Arbitrum") | [`catalog/ACTIONS.md`](catalog/ACTIONS.md): every action on one page, with its token list and a one-line summary |
+| the permissions for an action: targets, selectors, every parameter's class and scope, the ready Roles condition | [`catalog/permissions.json`](catalog/permissions.json) |
+| whether to pin, whitelist or free a parameter, and the risk | [`catalog/SCOPING.md`](catalog/SCOPING.md), then the parameter's `note` in `permissions.json` |
+| the facts behind an action: sources, notes, UI routes to avoid, permissions you don't need | `catalog/<card>/card.yaml` (+ `NOTES.md`) |
+| an address, or what an address is | [`catalog/index.json`](catalog/index.json): every deployment with its verification status, proofs and proxy implementation |
+| a token (address, decimals, verified or not) | [`catalog/TOKENS.md`](catalog/TOKENS.md) |
+| a curated vault or pool (kpkUSDC, kpkwstETH …) | the curator's card ([`catalog/kpk`](catalog/kpk)) |
+| the card format | [`catalog/SCHEMA.md`](catalog/SCHEMA.md) (cards, actions, `scoping` notes), [`catalog/REGISTRY.md`](catalog/REGISTRY.md) (records, proofs) |
+| how to add a protocol, market, vault or action | [`catalog/ADDING.md`](catalog/ADDING.md), then [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+
+Trust levels: a card is `reviewed` once a human checked every address against an onchain proof or a second source;
+34 of 46 are today, the rest are `draft` (say so when you rely on one). `catalog/ACTIONS.md`, `TOKENS.md`,
+`index.json` and `permissions.json` are generated from the cards; edit the cards, never those files.
 
 Naming conventions in cards:
 
@@ -55,7 +55,7 @@ Naming conventions in cards:
 * **Exit-only cards** list only withdraw / repay actions (e.g. `aave_v3_etherfi`,
   whose caps are closed).
 
-## Quickstart
+## Engine quickstart (optional)
 
 ```bash
 git clone <this repo> DeFi_os

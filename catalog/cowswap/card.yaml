@@ -68,6 +68,11 @@ actions:
             buyAmount: $min_out
           validDuration: 1800
           feeAmountBP: 0
+        scoping:
+          order.sellToken: "whitelist the tokens the Vault may sell (Or of EqualTo); free = the role can sell anything it holds"
+          order.buyToken: "whitelist the tokens the Vault may buy (Or of EqualTo); free = the role can buy a worthless token"
+          order.buyAmount: "the order's limit price; Roles can't check it against a price, so it stays free: simulate and keep the lists short"
+          order.feeAmount: "CoW orders are fee-less (fee in the limit); the signer also caps it with feeAmountBP = 0"
   cancel:
     summary: "withdraw a pre-signed order"
     calls:

@@ -108,6 +108,7 @@ Call keys:
 | `free` | receiver-like params deliberately left free, each with a reason (rare; needs human OK) |
 | `verified_sig` | `false` when the signature is not yet confirmed from verified source or a live permission |
 | `note` | free text |
+| `scoping` | per-parameter advice for agents building permissions: `{param or struct.field: "recommended scope; risk if free"}`. Only where the protocol needs more than the generic advice in [`SCOPING.md`](SCOPING.md). Appears as `note` on that parameter in `permissions.json` |
 
 Action keys used by `defios plan` (all optional):
 

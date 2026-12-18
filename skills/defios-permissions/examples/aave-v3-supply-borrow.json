@@ -1,0 +1,353 @@
+{
+ "description": "Aave v3 core (Ethereum): supply USDC, USDT, DAI, USDS, GHO; borrow WETH, WBTC; withdraw and repay",
+ "chain_id": 1,
+ "avatar": "EqualToAvatar = the Safe the Roles modifier acts for",
+ "built_from": [
+  "aave_v3.supply",
+  "aave_v3.withdraw",
+  "aave_v3.borrow_other",
+  "aave_v3.repay_other"
+ ],
+ "deviations": [],
+ "note": "amounts are free (Pass); add WithinAllowance on borrow amount to cap debt per period",
+ "permissions": [
+  {
+   "label": "approve USDC \u2192 Aave pool (supply)",
+   "targetAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "value": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve USDT \u2192 Aave pool (supply)",
+   "targetAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "value": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve DAI \u2192 Aave pool (supply)",
+   "targetAddress": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "value": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve USDS \u2192 Aave pool (supply)",
+   "targetAddress": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "value": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve GHO \u2192 Aave pool (supply)",
+   "targetAddress": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "value": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve WETH \u2192 Aave pool (repay)",
+   "targetAddress": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "value": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve WBTC \u2192 Aave pool (repay)",
+   "targetAddress": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x00000000000000000000000087870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+      "value": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2"
+     }
+    ]
+   }
+  },
+  {
+   "label": "supply USDC/USDT/DAI/USDS/GHO for the Vault",
+   "targetAddress": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+   "selector": "0x617ba037",
+   "signature": "supply(address,uint256,address,uint16)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "None",
+      "operator": "Or",
+      "children": [
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "value": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+        "value": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x0000000000000000000000006b175474e89094c44da98b954eedeac495271d0f",
+        "value": "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000dc035d45d973e3ec169d2276ddab16f1e407384f",
+        "value": "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x00000000000000000000000040d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+        "value": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f"
+       }
+      ]
+     },
+     {
+      "paramType": "Static",
+      "operator": "Pass"
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualToAvatar"
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "label": "withdraw them back to the Vault (the exit)",
+   "targetAddress": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+   "selector": "0x69328dec",
+   "signature": "withdraw(address,uint256,address)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "None",
+      "operator": "Or",
+      "children": [
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "value": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+        "value": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x0000000000000000000000006b175474e89094c44da98b954eedeac495271d0f",
+        "value": "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000dc035d45d973e3ec169d2276ddab16f1e407384f",
+        "value": "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x00000000000000000000000040d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+        "value": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f"
+       }
+      ]
+     },
+     {
+      "paramType": "Static",
+      "operator": "Pass"
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualToAvatar"
+     }
+    ]
+   }
+  },
+  {
+   "label": "borrow WETH/WBTC, variable rate, debt on and funds to the Vault",
+   "targetAddress": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+   "selector": "0xa415bcad",
+   "signature": "borrow(address,uint256,uint256,uint16,address)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "None",
+      "operator": "Or",
+      "children": [
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "value": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x0000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "value": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+       }
+      ]
+     },
+     {
+      "paramType": "Static",
+      "operator": "Pass"
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "value": 2
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "value": 0
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualToAvatar"
+     }
+    ]
+   }
+  },
+  {
+   "label": "repay the Vault's WETH/WBTC debt (the exit)",
+   "targetAddress": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+   "selector": "0x573ade81",
+   "signature": "repay(address,uint256,uint256,address)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "None",
+      "operator": "Or",
+      "children": [
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "value": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualTo",
+        "compValue": "0x0000000000000000000000002260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "value": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+       }
+      ]
+     },
+     {
+      "paramType": "Static",
+      "operator": "Pass"
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "value": 2
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualToAvatar"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -69,6 +69,9 @@ The parts reviewers check hardest:
   `verified_sig: false`.
 * **Approve exactly `$amount`** to the contract that pulls. The engine adds
   the reset to 0 itself.
+* **Protocol-specific risks get a `scoping:` note** on the call (`{param or struct.field: "recommended scope; risk
+  if free"}`): which tokens to whitelist on a swap, a parameter Roles can't protect, a by-design exception. The generic
+  advice per parameter class is in [`catalog/SCOPING.md`](catalog/SCOPING.md); don't repeat it.
 * **`status: draft`, `reviewed: false`.** Only a maintainer flips `reviewed`,
   after checking each address.
 
@@ -78,7 +81,7 @@ The parts reviewers check hardest:
 .venv/bin/python -m defios catalog                                   # card errors
 RPC_URL=<rpc> .venv/bin/python -m defios --format text registry verify --write
 .venv/bin/python -m defios whois <address>                           # what an agent will see
-.venv/bin/python -m defios registry export                           # index.json, ACTIONS.md, TOKENS.md
+.venv/bin/python -m defios registry export                           # index.json, ACTIONS.md, TOKENS.md, permissions.json
 .venv/bin/python -m pytest -q
 ```
 
@@ -110,7 +113,7 @@ No Safe to test with? Say so in the PR. A maintainer will run it.
 ## 6. Open the PR
 
 ```bash
-git add catalog/<protocol>/ catalog/index.json catalog/ACTIONS.md catalog/TOKENS.md catalog/registry.proofs.json
+git add catalog/<protocol>/ catalog/index.json catalog/ACTIONS.md catalog/TOKENS.md catalog/permissions.json catalog/registry.proofs.json
 git commit -m "Add <protocol>: <contracts>, <actions>"
 git push -u origin <you>/add-<protocol>
 gh pr create --fill     # or open it on GitHub; the template fills the body
