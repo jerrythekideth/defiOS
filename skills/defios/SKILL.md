@@ -1,12 +1,13 @@
 ---
 name: defios
-description: Operate a Safe vault through a Zodiac Roles modifier with the defios CLI. Use when asked what a vault holds, which DeFi actions its role allows, whether a permission is missing or unsafe, which contract "the pool" is, to plan and queue a transaction (lend, stake, wrap, unwrap) for humans to sign, to build the Roles permission batch for an action ("add the permission to do X"), or to review a Roles permission batch. Reads state from chain; never writes calldata or addresses by hand.
+description: The optional defios engine (Python CLI) for agents that can run commands. Operate a Safe vault through a Zodiac Roles modifier with the defios CLI. Use when asked what a vault holds, which DeFi actions its role allows, whether a permission is missing or unsafe, which contract "the pool" is, to plan and queue a transaction (lend, stake, wrap, unwrap) for humans to sign, to build the Roles permission batch for an action ("add the permission to do X"), or to review a Roles permission batch. Reads state from chain; never writes calldata or addresses by hand.
 ---
 
-# defios skill
+# defios engine skill
 
-DeFi_os gives you protocol cards (public facts about each protocol) and a
-`defios` CLI that reads the vault's role and positions from chain.
+DeFi_os is a database (`catalog/`) plus this optional engine: a `defios` CLI that reads the vault's role and
+positions from chain, builds and verifies permissions against the live role, plans, simulates and proposes.
+Only building permissions, with no code to run? Use `skills/defios-permissions` instead.
 
 **Before using this skill, read `AGENTS.md` at the root of the DeFi_os repo.**
 Its rules override anything here.
