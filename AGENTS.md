@@ -106,6 +106,7 @@ You (agent) --propose--> Operator Safe --execTransactionWithRole--> Roles modifi
 | `defios doctor` | setting up, or something fails: checks modules, Roles version/owner/avatar/target, role membership, Operator delegates, keys present |
 | `defios sync` | before answering anything; writes `books/<vault>/book.yaml` and `role.lock.json` |
 | `defios state` | "what do I hold / what can I do?" (syncs first) |
+| `defios reads [--protocol X]` | "what's it at right now?": live card reads + balances at one block (health factor, share price, liquidity). No role replay, so it says nothing about permissions |
 | `defios check [--protocol X]` | "is lend permitted?", "what's missing?", "is this role safe?" |
 | `defios decode batch.json` | someone hands you a permission batch: decode it before the human proposes it |
 | `defios catalog` | list cards and validate them |
