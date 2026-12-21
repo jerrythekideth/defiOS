@@ -346,7 +346,7 @@ def registry_verify(ctx, chains, write, directory):
 @click.option("--out", default=None, help="Where to write (default catalog/index.json; '-' = stdout).")
 @click.option("--dir", "directory", default=None, type=click.Path(file_okay=False), help="Catalog directory.")
 def registry_export(out, directory):
-    """Write the static index.json (deployments, status, edges), ACTIONS.md and TOKENS.md. Offline."""
+    """Write the static index.json (deployments, status, edges), ACTIONS.md, TOKENS.md and permissions.json. Offline."""
     from .registry import ACTIONS_FILE, INDEX_FILE, TOKENS_FILE, RegistryError, dump
     try:
         d, reg, results = _registry(directory)
@@ -363,7 +363,9 @@ def registry_export(out, directory):
     if not out:
         (d / ACTIONS_FILE).write_text(reg.actions_md())
         (d / TOKENS_FILE).write_text(reg.tokens_md(results))
-        click.echo(f"wrote {d / ACTIONS_FILE} and {d / TOKENS_FILE}", err=True)
+        from .permissions_export import export_permissions
+        (d / "permissions.json").write_text(json.dumps(export_permissions(Catalog.load(d)), indent=1) + "\n")
+        click.echo(f"wrote {d / ACTIONS_FILE}, {d / TOKENS_FILE} and {d / 'permissions.json'}", err=True)
 
 
 @main.command()

@@ -3,6 +3,10 @@
 Read this file before doing anything with a vault. It applies to any LLM agent
 (OpenClaw, Claude Code, Codex, a custom bot) that runs `defios` for a human.
 
+> Only need permissions (what to whitelist, how to scope it) and don't run the engine? Skip this file and follow
+> [`skills/defios-permissions`](skills/defios-permissions/SKILL.md): it needs no code, only `catalog/permissions.json`
+> and `catalog/SCOPING.md`.
+
 ## Mental model
 
 ```
@@ -23,6 +27,7 @@ You (agent) --propose--> Operator Safe --execTransactionWithRole--> Roles modifi
 | file | where | what it answers |
 |---|---|---|
 | `catalog/ACTIONS.md` | DeFi_os (public), generated | Which card and action does this request map to? Its input token, token list, required `--param`s. Grep it first, then read the card. |
+| `catalog/permissions.json` | DeFi_os (public), generated | Every call of every action as a Roles permission: target, selector, each parameter's class and recommended scope, the condition. Advice per class: `catalog/SCOPING.md`. |
 | `catalog/TOKENS.md` | DeFi_os (public), generated | Is this token known and verified? Address, decimals, card, underlying. Only verified tokens go into a plan (`skills/defios-tokens/SKILL.md`). |
 | `catalog/<protocol>/card.yaml` | DeFi_os (public) | Which contract is "the gearbox pool"? Which exact calls make up "lend"? Which params must be the Vault? What to read? Which UI routes to avoid? |
 | `books/<vault>/book.yaml` | your agent repo, generated | What does the vault use and hold? Which actions are allowed / missing / unsafe right now? What is queued? |

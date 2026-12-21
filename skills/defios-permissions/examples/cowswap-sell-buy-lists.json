@@ -1,0 +1,294 @@
+{
+ "description": "CoW Swap (Ethereum): sell USDC, USDT, DAI for USDe, sUSDe, GHO through the order signer",
+ "chain_id": 1,
+ "avatar": "EqualToAvatar = the Safe the Roles modifier acts for",
+ "built_from": [
+  "cowswap.swap",
+  "cowswap.cancel"
+ ],
+ "deviations": [
+  "order.buyAmount (min out) is free: Roles cannot check the price. Simulate every order; keep the lists short."
+ ],
+ "permissions": [
+  {
+   "label": "approve USDC \u2192 CoW vault relayer",
+   "targetAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x000000000000000000000000c92e8bdf79f0507f65a392b0ab4667716bfe0110",
+      "value": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve USDT \u2192 CoW vault relayer",
+   "targetAddress": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x000000000000000000000000c92e8bdf79f0507f65a392b0ab4667716bfe0110",
+      "value": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+     }
+    ]
+   }
+  },
+  {
+   "label": "approve DAI \u2192 CoW vault relayer",
+   "targetAddress": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+   "selector": "0x095ea7b3",
+   "signature": "approve(address,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x000000000000000000000000c92e8bdf79f0507f65a392b0ab4667716bfe0110",
+      "value": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+     }
+    ]
+   }
+  },
+  {
+   "label": "sign an order: sell USDC/USDT/DAI, buy USDe/sUSDe/GHO, proceeds to the Vault",
+   "targetAddress": "0x23dA9AdE38E4477b23770DeD512fD37b12381FAB",
+   "selector": "0x569d3489",
+   "signature": "signOrder((address,address,address,uint256,uint256,uint32,bytes32,uint256,bytes32,bool,bytes32,bytes32),uint32,uint256)",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Tuple",
+      "operator": "Matches",
+      "children": [
+       {
+        "paramType": "None",
+        "operator": "Or",
+        "children": [
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+          "value": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x0000000000000000000000006b175474e89094c44da98b954eedeac495271d0f",
+          "value": "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+         }
+        ]
+       },
+       {
+        "paramType": "None",
+        "operator": "Or",
+        "children": [
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x0000000000000000000000004c9edd5852cd905f086c759e8383e09bff1e68b3",
+          "value": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x0000000000000000000000009d39a5de30e57443bff2a8307a4256c8797a3497",
+          "value": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x00000000000000000000000040d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+          "value": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f"
+         }
+        ]
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualToAvatar"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       }
+      ]
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x0000000000000000000000000000000000000000000000000000000000000708",
+      "value": 1800
+     },
+     {
+      "paramType": "Static",
+      "operator": "EqualTo",
+      "compValue": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "value": 0
+     }
+    ]
+   },
+   "delegatecall": true
+  },
+  {
+   "label": "cancel such an order (the exit)",
+   "targetAddress": "0x23dA9AdE38E4477b23770DeD512fD37b12381FAB",
+   "selector": "0x5a66c223",
+   "signature": "unsignOrder((address,address,address,uint256,uint256,uint32,bytes32,uint256,bytes32,bool,bytes32,bytes32))",
+   "condition": {
+    "paramType": "Calldata",
+    "operator": "Matches",
+    "children": [
+     {
+      "paramType": "Tuple",
+      "operator": "Matches",
+      "children": [
+       {
+        "paramType": "None",
+        "operator": "Or",
+        "children": [
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "value": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x000000000000000000000000dac17f958d2ee523a2206206994597c13d831ec7",
+          "value": "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x0000000000000000000000006b175474e89094c44da98b954eedeac495271d0f",
+          "value": "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+         }
+        ]
+       },
+       {
+        "paramType": "None",
+        "operator": "Or",
+        "children": [
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x0000000000000000000000004c9edd5852cd905f086c759e8383e09bff1e68b3",
+          "value": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x0000000000000000000000009d39a5de30e57443bff2a8307a4256c8797a3497",
+          "value": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497"
+         },
+         {
+          "paramType": "Static",
+          "operator": "EqualTo",
+          "compValue": "0x00000000000000000000000040d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+          "value": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f"
+         }
+        ]
+       },
+       {
+        "paramType": "Static",
+        "operator": "EqualToAvatar"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       },
+       {
+        "paramType": "Static",
+        "operator": "Pass"
+       }
+      ]
+     }
+    ]
+   },
+   "delegatecall": true
+  }
+ ]
+}
