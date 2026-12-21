@@ -179,7 +179,8 @@ def _token_status(catalog: Catalog, address: str) -> str:
     if any_card is None:
         return "unknown"
     reg = Registry.from_catalog(catalog)
-    w = reg.whois(address, 1, load_results(any_card.path.parent.parent))
+    chain = catalog.chain_id or int(any_card.raw.get("chain_id") or 1)
+    w = reg.whois(address, chain, load_results(any_card.path.parent.parent))
     if not w["matches"]:
         return "unknown"
     return w["verdict"].split(":")[0]

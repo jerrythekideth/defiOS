@@ -47,7 +47,7 @@ def test_gearbox_old_facade_is_dead_with_current_catalog(role_state):
     adapter, st = role_state
     vault = VaultConfig(name="t", chain_id=1, avatar=AVATAR, roles_modifier=ROLES, role_key="MANAGER_ROLE",
                         operator=OPERATOR, book_vars={"gearbox_v3.credit_account": CREDIT_ACCOUNT})
-    res = run_check(Catalog.load(ROOT / "catalog"), st, adapter, vault, ["gearbox_v3"])
+    res = run_check(Catalog.load(ROOT / "catalog", 1), st, adapter, vault, ["gearbox_v3"])
     for a in ("open_credit_account", "credit_account_multicall", "close_credit_account"):
         assert status(res, "gearbox_v3", a) == "missing"
     dead = [l for l in res["lints"] if l["code"] == "known_dead"]

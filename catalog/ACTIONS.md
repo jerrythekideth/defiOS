@@ -3,8 +3,10 @@
 One section per card. Plan one with `defios plan <card>.<action>=<amount> [--token T]`:
 `input` is what the amount is in, `--token` picks one entry of `tokens`,
 each `--param` name must be given as `--param name=value`.
+Mainnet cards first, then the other chains (`<card>_<chain>`, e.g. `aave_v3_arbitrum`). A vault only
+sees the cards of its own chain.
 
-## aave: Aave (governance, staking, GHO)
+## aave: Aave (governance, staking, GHO) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -17,7 +19,7 @@ each `--param` name must be given as `--param name=value`.
 | `withdraw_sgho` | GHO |  |  | sGho -> an exact amount of GHO, paid to the Vault |
 | `redeem_sgho` | sGho |  |  | an exact number of sGho shares -> GHO, paid to the Vault |
 
-## aave_v3: Aave v3 (Ethereum core market)
+## aave_v3: Aave v3 (Ethereum core market) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -42,7 +44,7 @@ each `--param` name must be given as `--param name=value`.
 | `repay_eth` | ETH |  |  | repay the Vault's variable WETH debt with ETH through the WETH gateway |
 | `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
 
-## aave_v3_etherfi: Aave v3 EtherFi market (exit only)
+## aave_v3_etherfi: Aave v3 EtherFi market (exit only) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -52,7 +54,7 @@ each `--param` name must be given as `--param name=value`.
 | `disable_collateral` |  | USDC, PYUSD, weETH, FRAX |  | stop using a supplied token as collateral |
 | `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one receipt / debt token, paid to the Vault |
 
-## aave_v3_prime: Aave v3 Prime market
+## aave_v3_prime: Aave v3 Prime market (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -70,7 +72,7 @@ each `--param` name must be given as `--param name=value`.
 | `repay_eth` | ETH |  |  | repay the Vault's variable WETH debt with ETH through the WETH gateway |
 | `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one receipt / debt token, paid to the Vault |
 
-## aave_v4: Aave v4 (Spoke, core hub)
+## aave_v4: Aave v4 (Spoke, core hub) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -83,7 +85,7 @@ each `--param` name must be given as `--param name=value`.
 | `update_risk_premium` |  |  |  | refresh the Vault's risk premium |
 | `update_dynamic_config` |  |  |  | refresh the Vault's dynamic reserve config |
 
-## ankr: Ankr (ankrETH liquid staking)
+## ankr: Ankr (ankrETH liquid staking) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -91,7 +93,7 @@ each `--param` name must be given as `--param name=value`.
 | `unstake` | ankrETH |  |  | ankrETH -> ETH through the Ankr exit queue (paid to the Vault later) |
 | `flash_unstake` | ankrETH |  |  | ankrETH -> ETH instantly from the FlashUnstake pool (fee applies), paid to the Vault |
 
-## avant: Avant (avETH / savETH; bridged avUSD / savUSD)
+## avant: Avant (avETH / savETH; bridged avUSD / savUSD) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -102,7 +104,7 @@ each `--param` name must be given as `--param name=value`.
 | `mint` |  |  |  | WETH -> avETH via Avant RFQ |
 | `redeem` |  |  |  | avETH -> WETH via Avant RFQ |
 
-## cctp: Circle CCTP v2 (bridge USDC)
+## cctp: Circle CCTP v2 (bridge USDC) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -115,7 +117,7 @@ each `--param` name must be given as `--param name=value`.
 | `bridge_to_unichain` | USDC |  |  | USDC -> the same Vault address on Unichain (CCTP domain 10), Standard transfer, no fee |
 | `bridge_to_linea` | USDC |  |  | USDC -> the same Vault address on Linea (CCTP domain 11), Standard transfer, no fee |
 
-## compound_v3: Compound v3 (Comet USDC, WETH and USDT markets)
+## compound_v3: Compound v3 (Comet USDC, WETH and USDT markets) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -133,7 +135,7 @@ each `--param` name must be given as `--param name=value`.
 | `cusdtv3_repay` | USDT |  |  | repay the Vault's USDT debt in the USDT market |
 | `claim_rewards` |  |  |  | accrued COMP rewards of one Comet -> the Vault |
 
-## convex: Convex (Curve LP boosting, cvxCRV, CVX)
+## convex: Convex (Curve LP boosting, cvxCRV, CVX) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -184,14 +186,14 @@ each `--param` name must be given as `--param name=value`.
 | `cvxcrv_unstake` | stkCvxCrv |  |  | stkCvxCrv -> cvxCRV back to the Vault |
 | `cvxcrv_claim` |  |  |  | stkCvxCrv rewards -> the Vault |
 
-## cowswap: CoW Swap (pre-signed orders via the CowswapOrderSigner)
+## cowswap: CoW Swap (pre-signed orders via the CowswapOrderSigner) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
 | `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
 
-## curve: Curve (pools, gauges, CRV, veCRV)
+## curve: Curve (pools, gauges, CRV, veCRV) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -308,7 +310,7 @@ each `--param` name must be given as `--param name=value`.
 | `claim_crv` |  | steCRV_gauge, 3Crv_gauge, crvCVXETH_gauge, osETH_rETH_gauge, ETH_ETH_gauge, stETH_ng_f_gauge, OETH_WETH_gauge, weeth_ng_gauge, crvUSDUSDT_f_gauge, crvUSDUSDC_f_gauge, crvUSDTWBTCWETH_gauge, BTCGHOETH_gauge, USDeUSDC_gauge, MtEthena_gauge, RLUSD_USDC_gauge |  | CRV emissions of one gauge -> the Vault |
 | `claim_rewards` |  | steCRV_gauge, crvCVXETH_gauge, osETH_rETH_gauge, ETH_ETH_gauge, stETH_ng_f_gauge, OETH_WETH_gauge, weeth_ng_gauge, crvUSDUSDT_f_gauge, crvUSDUSDC_f_gauge, crvUSDTWBTCWETH_gauge, BTCGHOETH_gauge, USDeUSDC_gauge, MtEthena_gauge, RLUSD_USDC_gauge |  | extra (non-CRV) gauge rewards -> the Vault |
 
-## dialectic: Dialectic (DUSD, smDUSD security module)
+## dialectic: Dialectic (DUSD, smDUSD security module) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -317,7 +319,7 @@ each `--param` name must be given as `--param name=value`.
 | `cancel_cooldown` |  |  | cooldown_id | cancel cooldown `cooldown_id` (shares back to the receipt owner) |
 | `redeem` |  |  | cooldown_id, min_out | after the cooldown: receipt `cooldown_id` -> DUSD to the receipt owner (the Vault) |
 
-## ethena: Ethena (USDe, sUSDe staking with cooldown)
+## ethena: Ethena (USDe, sUSDe staking with cooldown) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -325,7 +327,7 @@ each `--param` name must be given as `--param name=value`.
 | `cooldown` | sUSDe |  |  | start the sUSDe cooldown (shares move to the silo; USDe claimable after cooldownEnd) |
 | `unstake` |  |  |  | after the cooldown: claim USDe to the Vault |
 
-## etherfi: ether.fi (weETH) + Veda Liquid ETH / Liquid USD
+## etherfi: ether.fi (weETH) + Veda Liquid ETH / Liquid USD (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -337,7 +339,7 @@ each `--param` name must be given as `--param name=value`.
 | `deposit_liquid_usd` | USDC |  | min_out | USDC -> Liquid USD shares (minted to msg.sender) |
 | `withdraw_liquid_usd` |  |  | deadline, discount_bps | Liquid USD shares -> USDC via the on-chain queue (solved by Veda; paid to the requester) |
 
-## flex: Flex (flexmeow): fixed-rate CDP markets, TroveManager + Yearn V3 Lender per market
+## flex: Flex (flexmeow): fixed-rate CDP markets, TroveManager + Yearn V3 Lender per market (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -352,7 +354,7 @@ each `--param` name must be given as `--param name=value`.
 | `close_trove` | the borrow_token |  | market_address, trove_id | repay all debt of a Vault trove on Flex market `market_address`, collateral back to the Vault |
 | `adjust_interest_rate` |  |  | max_upfront_fee, next_id, prev_id, rate, trove_id | change the fixed rate of a Vault trove on Flex market `market_address` |
 
-## fluid: Fluid lending (fTokens fUSDC, fUSDT, fWETH, fwstETH)
+## fluid: Fluid lending (fTokens fUSDC, fUSDT, fWETH, fwstETH) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -372,7 +374,7 @@ each `--param` name must be given as `--param name=value`.
 | `withdraw_wsteth` | wstETH |  |  | fwstETH -> wstETH (amount in wstETH), paid to the Vault |
 | `redeem_wsteth` | fwstETH |  |  | fwstETH shares -> wstETH, paid to the Vault (use for a full exit) |
 
-## flying_tulip: Flying Tulip (ftUSD, sftUSD, ssftUSD, FT)
+## flying_tulip: Flying Tulip (ftUSD, sftUSD, ssftUSD, FT) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -386,7 +388,7 @@ each `--param` name must be given as `--param name=value`.
 | `unstake_stable` | ssftUSD |  |  | ssftUSD -> ftUSD to the Vault (synchronous) |
 | `sell_ft_curve` | FT |  | min_out | FT -> ftUSD on the Curve FT/ftUSD pool, to the Vault |
 
-## gearbox_v3: Gearbox v3 (lending pool + credit accounts)
+## gearbox_v3: Gearbox v3 (lending pool + credit accounts) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -398,7 +400,7 @@ each `--param` name must be given as `--param name=value`.
 | `credit_account_multicall` |  |  |  | adjust an existing credit account (add/withdraw collateral, borrow, repay, adapter swaps) |
 | `close_credit_account` |  |  |  | repay and close a credit account; remaining collateral goes back to the owner |
 
-## infinifi: infiniFi (iUSD, siUSD via the gateway)
+## infinifi: infiniFi (iUSD, siUSD via the gateway) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -408,7 +410,7 @@ each `--param` name must be given as `--param name=value`.
 | `redeem` | iUSD |  | min_out | iUSD -> USDC to the Vault (may be partly queued; then claim_redemption) |
 | `claim_redemption` |  |  |  | claim a queued redemption (pays the caller) |
 
-## lido: Lido (stETH, wstETH, withdrawal queue)
+## lido: Lido (stETH, wstETH, withdrawal queue) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -419,26 +421,26 @@ each `--param` name must be given as `--param name=value`.
 | `request_withdrawal_wsteth` | wstETH |  |  | wstETH -> withdrawal NFT |
 | `claim_withdrawal` |  |  | hint, request_id | finalized withdrawal NFT -> ETH (paid to the NFT owner) |
 
-## liminal: Liminal (limUSD on HyperEVM, mainnet spoke)
+## liminal: Liminal (limUSD on HyperEVM, mainnet spoke) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `deposit` | USDC |  | finality, hook_data, max_fee | USDC -> limUSD on HyperEVM (credited by the Liminal backend from hookData) |
 | `redeem` | limUSD |  | hook_data, lz_options, min_out | limUSD -> USDC back to mainnet (needs an ETH LayerZero fee) |
 
-## makina: Makina (Dialectic DETH)
+## makina: Makina (Dialectic DETH) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `buy_or_sell` |  |  |  | DETH is reached through CoW Swap today (see the cowswap card); direct mint/redeem needs the machine depositor address |
 
-## merkl: Merkl (reward distributor)
+## merkl: Merkl (reward distributor) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `claim` |  |  | claimable, proof, reward_token | claim one Merkl reward token; paid to the Vault |
 
-## morpho_markets: Morpho Blue markets (direct supply, borrow, collateral)
+## morpho_markets: Morpho Blue markets (direct supply, borrow, collateral) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -450,7 +452,7 @@ each `--param` name must be given as `--param name=value`.
 | `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
 | `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
 
-## morpho_vaults: Morpho Vaults (MetaMorpho v1 / Vault v2, ERC-4626)
+## morpho_vaults: Morpho Vaults (MetaMorpho v1 / Vault v2, ERC-4626) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -469,7 +471,7 @@ each `--param` name must be given as `--param name=value`.
 | `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
 | `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
 
-## noon: Noon (USN, sUSN with a withdrawal handler)
+## noon: Noon (USN, sUSN with a withdrawal handler) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -477,7 +479,7 @@ each `--param` name must be given as `--param name=value`.
 | `request_withdraw` |  |  |  | sUSN -> withdrawal request (USN sent to the handler, claimable by the Vault later) |
 | `claim` |  |  | request_id | claim a matured withdrawal request (USN to the requester) |
 
-## origin_arm: Origin ARM (Automated Redemption Managers)
+## origin_arm: Origin ARM (Automated Redemption Managers) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -488,7 +490,7 @@ each `--param` name must be given as `--param name=value`.
 | `lp_multi_asset_arm` |  |  |  | WETH -> MultiAssetARM LP shares |
 | `exit_multi_asset_arm` |  |  | request_id | MultiAssetARM shares -> WETH (request, then claim) |
 
-## pendle: Pendle (router, PT / YT / SY, markets)
+## pendle: Pendle (router, PT / YT / SY, markets) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -522,21 +524,21 @@ each `--param` name must be given as `--param name=value`.
 | `sUSDS_26NOV2026_remove_liquidity` | market_sUSDS_26NOV2026 |  | min_pt, min_sy | market_sUSDS_26NOV2026 LP -> SY_sUSDS and PT_sUSDS_26NOV2026 in pool proportions, paid to the Vault |
 | `claim` |  | market_stETH_30DEC2027, market_sUSDE_26NOV2026, market_sUSDS_26NOV2026 |  | PENDLE and other LP rewards of one market -> the Vault |
 
-## re: Re (reUSD, insurance capital layer)
+## re: Re (reUSD, insurance capital layer) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `deposit` | USDC |  | min_shares | USDC -> reUSD (minted to the Vault) |
 | `redeem_instant` | reUSD |  | min_out | reUSD -> payout token to the Vault (instant redemption) |
 
-## rocket_pool: Rocket Pool (rETH liquid staking)
+## rocket_pool: Rocket Pool (rETH liquid staking) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `stake` | ETH |  |  | ETH -> rETH via the deposit pool |
 | `burn` | rETH |  |  | rETH -> ETH at the protocol rate |
 
-## sky: Sky (USDS, DAI, sUSDS, PSM, staking)
+## sky: Sky (USDS, DAI, sUSDS, PSM, staking) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -560,7 +562,7 @@ each `--param` name must be given as `--param name=value`.
 | `unstake_usds_spk` | USDS |  |  | withdraw staked USDS from rewards_usds_spk to the Vault |
 | `claim_usds_spk` |  |  |  | claim accrued SPK from rewards_usds_spk to the Vault |
 
-## spark: Spark (SparkLend and Spark savings vaults)
+## spark: Spark (SparkLend and Spark savings vaults) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -590,7 +592,7 @@ each `--param` name must be given as `--param name=value`.
 | `savings_withdraw_eth` | WETH |  |  | savings shares -> an exact amount of WETH, paid to the Vault |
 | `savings_redeem_eth` | spETH |  |  | an exact number of savings shares -> WETH, paid to the Vault |
 
-## stader: Stader (ETHx liquid staking)
+## stader: Stader (ETHx liquid staking) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -598,7 +600,7 @@ each `--param` name must be given as `--param name=value`.
 | `request_withdrawal` | ETHx |  |  | ETHx -> withdrawal request in the Stader queue, owned by the Vault |
 | `claim_withdrawal` |  |  | request_id | finalized withdrawal request -> ETH to the Vault |
 
-## stakewise_v3: StakeWise v3 (Genesis vault, osETH)
+## stakewise_v3: StakeWise v3 (Genesis vault, osETH) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -608,7 +610,7 @@ each `--param` name must be given as `--param name=value`.
 | `genesis_unstake` |  |  |  | Genesis vault shares -> exit queue position owned by the Vault |
 | `genesis_claim` |  |  | exit_queue_index, position_ticket, timestamp | exited ETH -> the Vault |
 
-## strata: Strata (senior/junior tranches on USDe and NUSD)
+## strata: Strata (senior/junior tranches on USDe and NUSD) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -619,14 +621,14 @@ each `--param` name must be given as `--param name=value`.
 | `redeem_srnusd` | srNUSD |  | token_out | srNUSD -> underlying (wind-down exit) |
 | `redeem_jrnusd` | jrNUSD |  | token_out | jrNUSD -> underlying (wind-down exit; written down to ~0) |
 
-## threejane: 3Jane (USD3 via the Helper, JANE rewards)
+## threejane: 3Jane (USD3 via the Helper, JANE rewards) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `deposit` | USDC |  |  | USDC -> USD3 for the Vault (hop = false: no sUSD3) |
 | `redeem` | USD3 |  |  | USD3 -> USDC to the Vault (subject to USD3's withdraw limit) |
 
-## tokemak: Tokemak Autopilot (autoUSD via the AutopilotRouter)
+## tokemak: Tokemak Autopilot (autoUSD via the AutopilotRouter) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -634,7 +636,7 @@ each `--param` name must be given as `--param name=value`.
 | `unstake` |  |  |  | staked autoUSD (rewarder) -> autoUSD to msg.sender |
 | `claim_rewards` |  |  |  | claim autoUSD staking rewards to the Vault |
 
-## uniswap_v3: Uniswap v3 (concentrated liquidity positions)
+## uniswap_v3: Uniswap v3 (concentrated liquidity positions) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -643,7 +645,7 @@ each `--param` name must be given as `--param name=value`.
 | `decrease_liquidity` |  |  | amount0_min, amount1_min, deadline, liquidity, token_id | remove liquidity from a position (tokens become owed, collect pays them out) |
 | `collect` |  |  | amount0_max, amount1_max, token_id | owed tokens and fees of a position -> the Vault |
 
-## upshift: Upshift (coreUSDC via the SwapRouter)
+## upshift: Upshift (coreUSDC via the SwapRouter) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -651,14 +653,14 @@ each `--param` name must be given as `--param name=value`.
 | `request_redeem` | coreUSDC |  |  | coreUSDC -> USDC to the Vault (instant, or claimable after the lag) |
 | `claim` |  |  | day, month, year | claim a lagged redemption to the Vault (anyone may call; pays the registered receiver) |
 
-## weth: Wrapped Ether (WETH9)
+## weth: Wrapped Ether (WETH9) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `wrap` | ETH |  |  | ETH -> WETH |
 | `unwrap` | WETH |  |  | WETH -> ETH (ETH lands on the caller, i.e. the Avatar) |
 
-## yieldbasis: Yield Basis (WETH market 10, gauge, YB rewards)
+## yieldbasis: Yield Basis (WETH market 10, gauge, YB rewards) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -671,7 +673,7 @@ each `--param` name must be given as `--param name=value`.
 | `emergency_withdraw_repay` | ybWETH |  | crvusd_in | yb-WETH -> WETH to the Vault, the Vault pays in the crvUSD the debt share needs |
 | `claim` |  |  |  | YB emissions of the yb-WETH gauge -> the Vault |
 
-## yo: Yo (yoETH, yoUSD)
+## yo: Yo (yoETH, yoUSD) (chain ethereum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -679,3 +681,256 @@ each `--param` name must be given as `--param name=value`.
 | `request_redeem` |  |  |  | yoETH -> WETH, asynchronous; paid out to the receiver when fulfilled |
 | `deposit_yousd` | USDC |  | min_out | USDC -> yoUSD via the Yo gateway |
 | `request_redeem_yousd` | yoUSD |  |  | yoUSD -> USDC to the Vault (instant when liquid, else when fulfilled) |
+
+## aave_v3_arbitrum: Aave v3 (Arbitrum One market) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | LINK, WBTC, WETH, USDT0, AAVE, wstETH, USDC, ARB, weETH, GHO, USDG |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT0, AAVE, EURS, wstETH, MAI, rETH, LUSD, USDC, FRAX, ARB, weETH, GHO, ezETH, rsETH, tBTC, USDG |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | WBTC, WETH, USDT0, USDC, GHO, USDG |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | DAI, WBTC, WETH, USDT0, EURS, MAI, USDC, GHO, USDG |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | DAI, WBTC, WETH, USDT0, EURS, MAI, USDC, GHO, USDG |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | LINK, WBTC, WETH, USDT0, AAVE, wstETH, USDC, ARB, weETH, GHO, USDG |  | use a supplied token as collateral |
+| `disable_collateral` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT0, AAVE, EURS, wstETH, MAI, rETH, LUSD, USDC, FRAX, ARB, weETH, GHO, ezETH, rsETH, tBTC, USDG |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## aave_v3_avalanche: Aave v3 (Avalanche C-Chain market) (chain avalanche)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, sAVAX, BTC_b, AUSD, GHO, EURC, USDe, sUSDe |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | DAI_e, LINK_e, USDC, WBTC_e, WETH_e, USDt, AAVE_e, WAVAX, sAVAX, FRAX, MAI, BTC_b, AUSD, GHO, EURC, USDe, sUSDe, wrsETH |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, BTC_b, AUSD, GHO, EURC, USDe |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | DAI_e, USDC, WBTC_e, WETH_e, USDt, WAVAX, MAI, BTC_b, AUSD, GHO, EURC, USDe |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | DAI_e, USDC, WBTC_e, WETH_e, USDt, WAVAX, MAI, BTC_b, AUSD, GHO, EURC, USDe |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, sAVAX, BTC_b, AUSD, GHO, EURC, USDe, sUSDe |  | use a supplied token as collateral |
+| `disable_collateral` |  | DAI_e, LINK_e, USDC, WBTC_e, WETH_e, USDt, AAVE_e, WAVAX, sAVAX, FRAX, MAI, BTC_b, AUSD, GHO, EURC, USDe, sUSDe, wrsETH |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## aave_v3_base: Aave v3 (Base market) (chain base)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | WETH, cbETH, wstETH, USDC, weETH, cbBTC, GHO, LBTC, EURC, AAVE, syrupUSDC |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | WETH, cbETH, USDbC, wstETH, USDC, weETH, cbBTC, ezETH, GHO, wrsETH, LBTC, EURC, AAVE, tBTC, syrupUSDC |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | WETH, USDC, cbBTC, GHO, EURC |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | WETH, USDC, cbBTC, GHO, EURC |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | WETH, USDC, cbBTC, GHO, EURC |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | WETH, cbETH, wstETH, USDC, weETH, cbBTC, GHO, LBTC, EURC, AAVE, syrupUSDC |  | use a supplied token as collateral |
+| `disable_collateral` |  | WETH, cbETH, USDbC, wstETH, USDC, weETH, cbBTC, ezETH, GHO, wrsETH, LBTC, EURC, AAVE, tBTC, syrupUSDC |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## aave_v3_optimism: Aave v3 (OP Mainnet market) (chain optimism)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | LINK, WBTC, WETH, USDT, AAVE, OP, wstETH, USDC |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT, AAVE, sUSD, OP, wstETH, LUSD, MAI, rETH, USDC |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | WBTC, WETH, USDT, USDC |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | DAI, WBTC, WETH, USDT, MAI, USDC |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | DAI, WBTC, WETH, USDT, MAI, USDC |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | LINK, WBTC, WETH, USDT, AAVE, OP, wstETH, USDC |  | use a supplied token as collateral |
+| `disable_collateral` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT, AAVE, sUSD, OP, wstETH, LUSD, MAI, rETH, USDC |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## aave_v3_plasma: Aave v3 (Plasma market) (chain plasma)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | USDT0, USDe, sUSDe, XAUt0, syrupUSDT, WXPL, GHO |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | USDT0, USDe, sUSDe, XAUt0, weETH, WETH, wstETH, wrsETH, syrupUSDT, WXPL, GHO |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | USDT0, USDe, GHO |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | USDT0, USDe, WETH, wstETH, GHO |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | USDT0, USDe, WETH, wstETH, GHO |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | USDT0, USDe, sUSDe, XAUt0, syrupUSDT, WXPL, GHO |  | use a supplied token as collateral |
+| `disable_collateral` |  | USDT0, USDe, sUSDe, XAUt0, weETH, WETH, wstETH, wrsETH, syrupUSDT, WXPL, GHO |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## aave_v4_arc: Aave v4 (Arc, main spoke on the core hub) (chain arc)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | USDC, EURC, cirBTC, WETH | reserve_id | token -> Spoke reserve `reserve_id` for the Vault (pass --param reserve_id=<id of that token's reserve>) |
+| `withdraw` |  |  | reserve_id | withdraw from reserve `reserve_id`; paid to msg.sender (the Vault) |
+| `borrow` |  |  | reserve_id | borrow from reserve `reserve_id`; paid to msg.sender (the Vault) |
+| `repay` |  | USDC, EURC, cirBTC, WETH | reserve_id | repay the Vault's debt on reserve `reserve_id` |
+| `enable_collateral` |  |  | reserve_id | use reserve `reserve_id` as collateral |
+| `disable_collateral` |  |  | reserve_id | stop using reserve `reserve_id` as collateral |
+| `update_risk_premium` |  |  |  | refresh the Vault's risk premium |
+| `update_dynamic_config` |  |  |  | refresh the Vault's dynamic reserve config |
+
+## cowswap_arbitrum: CoW Swap on Arbitrum One (pre-signed orders via the CowswapOrderSigner) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
+| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
+
+## cowswap_avalanche: CoW Swap on Avalanche C-Chain (pre-signed orders via the CowswapOrderSigner) (chain avalanche)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
+| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
+
+## cowswap_base: CoW Swap on Base (pre-signed orders via the CowswapOrderSigner) (chain base)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
+| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
+
+## cowswap_plasma: CoW Swap on Plasma (pre-signed orders via the CowswapOrderSigner) (chain plasma)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
+| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
+
+## morpho_markets_arbitrum: Morpho Blue markets on Arbitrum One (direct supply, borrow, collateral) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
+| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
+| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
+| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
+| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
+| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
+| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
+
+## morpho_markets_arc: Morpho Blue markets on Arc (direct supply, borrow, collateral) (chain arc)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
+| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
+| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
+| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
+| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
+| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
+| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
+
+## morpho_markets_base: Morpho Blue markets on Base (direct supply, borrow, collateral) (chain base)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
+| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
+| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
+| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
+| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
+| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
+| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
+
+## morpho_markets_hyperevm: Morpho Blue markets on HyperEVM (direct supply, borrow, collateral) (chain hyperevm)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
+| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
+| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
+| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
+| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
+| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
+| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
+
+## morpho_markets_optimism: Morpho Blue markets on OP Mainnet (direct supply, borrow, collateral) (chain optimism)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
+| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
+| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
+| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
+| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
+| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
+| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
+
+## morpho_vaults_arbitrum: Morpho Vaults on Arbitrum One (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
+| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
+| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+
+## morpho_vaults_arc: Morpho Vaults on Arc (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain arc)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
+| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
+| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+
+## morpho_vaults_base: Morpho Vaults on Base (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain base)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
+| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
+| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+
+## morpho_vaults_hyperevm: Morpho Vaults on HyperEVM (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain hyperevm)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
+| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
+| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+
+## morpho_vaults_optimism: Morpho Vaults on OP Mainnet (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain optimism)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
+| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
+| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+
+## tokens_arbitrum: Tokens on Arbitrum One (token contracts only) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
+
+## tokens_avalanche: Tokens on Avalanche C-Chain (token contracts only) (chain avalanche)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | AVAX -> WAVAX (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WAVAX |  |  | WAVAX -> AVAX (lands on the caller, the Vault) |
+
+## tokens_base: Tokens on Base (token contracts only) (chain base)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
+
+## tokens_hyperevm: Tokens on HyperEVM (token contracts only) (chain hyperevm)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | HYPE -> WHYPE (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WHYPE |  |  | WHYPE -> HYPE (lands on the caller, the Vault) |
+
+## tokens_optimism: Tokens on OP Mainnet (token contracts only) (chain optimism)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
+
+## tokens_plasma: Tokens on Plasma (token contracts only) (chain plasma)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | XPL -> WXPL (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WXPL |  |  | WXPL -> XPL (lands on the caller, the Vault) |

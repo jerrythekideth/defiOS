@@ -43,7 +43,7 @@ TOM = (f"loop USD3 on https://app.morpho.org/ethereum/market/{USD3_MARKET}/usd3-
 
 @pytest.fixture(scope="module")
 def catalog():
-    return Catalog.load(ROOT / "catalog")
+    return Catalog.load(ROOT / "catalog", 1)
 
 
 class Mainnet:

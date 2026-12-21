@@ -15,7 +15,7 @@ LENDER = to_checksum_address("0x" + "1e" * 20)
 
 @pytest.fixture(scope="module")
 def catalog():
-    return Catalog.load(ROOT / "catalog")
+    return Catalog.load(ROOT / "catalog", 1)
 
 
 class FlexRpc:

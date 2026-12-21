@@ -1,0 +1,227 @@
+# Generated from onchain reads and the protocol's address book, then reviewed by hand. Edit freely.
+protocol: tokens_plasma
+name: Tokens on Plasma (token contracts only)
+chain_id: 9745
+status: draft
+reviewed: false
+sources:
+- 'addresses: Aave v3 Plasma reserves (getReservesList() on the pool, read onchain Dec 2026)'
+contracts:
+  USDT0:
+    address: '0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  USDe:
+    address: '0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  sUSDe:
+    address: '0x211Cc4DD073734dA055fbF44a2b4667d5E5fE5d2'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  XAUt0:
+    address: '0x1B64B9025EEbb9A6239575dF9Ea4b9Ac46D4d193'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  weETH:
+    address: '0xA3D68b74bF0528fdD07263c60d6488749044914b'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  WETH:
+    address: '0x9895D81bB462A195b4922ED7De0e3ACD007c32CB'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  wstETH:
+    address: '0xe48D935e6C9e735463ccCf29a7F11e32bC09136E'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  wrsETH:
+    address: '0xe561FE05C39075312Aa9Bc6af79DdaE981461359'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  syrupUSDT:
+    address: '0xC4374775489CB9C56003BF2C9b12495fC64F0771'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  WXPL:
+    address: '0x6100E367285b01F48D07953803A2d8dCA5D19873'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  GHO:
+    address: '0xb77E872A68C62CfC0dFb02C067Ecc3DA23B4bbf3'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Plasma.sol'
+    proofs:
+    - from: aave_v3_plasma.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+reads:
+- id: usdt0_balance
+  target: USDT0
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: usde_balance
+  target: USDe
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: susde_balance
+  target: sUSDe
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: xaut0_balance
+  target: XAUt0
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: weeth_balance
+  target: weETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: weth_balance
+  target: WETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: wsteth_balance
+  target: wstETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: wrseth_balance
+  target: wrsETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: syrupusdt_balance
+  target: syrupUSDT
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: wxpl_balance
+  target: WXPL
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: gho_balance
+  target: GHO
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+actions:
+  wrap:
+    summary: XPL -> WXPL (input ETH = this chain's native coin, 18 decimals)
+    input: ETH
+    calls:
+    - target: WXPL
+      sig: deposit()
+      send: true
+  unwrap:
+    summary: WXPL -> XPL (lands on the caller, the Vault)
+    input: WXPL
+    calls:
+    - target: WXPL
+      sig: withdraw(uint256 wad)
+      args:
+        wad: $amount
+notes: 'Every ERC-20 the Plasma cards use, keyed by onchain symbol (ASCII: `.` and `-` become `_`, ₮ becomes T;
+  the real symbol is an alias). Approvals are not actions here: each protocol card lists the exact approve(spender=…)
+  it needs.'

@@ -1,0 +1,72 @@
+# Generated from onchain reads and the protocol's address book, then reviewed by hand. Edit freely.
+protocol: tokens_hyperevm
+name: Tokens on HyperEVM (token contracts only)
+chain_id: 999
+status: draft
+reviewed: false
+sources:
+- 'addresses: issuers'' docs (Circle, USDT0) and Morpho''s address book'
+contracts:
+  USDC:
+    address: '0xb88339CB7199b77E23DB6E890353E22632Ba630f'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'docs: https://developers.circle.com/stablecoins/usdc-contract-addresses'
+    - 'address-book: https://github.com/morpho-org/sdks/blob/main/packages/morpho-ts/src/addresses.ts'
+  USDT0:
+    address: '0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb'
+    category: token
+    kind: erc20
+    decimals: 6
+    aliases:
+    - USD₮0
+    sources:
+    - 'docs: https://docs.usdt0.to/technical-documentation/deployments'
+  WHYPE:
+    address: '0x5555555555555555555555555555555555555555'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/morpho-org/sdks/blob/main/packages/morpho-ts/src/addresses.ts'
+    note: wrapped HYPE (WETH9-style)
+reads:
+- id: usdc_balance
+  target: USDC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: usdt0_balance
+  target: USDT0
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: whype_balance
+  target: WHYPE
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+actions:
+  wrap:
+    summary: HYPE -> WHYPE (input ETH = this chain's native coin, 18 decimals)
+    input: ETH
+    calls:
+    - target: WHYPE
+      sig: deposit()
+      send: true
+  unwrap:
+    summary: WHYPE -> HYPE (lands on the caller, the Vault)
+    input: WHYPE
+    calls:
+    - target: WHYPE
+      sig: withdraw(uint256 wad)
+      args:
+        wad: $amount
+notes: 'Every ERC-20 the HyperEVM cards use, keyed by onchain symbol (ASCII: `.` and `-` become `_`, ₮ becomes T;
+  the real symbol is an alias). Approvals are not actions here: each protocol card lists the exact approve(spender=…)
+  it needs.'

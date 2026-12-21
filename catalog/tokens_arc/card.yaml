@@ -1,0 +1,99 @@
+# Generated from onchain reads and the protocol's address book, then reviewed by hand. Edit freely.
+protocol: tokens_arc
+name: Tokens on Arc (token contracts only)
+chain_id: 5042
+status: draft
+reviewed: false
+sources:
+- 'addresses: Aave v4 Arc address book (AaveV4Arc.sol *_UNDERLYING); each proved by the core hub''s tokenization
+  spoke asset()'
+contracts:
+  USDC:
+    address: '0x3600000000000000000000000000000000000000'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+    proofs:
+    - from: aave_v4_arc.core_usdc_tokenization_spoke
+      read: asset() returns (address)
+      expect: $self
+    note: Arc's native gas token, through its ERC-20 interface (6 decimals here; the native balance has 18)
+  EURC:
+    address: '0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+    proofs:
+    - from: aave_v4_arc.core_eurc_tokenization_spoke
+      read: asset() returns (address)
+      expect: $self
+  cirBTC:
+    address: '0x171A4217b86A807A64eB94757Db6849fb4bDbAA0'
+    category: token
+    kind: erc20
+    decimals: 8
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+    proofs:
+    - from: aave_v4_arc.core_cirbtc_tokenization_spoke
+      read: asset() returns (address)
+      expect: $self
+  WETH:
+    address: '0x128cC466B61f542da60c70e3aA11c10e19B84EDB'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+    proofs:
+    - from: aave_v4_arc.core_weth_tokenization_spoke
+      read: asset() returns (address)
+      expect: $self
+    note: bridged ETH on Arc; not a wrapper of the native coin
+  syrupUSDC:
+    address: '0x0dC6b79F3c3854E4d74514fD4d29BE6c96Beee39'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+    note: Maple syrupUSDC on Arc (a yield-bearing USDC; check Maple's redemption terms before holding it)
+reads:
+- id: usdc_balance
+  target: USDC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: eurc_balance
+  target: EURC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: cirbtc_balance
+  target: cirBTC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 8
+- id: weth_balance
+  target: WETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: syrupusdc_balance
+  target: syrupUSDC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+actions: {}
+notes: 'Every ERC-20 the Arc cards use, keyed by onchain symbol (ASCII: `.` and `-` become `_`, ₮ becomes T; the
+  real symbol is an alias). Approvals are not actions here: each protocol card lists the exact approve(spender=…)
+  it needs.'

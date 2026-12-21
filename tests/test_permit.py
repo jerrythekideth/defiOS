@@ -24,7 +24,7 @@ APPROVE = "0x095ea7b3"
 
 @pytest.fixture(scope="module")
 def catalog():
-    return Catalog.load(ROOT / "catalog")
+    return Catalog.load(ROOT / "catalog", 1)
 
 
 @pytest.fixture(scope="module")
