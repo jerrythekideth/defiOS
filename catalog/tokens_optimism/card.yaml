@@ -1,0 +1,287 @@
+# Generated from onchain reads and the protocol's address book, then reviewed by hand. Edit freely.
+protocol: tokens_optimism
+name: Tokens on OP Mainnet (token contracts only)
+chain_id: 10
+status: draft
+reviewed: false
+sources:
+- 'addresses: Aave v3 OP Mainnet reserves (getReservesList() on the pool, read onchain Dec 2026)'
+contracts:
+  DAI:
+    address: '0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  LINK:
+    address: '0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  USDC_e:
+    address: '0x7F5c764cBc14f9669B88837ca1490cCa17c31607'
+    category: token
+    kind: erc20
+    decimals: 6
+    aliases:
+    - USDC.e
+    - bridged usdc
+    note: 'bridged USDC (onchain symbol USDC, like the native one: always tell them apart by address). Frozen on
+      Aave: exit only'
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  WBTC:
+    address: '0x68f180fcCe6836688e9084f035309E29Bf0A2095'
+    category: token
+    kind: erc20
+    decimals: 8
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  WETH:
+    address: '0x4200000000000000000000000000000000000006'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  USDT:
+    address: '0x94b008aA00579c1307B0EF2c499aD98a8ce58e58'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+    note: check approve() behaviour on this chain before relying on a non-zero -> non-zero change
+  AAVE:
+    address: '0x76FB31fb4af56892A25e32cFC43De717950c9278'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  sUSD:
+    address: '0x8c6f28f2F1A3C87F0f938b96d27520d9751ec8d9'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  OP:
+    address: '0x4200000000000000000000000000000000000042'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  wstETH:
+    address: '0x1F32b1c2345538c0c6f582fCB022739c4A194Ebb'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  LUSD:
+    address: '0xc40F949F8a4e094D1b49a23ea9241D289B7b2819'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  MAI:
+    address: '0xdFA46478F9e5EA86d57387849598dbFB2e964b02'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  rETH:
+    address: '0x9Bcef72be871e61ED4fBbc7630889beE758eb81D'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  USDC:
+    address: '0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Optimism.sol'
+    proofs:
+    - from: aave_v3_optimism.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+reads:
+- id: dai_balance
+  target: DAI
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: link_balance
+  target: LINK
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: usdc_e_balance
+  target: USDC_e
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: wbtc_balance
+  target: WBTC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 8
+- id: weth_balance
+  target: WETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: usdt_balance
+  target: USDT
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: aave_balance
+  target: AAVE
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: susd_balance
+  target: sUSD
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: op_balance
+  target: OP
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: wsteth_balance
+  target: wstETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: lusd_balance
+  target: LUSD
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: mai_balance
+  target: MAI
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: reth_balance
+  target: rETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: usdc_balance
+  target: USDC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+actions:
+  wrap:
+    summary: ETH -> WETH (input ETH = this chain's native coin, 18 decimals)
+    input: ETH
+    calls:
+    - target: WETH
+      sig: deposit()
+      send: true
+  unwrap:
+    summary: WETH -> ETH (lands on the caller, the Vault)
+    input: WETH
+    calls:
+    - target: WETH
+      sig: withdraw(uint256 wad)
+      args:
+        wad: $amount
+notes: 'Every ERC-20 the OP Mainnet cards use, keyed by onchain symbol (ASCII: `.` and `-` become `_`, ₮ becomes
+  T; the real symbol is an alias). Approvals are not actions here: each protocol card lists the exact approve(spender=…)
+  it needs.'

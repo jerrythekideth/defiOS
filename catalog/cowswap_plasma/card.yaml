@@ -1,0 +1,112 @@
+# Generated from onchain reads and the protocol's address book, then reviewed by hand. Edit freely.
+protocol: cowswap_plasma
+name: CoW Swap on Plasma (pre-signed orders via the CowswapOrderSigner)
+chain_id: 9745
+status: draft
+reviewed: false
+sources:
+- 'CowswapOrderSigner verified source (Sourcify): signOrder / unsignOrder, DELEGATECALL only, validTo < now + validDuration,
+  feeAmount cap in bp'
+- 'onchain: order_signer.signing() == GPv2Settlement, GPv2Settlement.vaultRelayer() == relayer'
+- 'onchain (Dec 2026): settlement, vault relayer and order signer have code on this chain; signer.signing() == settlement'
+contracts:
+  order_signer:
+    address: '0x23dA9AdE38E4477b23770DeD512fD37b12381FAB'
+    category: adapter
+    kind: library_delegatecall
+    aliases:
+    - cow order signer
+    - cowswap signer
+    note: called with DELEGATECALL from the Avatar so the Avatar pre-signs the order
+    proofs:
+    - read: signing() returns (address)
+      expect: settlement
+    sources:
+    - 'card: onchain (Dec 2026) same address, size (1810 bytes) and signOrder / unsignOrder selectors as the mainnet
+      signer; only two 32-byte immutables differ (chain-specific domain separator)'
+  gpv2_vault_relayer:
+    address: '0xC92E8bdf79f0507f65a392b0ab4667716BFE0110'
+    category: spender
+    kind: spender
+    aliases:
+    - cow relayer
+    - GPv2VaultRelayer
+    proofs:
+    - from: settlement
+      read: vaultRelayer() returns (address)
+      expect: $self
+    sources:
+    - 'docs: https://docs.cow.fi/cow-protocol/reference/contracts/core (same CREATE2 addresses on every chain)'
+  settlement:
+    address: '0x9008D19f58AAbD9eD0D60971565AA8510560ab41'
+    category: market
+    kind: settlement
+    aliases:
+    - GPv2Settlement
+    - cow settlement
+    note: settles the orders; the pre-signature lives here. Not called directly
+    proofs:
+    - from: order_signer
+      read: signing() returns (address)
+      expect: $self
+    sources:
+    - 'docs: https://docs.cow.fi/cow-protocol/reference/contracts/core (same CREATE2 addresses on every chain)'
+  sell_token:
+    address: $book.sell_token
+    category: token
+    kind: erc20
+    note: example sell token for checks; set cowswap_plasma.sell_token in book_vars
+ui_routes_to_avoid:
+- ui: CoW Swap web app
+  via: EOA / Safe-app signature flow
+  why: the Operator cannot sign for the Vault there; orders go through order_signer.signOrder
+actions:
+  swap:
+    summary: sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar
+    approvals: keep
+    calls:
+    - target: sell_token
+      sig: approve(address spender, uint256 amount)
+      args:
+        spender: gpv2_vault_relayer
+        amount: $amount
+      note: repeat for each sell token
+    - target: order_signer
+      operation: delegatecall
+      sig: signOrder((address sellToken, address buyToken, address receiver, uint256 sellAmount, uint256 buyAmount,
+        uint32 validTo, bytes32 appData, uint256 feeAmount, bytes32 kind, bool partiallyFillable, bytes32 sellTokenBalance,
+        bytes32 buyTokenBalance) order, uint32 validDuration, uint256 feeAmountBP)
+      args:
+        order:
+          sellToken: $sell_token
+          buyToken: $buy_token
+          receiver: $AVATAR
+          sellAmount: $amount
+          buyAmount: $min_out
+        validDuration: 1800
+        feeAmountBP: 0
+      scoping:
+        order.sellToken: whitelist the tokens the Vault may sell (Or of EqualTo); free = the role can sell anything
+          it holds
+        order.buyToken: whitelist the tokens the Vault may buy (Or of EqualTo); free = the role can buy a worthless
+          token
+        order.buyAmount: 'the order''s limit price; Roles can''t check it against a price, so it stays free: simulate
+          and keep the lists short'
+        order.feeAmount: CoW orders are fee-less (fee in the limit); the signer also caps it with feeAmountBP =
+          0
+  cancel:
+    summary: withdraw a pre-signed order
+    calls:
+    - target: order_signer
+      operation: delegatecall
+      sig: unsignOrder((address sellToken, address buyToken, address receiver, uint256 sellAmount, uint256 buyAmount,
+        uint32 validTo, bytes32 appData, uint256 feeAmount, bytes32 kind, bool partiallyFillable, bytes32 sellTokenBalance,
+        bytes32 buyTokenBalance) order)
+      args:
+        order:
+          sellToken: $sell_token
+          buyToken: $buy_token
+          receiver: $AVATAR
+notes: "This is the one place a delegatecall is expected: the role must give order_signer the DelegateCall execution\
+  \ option and nothing else should have it. Scope sellToken/buyToken to the vault's token list, pin receiver to\
+  \ the Avatar, and cap feeAmountBP (0 is the safe default).\n Token lists come from tokens_plasma."

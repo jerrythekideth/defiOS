@@ -8,7 +8,8 @@ makes, and every parameter of every call: what it is, whether to pin it to your 
 and what can go wrong if you don't. An agent reads it and builds tight Roles permissions ("let my role supply these 5
 tokens and borrow these 2 on Aave", "swap these tokens for those on CoW") without inventing a single address.
 
-46 protocols · 461 actions · 715 function calls · Ethereum mainnet (other chains in progress).
+73 cards · 584 actions · 874 function calls · Ethereum, Arbitrum, Base, Optimism, Avalanche, Plasma, Arc and HyperEVM.
+One card per protocol per chain: `aave_v3` is mainnet, `aave_v3_arbitrum` the same protocol on Arbitrum.
 
 ## Two ways to use it
 
@@ -145,6 +146,19 @@ Global options: `--root <agent repo>`, `--vault <name>`, `--format both|json|tex
 
 See [`catalog/SCHEMA.md`](catalog/SCHEMA.md); the full action list is
 [`catalog/ACTIONS.md`](catalog/ACTIONS.md) and `defios catalog` lists cards.
+
+Other chains (`<card>_<chain>`; each chain also has a `tokens_<chain>` card with its tokens and native-coin wrap):
+
+| chain | id | cards |
+|---|---|---|
+| Arbitrum | 42161 | aave_v3_arbitrum, morpho_markets_arbitrum, morpho_vaults_arbitrum, cowswap_arbitrum |
+| Base | 8453 | aave_v3_base, morpho_markets_base, morpho_vaults_base, cowswap_base |
+| Optimism | 10 | aave_v3_optimism, morpho_markets_optimism, morpho_vaults_optimism (no CoW: no order signer deployed) |
+| Avalanche | 43114 | aave_v3_avalanche, cowswap_avalanche (Morpho is not deployed there) |
+| Plasma | 9745 | aave_v3_plasma, cowswap_plasma |
+| Arc | 5042 | aave_v4_arc, morpho_markets_arc, morpho_vaults_arc (Vault v2 only) |
+| HyperEVM | 999 | morpho_markets_hyperevm, morpho_vaults_hyperevm |
+
 Ethereum mainnet:
 
 * Lending: aave_v3 (Core), aave_v3_prime, aave_v3_etherfi, aave_v4, spark,

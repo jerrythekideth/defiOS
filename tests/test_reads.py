@@ -47,7 +47,7 @@ def test_live_reads_pin_one_block(agent_dir):
     cfg = load_config(agent_dir)
     vault = cfg.vault(None)
     rpc = FakeRpc()
-    r = live_reads(cfg, vault, Catalog.load(default_catalog_dir()), rpc, ["lido"])
+    r = live_reads(cfg, vault, Catalog.load(default_catalog_dir(), 1), rpc, ["lido"])
     assert r["block"] == 123 and r["protocols"] == ["lido"]
     assert "lido" in r["reads"] and "tokens" in r["balances"]
     assert rpc.blocks and set(rpc.blocks) == {123}
@@ -56,7 +56,7 @@ def test_live_reads_pin_one_block(agent_dir):
 def test_live_reads_need_rpc(agent_dir):
     cfg = load_config(agent_dir)
     with pytest.raises(ChainError):
-        live_reads(cfg, cfg.vault(None), Catalog.load(default_catalog_dir()), None, ["lido"])
+        live_reads(cfg, cfg.vault(None), Catalog.load(default_catalog_dir(), 1), None, ["lido"])
 
 
 def test_reads_command(agent_dir, monkeypatch):

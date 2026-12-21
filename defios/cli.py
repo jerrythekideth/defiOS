@@ -32,7 +32,7 @@ def _setup(ctx: click.Context):
     o = ctx.obj
     cfg = load_config(o["root"], o["config"])
     vault = cfg.vault(o["vault"])
-    catalog = Catalog.load(cfg.catalog_dir)
+    catalog = Catalog.load(cfg.catalog_dir, vault.chain_id)
     from .engine import make_rpc
     rpc = None if o["offline"] else make_rpc()
     return cfg, vault, catalog, rpc

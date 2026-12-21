@@ -23,7 +23,7 @@ SWAP_SY_PT = "0x" + keccak(text="swapExactSyForPtSimple(address,address,uint256,
 
 @pytest.fixture(scope="module")
 def catalog():
-    return Catalog.load(ROOT / "catalog")
+    return Catalog.load(ROOT / "catalog", 1)
 
 
 class PendleRpc:

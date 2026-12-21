@@ -21,7 +21,7 @@ SUPPLY = "0xa99aad89"
 
 @pytest.fixture(scope="module")
 def catalog():
-    return Catalog.load(ROOT / "catalog")
+    return Catalog.load(ROOT / "catalog", 1)
 
 
 def _market(catalog, loan, col, lltv=860000000000000000):

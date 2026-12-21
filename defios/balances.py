@@ -105,7 +105,8 @@ def vault_balances(catalog: Catalog, protocols: list[str], vault: VaultConfig, r
     res: dict[str, Any] = {"holder": vault.avatar, "block": block, "tokens": []}
     try:
         wei = rpc.get_balance(vault.avatar, block)
-        res["native"] = {"symbol": "ETH" if vault.chain_id != 100 else "xDAI", "raw": wei, "value": wei / 1e18}
+        native = {100: "xDAI", 43114: "AVAX", 9745: "XPL", 999: "HYPE", 5042: "USDC", 137: "POL", 56: "BNB"}
+        res["native"] = {"symbol": native.get(vault.chain_id, "ETH"), "raw": wei, "value": wei / 1e18}
     except ChainError as e:
         res["native"] = {"error": str(e)[:200]}
     for t in token_list(catalog, protocols, vault):

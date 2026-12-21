@@ -73,7 +73,7 @@ def good_role() -> RoleState:
 
 @pytest.fixture(scope="module")
 def catalog():
-    return Catalog.load(ROOT / "catalog")
+    return Catalog.load(ROOT / "catalog", 1)
 
 
 @pytest.fixture
@@ -145,7 +145,7 @@ def test_e2e_unwrap_stake_wrap_lend_from_lock(agent_dir):
 
     from .test_propose import FakeService
     v = load_config(agent_dir).vault(None)
-    rep = propose(v, calls, catalog=Catalog.load(ROOT / "catalog"), service=FakeService(), private_key="")
+    rep = propose(v, calls, catalog=Catalog.load(ROOT / "catalog", 1), service=FakeService(), private_key="")
     assert rep["mode"] == "dry-run" and not rep["posted"]
     assert [d["to"] for d in rep["multisend"]["decoded"]] == [c.to for c in calls]
     assert not [x for x in rep["problems"] if "uncatalogued" in x]
@@ -274,7 +274,7 @@ def test_lock_roundtrip_gives_same_check(role_state):
     st2 = RoleState.from_lock_json(json.loads(json.dumps(st.to_lock_json(), default=str)))
     v = VaultConfig(name="t", chain_id=1, avatar=AVATAR, roles_modifier=ROLES, role_key="MANAGER_ROLE",
                     operator=OPERATOR)
-    cat = Catalog.load(ROOT / "catalog")
+    cat = Catalog.load(ROOT / "catalog", 1)
     a, b = run_check(cat, st, adapter, v), run_check(cat, st2, adapter, v)
     assert a["actions"] == b["actions"] and a["lints"] == b["lints"]
 

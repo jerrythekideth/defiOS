@@ -1,0 +1,179 @@
+# Generated from onchain reads and the protocol's address book, then reviewed by hand. Edit freely.
+protocol: aave_v4_arc
+name: Aave v4 (Arc, main spoke on the core hub)
+chain_id: 5042
+status: draft
+reviewed: false
+sources:
+- 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+- same Spoke interface as the reviewed mainnet card aave_v4
+contracts:
+  spoke:
+    address: '0xB843bdC3a87A05E77E07Df9FE48928b3A34b134d'
+    category: market
+    kind: lending_spoke
+    aliases:
+    - aave v4 arc
+    - aave v4 arc main spoke
+    note: Main Spoke. It pulls tokens from msg.sender (the approve spender); withdraw and borrow pay msg.sender
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol (MAIN_SPOKE)'
+    proofs:
+    - read: ORACLE() returns (address)
+      expect: oracle
+  oracle:
+    address: '0x6ffE98F3422041236c19923EDB949F18A69e8A09'
+    category: oracle
+    kind: aave_oracle
+    note: the main spoke's price oracle (spoke.ORACLE())
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol (MAIN_SPOKE_ORACLE)'
+    proofs:
+    - read: spoke() returns (address)
+      expect: spoke
+  core_usdc_tokenization_spoke:
+    address: '0x42EAB64310E1D1c66b4d8aF7C9C4ce253885eB83'
+    category: vault
+    kind: erc4626
+    aliases:
+    - waCoreUSDC
+    decimals: 6
+    note: core hub tokenization spoke (ERC-4626 over one hub asset); catalogued to prove the underlying token, not
+      used by an action
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+  core_eurc_tokenization_spoke:
+    address: '0x5A10b1533C0f1f181DC8a428BF5Eb58B08fc8d2c'
+    category: vault
+    kind: erc4626
+    aliases:
+    - waCoreEURC
+    decimals: 6
+    note: core hub tokenization spoke (ERC-4626 over one hub asset); catalogued to prove the underlying token, not
+      used by an action
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+  core_cirbtc_tokenization_spoke:
+    address: '0x83D364DbAf4e7018E0b87dB3FaB3d1d8535a6F13'
+    category: vault
+    kind: erc4626
+    aliases:
+    - waCorecirBTC
+    decimals: 8
+    note: core hub tokenization spoke (ERC-4626 over one hub asset); catalogued to prove the underlying token, not
+      used by an action
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+  core_weth_tokenization_spoke:
+    address: '0xe8B890fea6e1E3915A337eD3136487F2f4f7e59D'
+    category: vault
+    kind: erc4626
+    aliases:
+    - waCoreWETH
+    decimals: 18
+    note: core hub tokenization spoke (ERC-4626 over one hub asset); catalogued to prove the underlying token, not
+      used by an action
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV4Arc.sol'
+  USDC:
+    ref: tokens_arc.USDC
+  EURC:
+    ref: tokens_arc.EURC
+  cirBTC:
+    ref: tokens_arc.cirBTC
+  WETH:
+    ref: tokens_arc.WETH
+actions:
+  supply:
+    summary: token -> Spoke reserve `reserve_id` for the Vault (pass --param reserve_id=<id of that token's reserve>)
+    tokens: &id001
+    - USDC
+    - EURC
+    - cirBTC
+    - WETH
+    calls:
+    - target: $token
+      sig: approve(address spender, uint256 amount)
+      args:
+        spender: spoke
+        amount: $amount
+    - target: spoke
+      sig: supply(uint256 reserveId, uint256 amount, address onBehalfOf)
+      args:
+        reserveId: $reserve_id
+        amount: $amount
+        onBehalfOf: $AVATAR
+  withdraw:
+    summary: withdraw from reserve `reserve_id`; paid to msg.sender (the Vault)
+    calls:
+    - target: spoke
+      sig: withdraw(uint256 reserveId, uint256 amount, address onBehalfOf)
+      args:
+        reserveId: $reserve_id
+        amount: $amount
+        onBehalfOf: $AVATAR
+  borrow:
+    summary: borrow from reserve `reserve_id`; paid to msg.sender (the Vault)
+    calls:
+    - target: spoke
+      sig: borrow(uint256 reserveId, uint256 amount, address onBehalfOf)
+      args:
+        reserveId: $reserve_id
+        amount: $amount
+        onBehalfOf: $AVATAR
+  repay:
+    summary: repay the Vault's debt on reserve `reserve_id`
+    tokens: *id001
+    calls:
+    - target: $token
+      sig: approve(address spender, uint256 amount)
+      args:
+        spender: spoke
+        amount: $amount
+    - target: spoke
+      sig: repay(uint256 reserveId, uint256 amount, address onBehalfOf)
+      args:
+        reserveId: $reserve_id
+        amount: $amount
+        onBehalfOf: $AVATAR
+  enable_collateral:
+    summary: use reserve `reserve_id` as collateral
+    calls:
+    - target: spoke
+      sig: setUsingAsCollateral(uint256 reserveId, bool usingAsCollateral, address onBehalfOf)
+      args:
+        reserveId: $reserve_id
+        usingAsCollateral: true
+        onBehalfOf: $AVATAR
+  disable_collateral:
+    summary: stop using reserve `reserve_id` as collateral
+    calls:
+    - target: spoke
+      sig: setUsingAsCollateral(uint256 reserveId, bool usingAsCollateral, address onBehalfOf)
+      args:
+        reserveId: $reserve_id
+        usingAsCollateral: false
+        onBehalfOf: $AVATAR
+  update_risk_premium:
+    summary: refresh the Vault's risk premium
+    calls:
+    - target: spoke
+      sig: updateUserRiskPremium(address onBehalfOf)
+      args:
+        onBehalfOf: $AVATAR
+  update_dynamic_config:
+    summary: refresh the Vault's dynamic reserve config
+    calls:
+    - target: spoke
+      sig: updateUserDynamicConfig(address onBehalfOf)
+      args:
+        onBehalfOf: $AVATAR
+not_needed:
+- 'permitReserve: a permit path is not needed when the Vault approves directly'
+- 'setUserPositionManager: would let another address act for the Vault'
+notes: "Reserve ids are per Spoke and per token; read them from the Spoke (getReserve / reserve count) before planning.\
+  \ The `tokens:` list only decides which token is approved; the role should pin onBehalfOf to the Vault. `reserve_id`\
+  \ stays free in the role (any reserve of this Spoke): with onBehalfOf pinned, a wrong id reverts or acts on another\
+  \ reserve of the Vault's own position; it cannot send funds elsewhere. Check the id against the token before planning.\n\
+  \ On Arc the main spoke had 4 reserves when this card was written; read getReserveCount() / getReserve(id) before\
+  \ planning."

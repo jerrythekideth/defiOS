@@ -26,8 +26,9 @@ see `skills/defios`. This skill doesn't need it.)
 ## Procedure
 
 1. **Pin down the request.** For each thing the human wants: protocol, action, tokens (or market/vault), chain.
-   Ask about anything ambiguous in one message (which market? which chain?). The catalog is Ethereum mainnet unless a
-   card says otherwise.
+   Ask about anything ambiguous in one message (which market? which chain?). Every card holds one chain: mainnet
+   cards have plain names (`aave_v3`), the others end in the chain (`aave_v3_arbitrum`, `tokens_base`). Use only
+   cards whose `chain_id` is the Safe's chain; the same symbol has another address on every chain.
 2. **Find it.** Search `catalog/ACTIONS.md` (and the `aliases` in `card.yaml` files) for the protocol and action.
    **Not in the database → say "not covered by DeFi_os: <what>" and stop.** Never take an address, a signature or a
    selector from memory, a block explorer or a UI.

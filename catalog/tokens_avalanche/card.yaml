@@ -1,0 +1,366 @@
+# Generated from onchain reads and the protocol's address book, then reviewed by hand. Edit freely.
+protocol: tokens_avalanche
+name: Tokens on Avalanche C-Chain (token contracts only)
+chain_id: 43114
+status: draft
+reviewed: false
+sources:
+- 'addresses: Aave v3 Avalanche C-Chain reserves (getReservesList() on the pool, read onchain Dec 2026)'
+contracts:
+  DAI_e:
+    address: '0xd586E7F844cEa2F87f50152665BCbc2C279D8d70'
+    category: token
+    kind: erc20
+    decimals: 18
+    aliases:
+    - DAI.e
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  LINK_e:
+    address: '0x5947BB275c521040051D82396192181b413227A3'
+    category: token
+    kind: erc20
+    decimals: 18
+    aliases:
+    - LINK.e
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  USDC:
+    address: '0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  WBTC_e:
+    address: '0x50b7545627a5162F82A992c33b87aDc75187B218'
+    category: token
+    kind: erc20
+    decimals: 8
+    aliases:
+    - WBTC.e
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  WETH_e:
+    address: '0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB'
+    category: token
+    kind: erc20
+    decimals: 18
+    aliases:
+    - WETH.e
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  USDt:
+    address: '0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+    note: check approve() behaviour on this chain before relying on a non-zero -> non-zero change
+  AAVE_e:
+    address: '0x63a72806098Bd3D9520cC43356dD78afe5D386D9'
+    category: token
+    kind: erc20
+    decimals: 18
+    aliases:
+    - AAVE.e
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  WAVAX:
+    address: '0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  sAVAX:
+    address: '0x2b2C81e08f1Af8835a78Bb2A90AE924ACE0eA4bE'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  FRAX:
+    address: '0xD24C2Ad096400B6FBcd2ad8B24E7acBc21A1da64'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  MAI:
+    address: '0x5c49b268c9841AFF1Cc3B0a418ff5c3442eE3F3b'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  BTC_b:
+    address: '0x152b9d0FdC40C096757F570A51E494bd4b943E50'
+    category: token
+    kind: erc20
+    decimals: 8
+    aliases:
+    - BTC.b
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  AUSD:
+    address: '0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  GHO:
+    address: '0xfc421aD3C883Bf9E7C4f42dE845C4e4405799e73'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  EURC:
+    address: '0xC891EB4cbdEFf6e073e859e987815Ed1505c2ACD'
+    category: token
+    kind: erc20
+    decimals: 6
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  USDe:
+    address: '0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  sUSDe:
+    address: '0x211Cc4DD073734dA055fbF44a2b4667d5E5fE5d2'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+  wrsETH:
+    address: '0x7bFd4CA2a6Cf3A3fDDd645D10B323031afe47FF0'
+    category: token
+    kind: erc20
+    decimals: 18
+    sources:
+    - 'address-book: https://github.com/bgd-labs/aave-address-book/blob/main/src/AaveV3Avalanche.sol'
+    proofs:
+    - from: aave_v3_avalanche.pool
+      read: getReservesList() returns (address[])
+      expect:
+        contains: $self
+reads:
+- id: dai_e_balance
+  target: DAI_e
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: link_e_balance
+  target: LINK_e
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: usdc_balance
+  target: USDC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: wbtc_e_balance
+  target: WBTC_e
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 8
+- id: weth_e_balance
+  target: WETH_e
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: usdt_balance
+  target: USDt
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: aave_e_balance
+  target: AAVE_e
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: wavax_balance
+  target: WAVAX
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: savax_balance
+  target: sAVAX
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: frax_balance
+  target: FRAX
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: mai_balance
+  target: MAI
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: btc_b_balance
+  target: BTC_b
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 8
+- id: ausd_balance
+  target: AUSD
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: gho_balance
+  target: GHO
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: eurc_balance
+  target: EURC
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 6
+- id: usde_balance
+  target: USDe
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: susde_balance
+  target: sUSDe
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+- id: wrseth_balance
+  target: wrsETH
+  sig: balanceOf(address account) returns (uint256)
+  args:
+  - $AVATAR
+  decimals: 18
+actions:
+  wrap:
+    summary: AVAX -> WAVAX (input ETH = this chain's native coin, 18 decimals)
+    input: ETH
+    calls:
+    - target: WAVAX
+      sig: deposit()
+      send: true
+  unwrap:
+    summary: WAVAX -> AVAX (lands on the caller, the Vault)
+    input: WAVAX
+    calls:
+    - target: WAVAX
+      sig: withdraw(uint256 wad)
+      args:
+        wad: $amount
+notes: 'Every ERC-20 the Avalanche C-Chain cards use, keyed by onchain symbol (ASCII: `.` and `-` become `_`, ₮
+  becomes T; the real symbol is an alias). Approvals are not actions here: each protocol card lists the exact approve(spender=…)
+  it needs.'

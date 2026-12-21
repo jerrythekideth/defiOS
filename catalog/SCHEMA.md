@@ -21,7 +21,7 @@ how to add a protocol, pool or market.
 |---|---|---|
 | `protocol` | yes | id, same as the folder name |
 | `name` | yes | display name |
-| `chain_id` | yes | 1 for Ethereum mainnet |
+| `chain_id` | yes | 1 for Ethereum mainnet. A card holds one chain: the same protocol on another chain is another card named `<card>_<chain>` (`aave_v3_arbitrum`), and it may only refer to cards of its own chain (`tokens_arbitrum.USDC`, never `stablecoins.USDC`). A vault loads only its own chain's cards |
 | `status` | yes | `draft` → `reviewed` → `deprecated` |
 | `reviewed` | yes | `false` until a human signs off |
 | `sources` | no | where the facts come from (docs, verified source, onchain reads, payload files) |

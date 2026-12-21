@@ -208,11 +208,14 @@ def _merge_registry(card: Card, path: Path) -> None:
 
 
 class Catalog:
-    def __init__(self, cards: dict[str, Card]):
+    def __init__(self, cards: dict[str, Card], chain_id: int | None = None):
         self.cards = cards
+        self.chain_id = chain_id  # set when loaded for one chain (a vault's); None = every chain
 
     @classmethod
-    def load(cls, directory: str | Path) -> "Catalog":
+    def load(cls, directory: str | Path, chain_id: int | None = None) -> "Catalog":
+        """Every card, or with `chain_id` only the cards of that chain: a vault on Arbitrum must never
+        build a call from a mainnet card (same names, other addresses)."""
         d = Path(directory)
         if not d.is_dir():
             raise CardError(f"catalog directory {d} not found")
@@ -224,11 +227,13 @@ class Catalog:
             reg = p.parent / REGISTRY_FILE
             if reg.is_file():
                 _merge_registry(card, reg)
+            if chain_id is not None and int(raw.get("chain_id") or 1) != int(chain_id):
+                continue
             cards[proto] = card
         for reg in sorted(d.glob(f"*/{REGISTRY_FILE}")):
             if not (reg.parent / "card.yaml").is_file():
                 raise CardError(f"{reg}: no card.yaml next to it")
-        return cls(cards)
+        return cls(cards, chain_id)
 
     # ---- resolution ------------------------------------------------------
     def resolve_contract(self, ref: str, protocol: str, book_vars: dict | None = None,
@@ -660,6 +665,24 @@ def address_lookup_fields(lk: dict) -> dict[str, str]:
     return fields
 
 
+_REF_RE = re.compile(r"^[a-z][a-z0-9_]*\.[A-Za-z0-9_]+$")
+
+
+def _card_refs(spec: Any, acc: set | None = None) -> set:
+    """Every `<card>.<name>` string in a card (contract refs, targets, inputs, tokens, proofs)."""
+    acc = set() if acc is None else acc
+    if isinstance(spec, str) and _REF_RE.match(spec):
+        acc.add(spec)
+    elif isinstance(spec, dict):
+        for k, v in spec.items():
+            if k not in ("note", "notes", "summary", "scoping", "sources", "adding", "not_needed"):
+                _card_refs(v, acc)
+    elif isinstance(spec, list):
+        for v in spec:
+            _card_refs(v, acc)
+    return acc
+
+
 def validate_card(catalog: Catalog, card: Card) -> list[str]:
     """Static checks used by tests and `defios catalog lint` (future)."""
     errs = []
@@ -689,6 +712,12 @@ def validate_card(catalog: Catalog, card: Card) -> list[str]:
         d = c.get("decimals")
         if d is not None and (not isinstance(d, int) or isinstance(d, bool) or not 0 <= d <= 77):
             errs.append(f"{card.protocol}.{name}: decimals must be an integer 0..77, got {d!r}")
+    my_chain = int(raw.get("chain_id") or 1)
+    for ref in sorted(_card_refs(raw)):
+        other = catalog.cards.get(ref.split(".", 1)[0])
+        if other is not None and other is not card and int(other.raw.get("chain_id") or 1) != my_chain:
+            errs.append(f"{card.protocol}: {ref} is a card on chain {other.raw.get('chain_id')}, this card is on "
+                        f"chain {my_chain}; refer to the same token's card on this chain")
     for lname, lk in (raw.get("lookups") or {}).items():
         lk = lk or {}
         if lk.get("kind") == "address":

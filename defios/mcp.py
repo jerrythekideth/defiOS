@@ -20,7 +20,7 @@ def _ctx(vault: str | None):
 
     cfg = load_config(os.environ.get("DEFIOS_ROOT", "."))
     v = cfg.vault(vault)
-    return cfg, v, Catalog.load(cfg.catalog_dir), make_rpc()
+    return cfg, v, Catalog.load(cfg.catalog_dir, v.chain_id), make_rpc()
 
 
 def tool_doctor(vault: str | None = None) -> dict[str, Any]:

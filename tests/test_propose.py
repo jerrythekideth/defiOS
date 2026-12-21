@@ -117,7 +117,7 @@ def vault(agent_dir):
 def catalog():
     from defios.catalog import Catalog
     from defios.config import default_catalog_dir
-    return Catalog.load(default_catalog_dir())
+    return Catalog.load(default_catalog_dir(), 1)
 
 
 def test_dry_run_is_default_and_posts_nothing(vault, catalog):

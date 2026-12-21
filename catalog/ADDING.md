@@ -14,6 +14,19 @@ Checklist for a new protocol, end to end:
 5. `defios registry verify`, `defios registry export`, `pytest` (§4).
 6. Open a PR with the template: see [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
+## 0. A protocol you already have, on another chain
+
+1. Name the card `<card>_<chain>` (chain names: `defios/registry.py` `CHAIN_NAMES`) with that `chain_id`.
+2. Tokens come from the chain's `tokens_<chain>` card; add missing ones there first (§2), with a proof from a
+   contract of that chain (a pool's `getReservesList()`, a vault's `asset()`). Bridged tokens often report the
+   same symbol as the native one (USDC.e on Arbitrum says `USDC`): key them apart (`USDC_e`) and say so.
+3. Take every address from the protocol's own address book for that chain, never from mainnet: CREATE2 addresses
+   are often equal across chains, but not always (Morpho Blue differs per chain). Prove each one onchain with
+   `RPC_URL_<chain id>=… defios registry verify --chain <chain id>`.
+4. Copy the mainnet card's actions only after checking the contract really is the same version there (same
+   selectors). Re-read token lists onchain: markets list different reserves on each chain, and frozen ones
+   belong in exits only.
+
 ## 1. A new protocol
 
 1. Create `catalog/<protocol>/card.yaml` with `protocol`, `name`, `chain_id`,

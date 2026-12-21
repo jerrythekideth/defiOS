@@ -3,7 +3,278 @@
   "1": {
    "block": 26551752,
    "checked": "2026-12-03"
+  },
+  "10": {
+   "block": 161127121,
+   "checked": "2026-12-21"
+  },
+  "42161": {
+   "block": 535348229,
+   "checked": "2026-12-21"
+  },
+  "43114": {
+   "block": 103707036,
+   "checked": "2026-12-21"
+  },
+  "5042": {
+   "block": 37519913,
+   "checked": "2026-12-21"
+  },
+  "8453": {
+   "block": 73313811,
+   "checked": "2026-12-21"
+  },
+  "9745": {
+   "block": 40876680,
+   "checked": "2026-12-21"
+  },
+  "999": {
+   "block": 54489129,
+   "checked": "2026-12-21"
   }
+ },
+ "10:0x0b2c639c533813f4aa9d7837caf62653d097ff85": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "USD Coin",
+  "symbol": "USDC"
+ },
+ "10:0x191c10aa4af7c30e871e70c95db0e4eb77237530": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.getReserveAToken(tokens_optimism.LINK) == $self",
+    "ok": true,
+    "got": "0x191c10Aa4AF7C30e871E70C95dB0E4eb77237530"
+   }
+  ],
+  "implementation": "0x7c03FA1A1d195Db5690E188bd6bBFA87816995eE",
+  "name": "Aave Optimism LINK",
+  "symbol": "aOptLINK"
+ },
+ "10:0x1f32b1c2345538c0c6f582fcb022739c4a194ebb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "implementation": "0xFe57042De76c8D6B1DF0E9E2047329fd3e2B7334",
+  "admin": "0xEfa0dB536d2c8089685630fafe88CF7805966FC3",
+  "name": "Wrapped liquid staked Ether 2.0",
+  "symbol": "wstETH"
+ },
+ "10:0x350a791bfc2c21f9ed5d10980dad2e2638ffa7f6": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "ChainLink Token",
+  "symbol": "LINK"
+ },
+ "10:0x3bb6a6a0bc85b367efe0a5bac81c5e52c892839a": {
+  "code": true,
+  "proofs": []
+ },
+ "10:0x4200000000000000000000000000000000000006": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Wrapped Ether",
+  "symbol": "WETH"
+ },
+ "10:0x4200000000000000000000000000000000000042": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Optimism",
+  "symbol": "OP"
+ },
+ "10:0x6128b680b277bf4df80dfe9d8c55a498660870ef": {
+  "code": true,
+  "proofs": []
+ },
+ "10:0x68f180fcce6836688e9084f035309e29bf0a2095": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Wrapped BTC",
+  "symbol": "WBTC"
+ },
+ "10:0x76fb31fb4af56892a25e32cfc43de717950c9278": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Aave Token",
+  "symbol": "AAVE"
+ },
+ "10:0x794a61358d6845594f94dc1db02a252b5b4814ad": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "addresses_provider.getPool() == $self",
+    "ok": true,
+    "got": "0x794a61358D6845594F94dc1DB02A252b5b4814aD"
+   }
+  ],
+  "implementation": "0x4d48678DE6C79c3cbB3695CbCD89c50132815b74"
+ },
+ "10:0x7f5c764cbc14f9669b88837ca1490cca17c31607": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "USD Coin",
+  "symbol": "USDC"
+ },
+ "10:0x8c6f28f2f1a3c87f0f938b96d27520d9751ec8d9": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Synth sUSD (retired)",
+  "symbol": "sUSD"
+ },
+ "10:0x8cd70a8f399428456b29546bc5dbe10ab6a06ef6": {
+  "code": true,
+  "proofs": []
+ },
+ "10:0x929ec64c34a17401f460460d4b9390518e5b473e": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aOptLINK.getIncentivesController() == $self",
+    "ok": true,
+    "got": "0x929EC64c34a17401F460460D4B9390518E5B473e"
+   }
+  ],
+  "implementation": "0x5f4d15d761528c57a5C30c43c1DAb26Fc5452731",
+  "admin": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb"
+ },
+ "10:0x94b008aa00579c1307b0ef2c499ad98a8ce58e58": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Tether USD",
+  "symbol": "USDT"
+ },
+ "10:0x9bcef72be871e61ed4fbbc7630889bee758eb81d": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Rocket Pool ETH",
+  "symbol": "rETH"
+ },
+ "10:0xa97684ead0e402dc232d5a977953df7ecbab3cdb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.ADDRESSES_PROVIDER() == $self",
+    "ok": true,
+    "got": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb"
+   }
+  ]
+ },
+ "10:0xc40f949f8a4e094d1b49a23ea9241d289b7b2819": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "LUSD Stablecoin",
+  "symbol": "LUSD"
+ },
+ "10:0xce95afbb8ea029495c66020883f87aae8864af92": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "metamorpho_factory_v1_1.MORPHO() == $self",
+    "ok": true,
+    "got": "0xce95AfbB8EA029495c66020883F87aaE8864AF92"
+   },
+   {
+    "id": "adaptive_curve_irm.MORPHO() == $self",
+    "ok": true,
+    "got": "0xce95AfbB8EA029495c66020883F87aaE8864AF92"
+   }
+  ]
+ },
+ "10:0xda10009cbd5d07dd0cecc66161fc93d7c9000da1": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Dai Stablecoin",
+  "symbol": "DAI"
+ },
+ "10:0xdfa46478f9e5ea86d57387849598dbfb2e964b02": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_optimism.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "14 addresses"
+   }
+  ],
+  "name": "Mai Stablecoin",
+  "symbol": "MAI"
  },
  "1:0x0000000f2eb9f69274678c76222b35eec7588a65": {
   "code": true,
@@ -7299,5 +7570,1375 @@
     "got": "0xFfbCF26270A90FCdAAF56AcF6e235730B04546c4"
    }
   ]
+ },
+ "42161:0x004b506865409877c9fa29bfb1eba929984b9bbc": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0x031610E2d186D78D3DeFbF907F56D1eac843d9De",
+  "name": "Global Dollar",
+  "symbol": "USDG"
+ },
+ "42161:0x17fc002b466eec40dae837fc4be5c67993ddbd6f": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "name": "Frax",
+  "symbol": "FRAX"
+ },
+ "42161:0x191c10aa4af7c30e871e70c95db0e4eb77237530": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.getReserveAToken(tokens_arbitrum.LINK) == $self",
+    "ok": true,
+    "got": "0x191c10Aa4AF7C30e871E70C95dB0E4eb77237530"
+   }
+  ],
+  "implementation": "0xadcb7e98A462AA2375D03145083eE68A2148F077",
+  "name": "Aave Arbitrum LINK",
+  "symbol": "aArbLINK"
+ },
+ "42161:0x23da9ade38e4477b23770ded512fd37b12381fab": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.signing() == settlement",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "42161:0x2416092f143378750bb29b79ed961ab195cceea5": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0xB370A0bD64DaF1c6B04eaF01c1dEDf7c6bCe30F7",
+  "admin": "0xba8EfD0b58B93E49E120dB8cF5578F6C43c3614d",
+  "name": "Renzo Restaked ETH",
+  "symbol": "ezETH"
+ },
+ "42161:0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "beacon": "0xE72ba9418b5f2Ce0A6a40501Fe77c6839Aa37333",
+  "name": "Wrapped BTC",
+  "symbol": "WBTC"
+ },
+ "42161:0x35751007a407ca6feffe80b3cb397736d2cf4dbe": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "beacon": "0xE72ba9418b5f2Ce0A6a40501Fe77c6839Aa37333",
+  "name": "Wrapped eETH",
+  "symbol": "weETH"
+ },
+ "42161:0x3f56e0c36d275367b8c502090edf38289b3dea0d": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "name": "Mai Stablecoin",
+  "symbol": "MAI"
+ },
+ "42161:0x4186bfc76e2e237523cbc30fd220fe055156b41f": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "name": "KelpDao Restaked ETH",
+  "symbol": "rsETH"
+ },
+ "42161:0x5979d7b546e38e414f7e9822514be443a4800529": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0x0fBcbaEA96Ce0cF7Ee00A8c19c3ab6f5Dc8E1921",
+  "admin": "0x1dcA41859Cd23b526CBe74dA8F48aC96e14B1A29",
+  "name": "Wrapped liquid staked Ether 2.0",
+  "symbol": "wstETH"
+ },
+ "42161:0x66f30587fb8d4206918deb78eca7d5ebbafd06da": {
+  "code": true,
+  "proofs": []
+ },
+ "42161:0x6b46fa3cc9ebf8ab230abac664e37f2966bf7971": {
+  "code": true,
+  "proofs": []
+ },
+ "42161:0x6c247b1f6182318877311737bac0844baa518f5e": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "metamorpho_factory_v1_1.MORPHO() == $self",
+    "ok": true,
+    "got": "0x6c247b1F6182318877311737BaC0844bAa518F5e"
+   },
+   {
+    "id": "adaptive_curve_irm.MORPHO() == $self",
+    "ok": true,
+    "got": "0x6c247b1F6182318877311737BaC0844bAa518F5e"
+   }
+  ]
+ },
+ "42161:0x6c84a8f1c29108f47a79964b5fe888d4f4d0de40": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0xDa534b567099Ca481384133bC121D5843F681365",
+  "admin": "0x02612d20CC087670a959Bb12cA3c5fd56C8A3DB3",
+  "name": "Arbitrum tBTC v2",
+  "symbol": "tBTC"
+ },
+ "42161:0x794a61358d6845594f94dc1db02a252b5b4814ad": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "addresses_provider.getPool() == $self",
+    "ok": true,
+    "got": "0x794a61358D6845594F94dc1DB02A252b5b4814aD"
+   }
+  ],
+  "implementation": "0xa6E7d235A5B2fc7811d10669bbe20fA14B658A1e"
+ },
+ "42161:0x7dff72693f6a4149b17e7c6314655f6a9f7c8b33": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0xb415Dfb897423Cc83c3dE8db0518D4fA7496C813",
+  "admin": "0x9f0e4F4c5664888442E459f40f635765BB6265Ec",
+  "name": "Gho Token",
+  "symbol": "GHO"
+ },
+ "42161:0x82af49447d8a07e3bd95bd0d56f35241523fbab1": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0x8b194bEae1d3e0788A1a35173978001ACDFba668",
+  "admin": "0xd570aCE65C43af47101fC6250FD6fC63D1c22a86",
+  "name": "Wrapped Ether",
+  "symbol": "WETH"
+ },
+ "42161:0x878988f5f561081deea117717052164ea1ef0c82": {
+  "code": true,
+  "proofs": []
+ },
+ "42161:0x9008d19f58aabd9ed0d60971565aa8510560ab41": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "order_signer.signing() == $self",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "42161:0x912ce59144191c1204e64559fe8253a0e49e6548": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0xd47D14a315394ddf063174f2286Ab4Eb7C507fa0",
+  "admin": "0xdb216562328215E010F819B5aBe947bad4ca961e",
+  "name": "Arbitrum",
+  "symbol": "ARB"
+ },
+ "42161:0x929ec64c34a17401f460460d4b9390518e5b473e": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aArbLINK.getIncentivesController() == $self",
+    "ok": true,
+    "got": "0x929EC64c34a17401F460460D4B9390518E5B473e"
+   }
+  ],
+  "implementation": "0x5f4d15d761528c57a5C30c43c1DAb26Fc5452731",
+  "admin": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb"
+ },
+ "42161:0x93b346b6bc2548da6a1e7d98e9a421b42541425b": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "beacon": "0xE72ba9418b5f2Ce0A6a40501Fe77c6839Aa37333",
+  "name": "LUSD Stablecoin",
+  "symbol": "LUSD"
+ },
+ "42161:0xa97684ead0e402dc232d5a977953df7ecbab3cdb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.ADDRESSES_PROVIDER() == $self",
+    "ok": true,
+    "got": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb"
+   }
+  ]
+ },
+ "42161:0xaf88d065e77c8cc2239327c5edb3a432268e5831": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "name": "USD Coin",
+  "symbol": "USDC"
+ },
+ "42161:0xba5ddd1f9d7f570dc94a51479a000e3bce967196": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "beacon": "0xE72ba9418b5f2Ce0A6a40501Fe77c6839Aa37333",
+  "name": "Aave Token",
+  "symbol": "AAVE"
+ },
+ "42161:0xc92e8bdf79f0507f65a392b0ab4667716bfe0110": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "settlement.vaultRelayer() == $self",
+    "ok": true,
+    "got": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+   }
+  ]
+ },
+ "42161:0xd22a58f79e9481d1a88e00c343885a588b34b68b": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "name": "STASIS EURS Token",
+  "symbol": "EURS"
+ },
+ "42161:0xda10009cbd5d07dd0cecc66161fc93d7c9000da1": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "name": "Dai Stablecoin",
+  "symbol": "DAI"
+ },
+ "42161:0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "beacon": "0xE72ba9418b5f2Ce0A6a40501Fe77c6839Aa37333",
+  "name": "Rocket Pool ETH",
+  "symbol": "rETH"
+ },
+ "42161:0xf97f4df75117a78c1a5a0dbb814af92458539fb4": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "beacon": "0xE72ba9418b5f2Ce0A6a40501Fe77c6839Aa37333",
+  "name": "ChainLink Token",
+  "symbol": "LINK"
+ },
+ "42161:0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0x3263CD783823d04a6B9819517E0E6840d37cA3F4",
+  "admin": "0x553ec478A66BE27Ba25A6bc5dB20AEc2eD6A1B4A",
+  "name": "USD\u20ae0",
+  "symbol": "USD\u20ae0"
+ },
+ "42161:0xff970a61a04b1ca14834a43f5de4533ebddb5cc8": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_arbitrum.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "21 addresses"
+   }
+  ],
+  "implementation": "0x1eFB3f88Bc88f03FD1804A5C53b7141bbEf5dED8",
+  "admin": "0xd570aCE65C43af47101fC6250FD6fC63D1c22a86",
+  "name": "USD Coin (Arb1)",
+  "symbol": "USDC"
+ },
+ "43114:0x00000000efe302beaa2b3e6e1b18d08d69a9012a": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0xc1e3C7D486d6A92fBE920232E439EeC2cEb112dA",
+  "admin": "0xB8fCC66d613e5f54ee6A425DDbf4a2fDBE4Dedee",
+  "name": "AUSD",
+  "symbol": "AUSD"
+ },
+ "43114:0x152b9d0fdc40c096757f570a51e494bd4b943e50": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Bitcoin",
+  "symbol": "BTC.b"
+ },
+ "43114:0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Staked USDe",
+  "symbol": "sUSDe"
+ },
+ "43114:0x23da9ade38e4477b23770ded512fd37b12381fab": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.signing() == settlement",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "43114:0x2b2c81e08f1af8835a78bb2a90ae924ace0ea4be": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0x97F85201c422Fb5A4f229279B95FeB5057666c82",
+  "admin": "0x2295e1cAd2ea081A4a2eD85F59006E6FD42b5A66",
+  "name": "Staked AVAX",
+  "symbol": "sAVAX"
+ },
+ "43114:0x49d5c2bdffac6ce2bfdb6640f4f80f226bc10bab": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Wrapped Ether",
+  "symbol": "WETH.e"
+ },
+ "43114:0x50b7545627a5162f82a992c33b87adc75187b218": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Wrapped BTC",
+  "symbol": "WBTC.e"
+ },
+ "43114:0x5947bb275c521040051d82396192181b413227a3": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Chainlink Token",
+  "symbol": "LINK.e"
+ },
+ "43114:0x5c49b268c9841aff1cc3b0a418ff5c3442ee3f3b": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Mai Stablecoin",
+  "symbol": "MAI"
+ },
+ "43114:0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "USDe",
+  "symbol": "USDe"
+ },
+ "43114:0x63a72806098bd3d9520cc43356dd78afe5d386d9": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Aave Token",
+  "symbol": "AAVE.e"
+ },
+ "43114:0x794a61358d6845594f94dc1db02a252b5b4814ad": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "addresses_provider.getPool() == $self",
+    "ok": true,
+    "got": "0x794a61358D6845594F94dc1DB02A252b5b4814aD"
+   }
+  ],
+  "implementation": "0x72573A9876566BA61657AF47eE09A40B592099f1"
+ },
+ "43114:0x7bfd4ca2a6cf3a3fddd645d10b323031afe47ff0": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0xaBAAd1BD3e221cc213e2b73e3326F0ADC40D4BeC",
+  "admin": "0x9A7fA6fE70F2A23dc3980DF69f922b6961FbbE81",
+  "name": "rsETHWrapper",
+  "symbol": "wrsETH"
+ },
+ "43114:0x82e64f49ed5ec1bc6e43dad4fc8af9bb3a2312ee": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.getReserveAToken(tokens_avalanche.DAI_e) == $self",
+    "ok": true,
+    "got": "0x82E64f49Ed5EC1bC6e43DAD4FC8Af9bb3A2312EE"
+   }
+  ],
+  "implementation": "0x88ee4632d8f7fAC47Ebbeb63c4C2875d0974B8B4",
+  "name": "Aave Avalanche DAI",
+  "symbol": "aAvaDAI"
+ },
+ "43114:0x9008d19f58aabd9ed0d60971565aa8510560ab41": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "order_signer.signing() == $self",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "43114:0x929ec64c34a17401f460460d4b9390518e5b473e": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aAvaDAI.getIncentivesController() == $self",
+    "ok": true,
+    "got": "0x929EC64c34a17401F460460D4B9390518E5B473e"
+   }
+  ],
+  "implementation": "0x5f4d15d761528c57a5C30c43c1DAb26Fc5452731",
+  "admin": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb"
+ },
+ "43114:0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0xBA2a995Bd4ab9e605454cCEf88169352cd5F75A6",
+  "admin": "0x6262BdaC4369aF889F6c18f7872DE2Fd0538eabA",
+  "name": "TetherToken",
+  "symbol": "USDt"
+ },
+ "43114:0xa97684ead0e402dc232d5a977953df7ecbab3cdb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.ADDRESSES_PROVIDER() == $self",
+    "ok": true,
+    "got": "0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb"
+   }
+  ]
+ },
+ "43114:0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Wrapped AVAX",
+  "symbol": "WAVAX"
+ },
+ "43114:0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "USD Coin",
+  "symbol": "USDC"
+ },
+ "43114:0xc891eb4cbdeff6e073e859e987815ed1505c2acd": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Euro Coin",
+  "symbol": "EURC"
+ },
+ "43114:0xc92e8bdf79f0507f65a392b0ab4667716bfe0110": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "settlement.vaultRelayer() == $self",
+    "ok": true,
+    "got": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+   }
+  ]
+ },
+ "43114:0xd24c2ad096400b6fbcd2ad8b24e7acbc21a1da64": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Frax",
+  "symbol": "FRAX"
+ },
+ "43114:0xd586e7f844cea2f87f50152665bcbc2c279d8d70": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Dai Stablecoin",
+  "symbol": "DAI.e"
+ },
+ "43114:0xfc421ad3c883bf9e7c4f42de845c4e4405799e73": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_avalanche.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0xb0e1c7830aA781362f79225559Aa068E6bDaF1d1",
+  "admin": "0x06BA20FB633cbF38b7acFdC243829Fb5f897e19c",
+  "name": "Gho Token",
+  "symbol": "GHO"
+ },
+ "5042:0x0dc6b79f3c3854e4d74514fd4d29be6c96beee39": {
+  "code": true,
+  "proofs": [],
+  "name": "Syrup USDC",
+  "symbol": "syrupUSDC"
+ },
+ "5042:0x128cc466b61f542da60c70e3aa11c10e19b84edb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v4_arc.core_weth_tokenization_spoke.asset() == $self",
+    "ok": true,
+    "got": "0x128cC466B61f542da60c70e3aA11c10e19B84EDB"
+   }
+  ],
+  "name": "Wrapped Ether",
+  "symbol": "WETH"
+ },
+ "5042:0x171a4217b86a807a64eb94757db6849fb4bdbaa0": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v4_arc.core_cirbtc_tokenization_spoke.asset() == $self",
+    "ok": true,
+    "got": "0x171A4217b86A807A64eB94757Db6849fb4bDbAA0"
+   }
+  ],
+  "name": "Circle Wrapped Bitcoin",
+  "symbol": "cirBTC"
+ },
+ "5042:0x34cd04070dd72b14e241112f6d83812df5af7fcd": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "adaptive_curve_irm.MORPHO() == $self",
+    "ok": true,
+    "got": "0x34CD04070dD72b14E241112F6d83812Df5Af7fCD"
+   }
+  ]
+ },
+ "5042:0x3600000000000000000000000000000000000000": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v4_arc.core_usdc_tokenization_spoke.asset() == $self",
+    "ok": true,
+    "got": "0x3600000000000000000000000000000000000000"
+   }
+  ],
+  "name": "USDC",
+  "symbol": "USDC"
+ },
+ "5042:0x3b0eefabfa22ec7cf2c73877ac16e78d76749f12": {
+  "code": true,
+  "proofs": []
+ },
+ "5042:0x42eab64310e1d1c66b4d8af7c9c4ce253885eb83": {
+  "code": true,
+  "proofs": [],
+  "implementation": "0x7a2f8AFBF1F0Acaf5610d1D6860aFb5Ac931Ee43",
+  "admin": "0xFf7727ab55df7356F218c887C35a65c51768E374",
+  "name": "Wrapped Aave Core USDC",
+  "symbol": "waCoreUSDC"
+ },
+ "5042:0x5a10b1533c0f1f181dc8a428bf5eb58b08fc8d2c": {
+  "code": true,
+  "proofs": [],
+  "implementation": "0x9295E6e945e52DCD5AAE7943Fd9ACb62496A87ce",
+  "admin": "0x5b3d12e8c9168c6323D5158B8862F7dAA08605Eb",
+  "name": "Wrapped Aave Core EURC",
+  "symbol": "waCoreEURC"
+ },
+ "5042:0x6ffe98f3422041236c19923edb949f18a69e8a09": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.spoke() == spoke",
+    "ok": true,
+    "got": "0xB843bdC3a87A05E77E07Df9FE48928b3A34b134d"
+   }
+  ]
+ },
+ "5042:0x83d364dbaf4e7018e0b87db3fab3d1d8535a6f13": {
+  "code": true,
+  "proofs": [],
+  "implementation": "0x4d2763ED7e162C1b7949176D73BEcEE940fDAF47",
+  "admin": "0x3414c0e09C804A63e5a2E003eA7226DEae975f7C",
+  "name": "Wrapped Aave Core cirBTC",
+  "symbol": "waCorecirBTC"
+ },
+ "5042:0xb843bdc3a87a05e77e07df9fe48928b3a34b134d": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.ORACLE() == oracle",
+    "ok": true,
+    "got": "0x6ffE98F3422041236c19923EDB949F18A69e8A09"
+   }
+  ],
+  "implementation": "0xf76b49F5911Ca3838a469563c0ffB07c8f91ba79",
+  "admin": "0x6a1beE304Ce745Df8D3Ab5c18f16Ac0561BD2626"
+ },
+ "5042:0xbef5f6d51cb62b58e6a8f77868681825c6fe21c1": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v4_arc.core_eurc_tokenization_spoke.asset() == $self",
+    "ok": true,
+    "got": "0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1"
+   }
+  ],
+  "name": "EURC",
+  "symbol": "EURC"
+ },
+ "5042:0xe8b890fea6e1e3915a337ed3136487f2f4f7e59d": {
+  "code": true,
+  "proofs": [],
+  "implementation": "0x0215DF4A493A984997B1FB89660A3a1332fb5A4c",
+  "admin": "0xB05C54B974cE826e48AE7e3C2A72B2a8900E3B34",
+  "name": "Wrapped Aave Core WETH",
+  "symbol": "waCoreWETH"
+ },
+ "5042:0xf02615d094fc02fc031c35fe705e175aa4653f20": {
+  "code": true,
+  "proofs": []
+ },
+ "8453:0x04c0599ae5a44757c0af6f9ec3b93da8976c150a": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0xde8A2C33655ACA88f258988ED74D1511876343D1",
+  "admin": "0x2F6f3cc4a275C7951FB79199F01eD82421eDFb68",
+  "name": "Wrapped eETH",
+  "symbol": "weETH"
+ },
+ "8453:0x236aa50979d5f3de3bd1eeb40e81137f22ab794b": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0x41C9b5639E3F2F6C61e9B78b2c6FF3746E79d91A",
+  "admin": "0x1293a54e160D1cd7075487898d65266081A15458",
+  "name": "Base tBTC v2",
+  "symbol": "tBTC"
+ },
+ "8453:0x23da9ade38e4477b23770ded512fd37b12381fab": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.signing() == settlement",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "8453:0x2416092f143378750bb29b79ed961ab195cceea5": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0xB370A0bD64DaF1c6B04eaF01c1dEDf7c6bCe30F7",
+  "admin": "0xba8EfD0b58B93E49E120dB8cF5578F6C43c3614d",
+  "name": "Renzo Restaked ETH",
+  "symbol": "ezETH"
+ },
+ "8453:0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0x07a71B9B835c9ebA242836704d17DA0953324E1F",
+  "admin": "0xd94E416cf2c7167608B2515B7e4102B41efff94f",
+  "name": "Coinbase Wrapped Staked ETH",
+  "symbol": "cbETH"
+ },
+ "8453:0x4200000000000000000000000000000000000006": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "name": "Wrapped Ether",
+  "symbol": "WETH"
+ },
+ "8453:0x4501125508079a99ebbebce205dec9593c2b5857": {
+  "code": true,
+  "proofs": []
+ },
+ "8453:0x46415998764c29ab2a25cbea6254146d50d22687": {
+  "code": true,
+  "proofs": []
+ },
+ "8453:0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "name": "EURC",
+  "symbol": "EURC"
+ },
+ "8453:0x63706e401c06ac8513145b7687a14804d17f814b": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "name": "Aave Token",
+  "symbol": "AAVE"
+ },
+ "8453:0x660975730059246a68521a3e2fbd4740173100f5": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "name": "Syrup USDC",
+  "symbol": "syrupUSDC"
+ },
+ "8453:0x6bb7a212910682dcfdbd5bcbb3e28fb4e8da10ee": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0xb0e1c7830aA781362f79225559Aa068E6bDaF1d1",
+  "admin": "0x882c95F502384515e82607074668d19DacB42A09",
+  "name": "Gho Token",
+  "symbol": "GHO"
+ },
+ "8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "name": "USD Coin",
+  "symbol": "USDC"
+ },
+ "8453:0x9008d19f58aabd9ed0d60971565aa8510560ab41": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "order_signer.signing() == $self",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "8453:0xa238dd80c259a72e81d7e4664a9801593f98d1c5": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "addresses_provider.getPool() == $self",
+    "ok": true,
+    "got": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5"
+   }
+  ],
+  "implementation": "0xf248Dd0AdB01e78043e8a423b8504c8129F11918"
+ },
+ "8453:0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "metamorpho_factory_v1_1.MORPHO() == $self",
+    "ok": true,
+    "got": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"
+   },
+   {
+    "id": "adaptive_curve_irm.MORPHO() == $self",
+    "ok": true,
+    "got": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb"
+   }
+  ]
+ },
+ "8453:0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0x69ce2505CE515C0203160450157366F927243309",
+  "admin": "0x0E37599436974a25dDeEdF795C848d30Af46eaCF",
+  "name": "Wrapped liquid staked Ether 2.0",
+  "symbol": "wstETH"
+ },
+ "8453:0xc92e8bdf79f0507f65a392b0ab4667716bfe0110": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "settlement.vaultRelayer() == $self",
+    "ok": true,
+    "got": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+   }
+  ]
+ },
+ "8453:0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "name": "Coinbase Wrapped BTC",
+  "symbol": "cbBTC"
+ },
+ "8453:0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.getReserveAToken(tokens_base.WETH) == $self",
+    "ok": true,
+    "got": "0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7"
+   }
+  ],
+  "implementation": "0x273E4B97C3f5280AFf4949Aa19a27fF54968458D",
+  "name": "Aave Base WETH",
+  "symbol": "aBasWETH"
+ },
+ "8453:0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0x1833C6171E0A3389B156eAedB301CFfbf328B463",
+  "admin": "0xd94E416cf2c7167608B2515B7e4102B41efff94f",
+  "name": "USD Base Coin",
+  "symbol": "USDbC"
+ },
+ "8453:0xe20fcbdbffc4dd138ce8b2e6fbb6cb49777ad64d": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.ADDRESSES_PROVIDER() == $self",
+    "ok": true,
+    "got": "0xe20fCBdBfFC4Dd138cE8b2E6FBb6CB49777ad64D"
+   }
+  ]
+ },
+ "8453:0xecac9c5f704e954931349da37f60e39f515c11c1": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0xac1F0324610247453Cf0471F366a63b6EA7E54aE",
+  "admin": "0x720f9608F37060Dd1D762d23D11ACd9c86971fE5",
+  "name": "Lombard BTC",
+  "symbol": "LBTC"
+ },
+ "8453:0xedfa23602d0ec14714057867a78d01e94176bea0": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_base.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "15 addresses"
+   }
+  ],
+  "implementation": "0xcBb9b5fAa23DA272D2BdfC7Bc3236B00631a8837",
+  "admin": "0xDf3f5926Fd14Ed048B04941189da54BdEDD478d0",
+  "name": "rsETHWrapper",
+  "symbol": "wrsETH"
+ },
+ "8453:0xf9cc4f0d883f1a1eb2c253bdb46c254ca51e1f44": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aBasWETH.getIncentivesController() == $self",
+    "ok": true,
+    "got": "0xf9cc4F0D883F1a1eb2c253bdb46c254Ca51E1F44"
+   }
+  ],
+  "implementation": "0x4D0109d509e66dF298257FfdD55F94A3814343Aa"
+ },
+ "8453:0xff62a7c278c62ed665133147129245053bbf5918": {
+  "code": true,
+  "proofs": []
+ },
+ "9745:0x061d8e131f26512348ee5fa42e2df1ba9d6505e9": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.ADDRESSES_PROVIDER() == $self",
+    "ok": true,
+    "got": "0x061D8e131F26512348ee5FA42e2DF1bA9d6505E9"
+   }
+  ]
+ },
+ "9745:0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0xF555A12bfFAEf20cC201A74ae6513Cb4aaDB34B9",
+  "admin": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+  "name": "XAUt0",
+  "symbol": "XAUt0"
+ },
+ "9745:0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Staked USDe",
+  "symbol": "sUSDe"
+ },
+ "9745:0x23da9ade38e4477b23770ded512fd37b12381fab": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "$self.signing() == settlement",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "9745:0x3a57eaa3ca3794d66977326af7991eb3f6dd5a5a": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aPlaUSDT0.getIncentivesController() == $self",
+    "ok": true,
+    "got": "0x3A57eAa3Ca3794D66977326af7991eB3F6dD5a5A"
+   }
+  ],
+  "implementation": "0x34DF8a03Ee66b224deD9e4885933Cb5a343cc5CE"
+ },
+ "9745:0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "USDe",
+  "symbol": "USDe"
+ },
+ "9745:0x5d72a9d9a9510cd8cbdba12ac62593a58930a948": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "pool.getReserveAToken(tokens_plasma.USDT0) == $self",
+    "ok": true,
+    "got": "0x5D72a9d9A9510Cd8cBdBA12aC62593A58930a948"
+   }
+  ],
+  "implementation": "0x2fFB265D591809FB1c4bAbA84996507E3C168406",
+  "name": "Aave Plasma USDT0",
+  "symbol": "aPlaUSDT0"
+ },
+ "9745:0x6100e367285b01f48d07953803a2d8dca5d19873": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Wrapped XPL",
+  "symbol": "WXPL"
+ },
+ "9745:0x9008d19f58aabd9ed0d60971565aa8510560ab41": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "order_signer.signing() == $self",
+    "ok": true,
+    "got": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41"
+   }
+  ]
+ },
+ "9745:0x925a2a7214ed92428b5b1b090f80b25700095e12": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "addresses_provider.getPool() == $self",
+    "ok": true,
+    "got": "0x925a2A7214Ed92428B5b1B090F80b25700095e12"
+   }
+  ],
+  "implementation": "0x1D238345aEdc937A1CaDF3ba60e1FD0c6Cd95463"
+ },
+ "9745:0x9895d81bb462a195b4922ed7de0e3acd007c32cb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "WETH",
+  "symbol": "WETH"
+ },
+ "9745:0xa3d68b74bf0528fdd07263c60d6488749044914b": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0x08DB0DB9b5F2dcbBFDc26FF411FB2026e81DA748",
+  "admin": "0x373ea3AEC25eB652ACa38504254eCD5459da6d19",
+  "name": "Wrapped eETH",
+  "symbol": "weETH"
+ },
+ "9745:0xb77e872a68c62cfc0dfb02c067ecc3da23b4bbf3": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0xfc421aD3C883Bf9E7C4f42dE845C4e4405799e73",
+  "admin": "0x24C7baDd8F85197ffB2c7E1E0C52E86010721f4c",
+  "name": "Gho Token",
+  "symbol": "GHO"
+ },
+ "9745:0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0xF555A12bfFAEf20cC201A74ae6513Cb4aaDB34B9",
+  "admin": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+  "name": "USDT0",
+  "symbol": "USDT0"
+ },
+ "9745:0xc4374775489cb9c56003bf2c9b12495fc64f0771": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Syrup USDT",
+  "symbol": "syrupUSDT"
+ },
+ "9745:0xc92e8bdf79f0507f65a392b0ab4667716bfe0110": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "settlement.vaultRelayer() == $self",
+    "ok": true,
+    "got": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+   }
+  ]
+ },
+ "9745:0xe48d935e6c9e735463cccf29a7f11e32bc09136e": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "name": "Wrapped liquid staked Ether 2.0",
+  "symbol": "wstETH"
+ },
+ "9745:0xe561fe05c39075312aa9bc6af79ddae981461359": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "aave_v3_plasma.pool.getReservesList() contains $self",
+    "ok": true,
+    "got": "18 addresses"
+   }
+  ],
+  "implementation": "0x9A7fA6fE70F2A23dc3980DF69f922b6961FbbE81",
+  "admin": "0x1237D9538b400233D876BF7cbEFa3e5b1D9e62C0",
+  "name": "rsETHWrapper",
+  "symbol": "wrsETH"
+ },
+ "999:0x5555555555555555555555555555555555555555": {
+  "code": true,
+  "proofs": [],
+  "name": "Wrapped HYPE",
+  "symbol": "WHYPE"
+ },
+ "999:0x68e37de8d93d3496ae143f2e900490f6280c57cd": {
+  "code": true,
+  "proofs": [
+   {
+    "id": "metamorpho_factory_v1_1.MORPHO() == $self",
+    "ok": true,
+    "got": "0x68e37dE8d93d3496ae143F2E900490f6280C57cD"
+   },
+   {
+    "id": "adaptive_curve_irm.MORPHO() == $self",
+    "ok": true,
+    "got": "0x68e37dE8d93d3496ae143F2E900490f6280C57cD"
+   }
+  ]
+ },
+ "999:0xb88339cb7199b77e23db6e890353e22632ba630f": {
+  "code": true,
+  "proofs": [],
+  "name": "USDC",
+  "symbol": "USDC"
+ },
+ "999:0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb": {
+  "code": true,
+  "proofs": [],
+  "implementation": "0xF555A12bfFAEf20cC201A74ae6513Cb4aaDB34B9",
+  "admin": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+  "name": "USD\u20ae0",
+  "symbol": "USD\u20ae0"
+ },
+ "999:0xd4a426f010986dcad727e8dd6eed44ca4a9b7483": {
+  "code": true,
+  "proofs": []
+ },
+ "999:0xd7217e5687ff1071356c780b5fe4803d9d967da7": {
+  "code": true,
+  "proofs": []
+ },
+ "999:0xec051b19d654c48c357dc974376deb6272f24e53": {
+  "code": true,
+  "proofs": []
  }
 }

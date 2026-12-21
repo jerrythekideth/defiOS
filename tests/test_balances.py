@@ -41,7 +41,7 @@ class FakeRpc:
 def test_token_list_from_cards_and_config(agent_dir):
     vault = load_config(agent_dir).vault(None)
     vault.tokens = ["weth.WETH", "0x3333333333333333333333333333333333333333"]
-    cat = Catalog.load(default_catalog_dir())
+    cat = Catalog.load(default_catalog_dir(), 1)
     names = {t["name"] for t in token_list(cat, ["lido", "gearbox_v3"], vault)}
     assert {"lido.stETH", "lido.wstETH", "kpk.kpkwstETH", "weth.WETH"} <= names
     assert "lido.unstETH" not in names                   # erc721 queue, not a token balance
@@ -50,7 +50,7 @@ def test_token_list_from_cards_and_config(agent_dir):
 
 def test_vault_balances_erc20_and_erc4626(agent_dir):
     vault = load_config(agent_dir).vault(None)
-    cat = Catalog.load(default_catalog_dir())
+    cat = Catalog.load(default_catalog_dir(), 1)
     rpc = FakeRpc({WSTETH: 3 * 10**18, POOL: 10**18})
     b = vault_balances(cat, ["lido", "gearbox_v3"], vault, rpc)
     by = {t["name"]: t for t in b["tokens"]}
