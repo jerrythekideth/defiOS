@@ -6,7 +6,7 @@ description: Find and claim Merkl rewards for a Safe vault with defios. Use when
 # defios merkl rewards
 
 **Read `AGENTS.md` first.** Its rules override anything here. The card is
-`catalog/merkl/card.yaml`.
+`catalog/merkl/ethereum/card.yaml`.
 
 ## How Merkl pays
 

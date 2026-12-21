@@ -16,6 +16,8 @@ from typing import Any
 
 from eth_utils import is_address, to_checksum_address
 
+from .config import default_catalog_dir
+
 from . import lookups
 from .catalog import Catalog
 
@@ -116,7 +118,7 @@ def resolve(catalog: Catalog, thing: str, rpc=None, book_vars: dict | None = Non
         out.setdefault("warnings", []).append(f"the link says {hint}, but the value is {'an id' if shape == 'id' else 'an address'}")
     if shape == "address":
         reg = Registry.from_catalog(catalog)
-        w = reg.whois(v, chain_id, load_results(next(iter(catalog.cards.values())).path.parent.parent))
+        w = reg.whois(v, chain_id, load_results(catalog.directory or default_catalog_dir()))
         if w["matches"]:
             out["whois"] = {"verdict": w["verdict"], "matches": [
                 {k: m.get(k) for k in ("protocol", "name", "ref", "category", "status", "actions")

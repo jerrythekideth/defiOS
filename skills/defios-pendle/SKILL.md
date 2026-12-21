@@ -6,7 +6,7 @@ description: Use any Pendle V2 market by its address from a Safe vault with defi
 # defios Pendle: any market, by address
 
 **Read `AGENTS.md` first.** Its rules override anything here. The card is
-`catalog/pendle/card.yaml`; the generic actions are the `pendle.any_*` ones.
+`catalog/pendle/ethereum/card.yaml`; the generic actions are the `pendle.any_*` ones.
 
 ## The pieces
 

@@ -30,10 +30,11 @@ One card per protocol per chain: `aave_v3` is mainnet, `aave_v3_arbitrum` the sa
 | the action for a request ("supply USDC on Aave", "bridge USDC to Arbitrum") | [`catalog/ACTIONS.md`](catalog/ACTIONS.md): every action on one page, with its token list and a one-line summary |
 | the permissions for an action: targets, selectors, every parameter's class and scope, the ready Roles condition | [`catalog/permissions.json`](catalog/permissions.json) |
 | whether to pin, whitelist or free a parameter, and the risk | [`catalog/SCOPING.md`](catalog/SCOPING.md), then the parameter's `note` in `permissions.json` |
-| the facts behind an action: sources, notes, UI routes to avoid, permissions you don't need | `catalog/<card>/card.yaml` (+ `NOTES.md`) |
+| where a card lives (protocol → version → chain) | [`catalog/README.md`](catalog/README.md): every card id with its folder, Ethereum first, then chains by TVL |
+| the facts behind an action: sources, notes, UI routes to avoid, permissions you don't need | `catalog/<protocol>/[<version>/]<chain>/card.yaml` (+ `NOTES.md`) |
 | an address, or what an address is | [`catalog/index.json`](catalog/index.json): every deployment with its verification status, proofs and proxy implementation |
 | a token (address, decimals, verified or not) | [`catalog/TOKENS.md`](catalog/TOKENS.md) |
-| a curated vault or pool (kpkUSDC, kpkwstETH …) | the curator's card ([`catalog/kpk`](catalog/kpk)) |
+| a curated vault or pool (kpkUSDC, kpkwstETH …) | the curator's card ([`catalog/kpk/ethereum`](catalog/kpk/ethereum)) |
 | the card format | [`catalog/SCHEMA.md`](catalog/SCHEMA.md) (cards, actions, `scoping` notes), [`catalog/REGISTRY.md`](catalog/REGISTRY.md) (records, proofs) |
 | how to add a protocol, market, vault or action | [`catalog/ADDING.md`](catalog/ADDING.md), then [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 
@@ -85,7 +86,7 @@ state, check, whois, resolve, recipe, actions, plan, permit, simulate and propos
 DeFi_os/                    public · this repo · no user data
 ├── AGENTS.md               the agent manual and rules
 ├── skills/                 AgentSkills-format skills (OpenClaw, Claude Code): defios, defios-tokens, defios-simulate, defios-merkl, defios-morpho, defios-pendle
-├── catalog/<protocol>/     card.yaml (+ NOTES.md): public protocol facts
+├── catalog/<protocol>/[<version>/]<chain>/     card.yaml (+ NOTES.md): public protocol facts
 ├── defios/                 Python engine: roles/ (v2 adapter, v3 slot), sync, check, doctor, cli, mcp,
 │                           plan (intent -> calls.json), tx (MultiSend + execTransactionWithRole),
 │                           propose (Safe queue), balances

@@ -170,7 +170,7 @@ class Card:
     protocol: str
     path: Path
     raw: dict
-    registry_path: Path | None = None              # catalog/<protocol>/registry.yaml, when present
+    registry_path: Path | None = None              # catalog/<protocol>/[<version>/]<chain>/registry.yaml, when present
     registry_names: set = field(default_factory=set)  # contracts that came from it
 
     def source_file(self, name: str) -> Path:
@@ -208,9 +208,10 @@ def _merge_registry(card: Card, path: Path) -> None:
 
 
 class Catalog:
-    def __init__(self, cards: dict[str, Card], chain_id: int | None = None):
+    def __init__(self, cards: dict[str, Card], chain_id: int | None = None, directory: Path | None = None):
         self.cards = cards
         self.chain_id = chain_id  # set when loaded for one chain (a vault's); None = every chain
+        self.directory = directory  # the catalog root (registry.proofs.json, index.json live here)
 
     @classmethod
     def load(cls, directory: str | Path, chain_id: int | None = None) -> "Catalog":
@@ -219,10 +220,17 @@ class Catalog:
         d = Path(directory)
         if not d.is_dir():
             raise CardError(f"catalog directory {d} not found")
-        cards = {}
-        for p in sorted(d.glob("*/card.yaml")):
+        cards, where = {}, {}
+        # catalog/<protocol>/[<version>/]<chain>/[<version or product>/]<chain>/[<market>/]card.yaml; the card is named by its
+        # `protocol:` field (aave_v3_arbitrum), never by its folder, so moving a folder breaks no ref.
+        for p in sorted(d.rglob("card.yaml")):
             raw = yaml.safe_load(p.read_text()) or {}
-            proto = raw.get("protocol") or p.parent.name
+            proto = raw.get("protocol")
+            if not proto:
+                raise CardError(f"{p}: no `protocol:` (the card's name, e.g. aave_v3_arbitrum)")
+            if proto in where:
+                raise CardError(f"{p}: protocol {proto!r} is also {where[proto]}")
+            where[proto] = p
             card = Card(proto, p, raw)
             reg = p.parent / REGISTRY_FILE
             if reg.is_file():
@@ -230,10 +238,10 @@ class Catalog:
             if chain_id is not None and int(raw.get("chain_id") or 1) != int(chain_id):
                 continue
             cards[proto] = card
-        for reg in sorted(d.glob(f"*/{REGISTRY_FILE}")):
+        for reg in sorted(d.rglob(REGISTRY_FILE)):
             if not (reg.parent / "card.yaml").is_file():
                 raise CardError(f"{reg}: no card.yaml next to it")
-        return cls(cards, chain_id)
+        return cls(cards, chain_id, d)
 
     # ---- resolution ------------------------------------------------------
     def resolve_contract(self, ref: str, protocol: str, book_vars: dict | None = None,

@@ -46,6 +46,7 @@ from eth_abi import encode as abi_encode
 from eth_utils import is_address, keccak, to_checksum_address
 
 from .catalog import AVATAR, Catalog, CardError, parse_signature
+from .config import default_catalog_dir
 
 PINNED = "_pinned"
 
@@ -180,7 +181,7 @@ def _token_status(catalog: Catalog, address: str) -> str:
         return "unknown"
     reg = Registry.from_catalog(catalog)
     chain = catalog.chain_id or int(any_card.raw.get("chain_id") or 1)
-    w = reg.whois(address, chain, load_results(any_card.path.parent.parent))
+    w = reg.whois(address, chain, load_results(catalog.directory or default_catalog_dir()))
     if not w["matches"]:
         return "unknown"
     return w["verdict"].split(":")[0]

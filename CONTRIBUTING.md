@@ -37,12 +37,12 @@ Do not mix catalog changes with engine changes.
 | [`catalog/ADDING.md`](catalog/ADDING.md) | **the how-to**: new protocol, new pool / market / vault, tokens, proofs, action rules, fork run. Read it first |
 | [`catalog/SCHEMA.md`](catalog/SCHEMA.md) | the card format: contracts, reads, actions, calls, arg specs, lookups |
 | [`catalog/REGISTRY.md`](catalog/REGISTRY.md) | record fields: `category` (closed list), `edges`, `sources`, `proofs`, trust status |
-| `catalog/<protocol>/card.yaml` | contracts that actions or reads use, plus `actions:`, `reads:`, `ui_routes_to_avoid:`, `adding:` |
-| `catalog/<protocol>/registry.yaml` | other addresses of the protocol (markets, receipts, admin contracts), same fields |
-| `catalog/<protocol>/NOTES.md` | optional: risks and quirks too long for `notes:` |
+| `catalog/<protocol>/[<version>/]<chain>/card.yaml` | contracts that actions or reads use, plus `actions:`, `reads:`, `ui_routes_to_avoid:`, `adding:` |
+| `catalog/<protocol>/[<version>/]<chain>/registry.yaml` | other addresses of the protocol (markets, receipts, admin contracts), same fields |
+| `catalog/<protocol>/[<version>/]<chain>/NOTES.md` | optional: risks and quirks too long for `notes:` |
 
-Copy the closest existing card: `catalog/lido` (staking), `catalog/aave_v3`
-(lending market), `catalog/morpho_vaults` (ERC-4626 vaults), `catalog/cctp`
+Copy the closest existing card: `catalog/lido/ethereum` (staking), `catalog/aave/v3/ethereum/core`
+(lending market), `catalog/morpho/vaults/ethereum` (ERC-4626 vaults), `catalog/cctp/ethereum`
 (bridge).
 
 ## 3. Write the card
@@ -113,7 +113,7 @@ No Safe to test with? Say so in the PR. A maintainer will run it.
 ## 6. Open the PR
 
 ```bash
-git add catalog/<protocol>/ catalog/index.json catalog/ACTIONS.md catalog/TOKENS.md catalog/permissions.json catalog/registry.proofs.json
+git add catalog/<protocol>/[<version>/]<chain>/ catalog/index.json catalog/ACTIONS.md catalog/TOKENS.md catalog/permissions.json catalog/registry.proofs.json
 git commit -m "Add <protocol>: <contracts>, <actions>"
 git push -u origin <you>/add-<protocol>
 gh pr create --fill     # or open it on GitHub; the template fills the body

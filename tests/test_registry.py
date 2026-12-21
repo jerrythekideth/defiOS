@@ -118,9 +118,11 @@ def test_verify_refuses_wrong_chain(reg):
 
 
 def _tmp_catalog(tmp_path, cards):
+    """A catalog with only these cards, each copied (with its registry.yaml) to <tmp>/catalog/<card id>/."""
     d = tmp_path / "catalog"
+    full = Catalog.load(CAT)
     for c in cards:
-        shutil.copytree(CAT / c, d / c)
+        shutil.copytree(full.cards[c].path.parent, d / c)
     return d
 
 
@@ -211,7 +213,7 @@ def test_registry_yaml_merges_into_its_card(tmp_path):
     assert reg.errors == []
     rec = reg.by_ref["demo.dUSD"]
     assert rec.sources[0] == ("card", "catalog/demo/registry.yaml")
-    assert reg.by_ref["aave_v3.pool"].sources[0] == ("card", "catalog/aave_v3/card.yaml")
+    assert reg.by_ref["aave_v3.pool"].sources[0] == ("card", "catalog/aave/v3/ethereum/core/card.yaml")
     reserves = {(AAVE_POOL.lower(), keccak(text="getReservesList()")[:4].hex()): encode(["address[]"], [[DEMO]])}
     res = verify(reg, {1: FakeRpc(1, reserves)}, [1])
     assert reg.status(rec, res).status == "verified"
