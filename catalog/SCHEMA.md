@@ -1,4 +1,4 @@
-# Protocol card schema (`catalog/<protocol>/card.yaml`)
+# Protocol card schema (`catalog/<protocol>/[<version>/]<chain>/card.yaml`)
 
 A card holds **public facts about one protocol**: which contracts exist, what
 they are called, which exact calls make up each action, which parameters must be
@@ -50,7 +50,7 @@ contracts:
   depositor: { address: TODO }          # unknown: never guess an address
 ```
 
-More contracts can live in `catalog/<protocol>/registry.yaml` (only a
+More contracts can live in `catalog/<protocol>/[<version>/]<chain>/registry.yaml` (only a
 `contracts:` map); they are merged into the card's `contracts`, and a name in
 both files is an error.
 

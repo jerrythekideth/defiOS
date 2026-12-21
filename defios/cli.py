@@ -314,7 +314,7 @@ def registry_verify(ctx, chains, write, directory):
     """
     def go():
         from .chain import Rpc, env
-        from .registry import (ACTIONS_FILE, INDEX_FILE, PROOFS_FILE, TOKENS_FILE, RegistryError, dump,
+        from .registry import (ACTIONS_FILE, CATALOG_README, INDEX_FILE, PROOFS_FILE, TOKENS_FILE, RegistryError, dump,
                                merge_results, summarize_verify, verify)
         try:
             d, reg, old = _registry(directory)
@@ -333,6 +333,7 @@ def registry_verify(ctx, chains, write, directory):
             (d / INDEX_FILE).write_text(dump(reg.export_index(results)))
             (d / ACTIONS_FILE).write_text(reg.actions_md())
             (d / TOKENS_FILE).write_text(reg.tokens_md(results))
+            (d / CATALOG_README).write_text(reg.catalog_md() + "\n")
         checked = [str(c) for c in rpcs]
         res = {"checked": checked, "statuses": {r.ref: reg.status(r, results).status for r in reg.records},
                "written": [str(d / PROOFS_FILE), str(d / INDEX_FILE)] if write else []}
@@ -347,7 +348,7 @@ def registry_verify(ctx, chains, write, directory):
 @click.option("--dir", "directory", default=None, type=click.Path(file_okay=False), help="Catalog directory.")
 def registry_export(out, directory):
     """Write the static index.json (deployments, status, edges), ACTIONS.md, TOKENS.md and permissions.json. Offline."""
-    from .registry import ACTIONS_FILE, INDEX_FILE, TOKENS_FILE, RegistryError, dump
+    from .registry import ACTIONS_FILE, CATALOG_README, INDEX_FILE, TOKENS_FILE, RegistryError, dump
     try:
         d, reg, results = _registry(directory)
     except RegistryError as e:
@@ -363,9 +364,11 @@ def registry_export(out, directory):
     if not out:
         (d / ACTIONS_FILE).write_text(reg.actions_md())
         (d / TOKENS_FILE).write_text(reg.tokens_md(results))
+        (d / CATALOG_README).write_text(reg.catalog_md() + "\n")
         from .permissions_export import export_permissions
         (d / "permissions.json").write_text(json.dumps(export_permissions(Catalog.load(d)), indent=1) + "\n")
-        click.echo(f"wrote {d / ACTIONS_FILE}, {d / TOKENS_FILE} and {d / 'permissions.json'}", err=True)
+        click.echo(f"wrote {d / ACTIONS_FILE}, {d / TOKENS_FILE}, {d / CATALOG_README} and {d / 'permissions.json'}",
+                   err=True)
 
 
 @main.command()

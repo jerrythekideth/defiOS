@@ -3,8 +3,8 @@
 One section per card. Plan one with `defios plan <card>.<action>=<amount> [--token T]`:
 `input` is what the amount is in, `--token` picks one entry of `tokens`,
 each `--param` name must be given as `--param name=value`.
-Mainnet cards first, then the other chains (`<card>_<chain>`, e.g. `aave_v3_arbitrum`). A vault only
-sees the cards of its own chain.
+Ethereum first, then the other chains by TVL (`<card>_<chain>`, e.g. `aave_v3_arbitrum`). A vault only
+sees the cards of its own chain. Where each card lives: `catalog/README.md`.
 
 ## aave: Aave (governance, staking, GHO) (chain ethereum)
 
@@ -682,34 +682,6 @@ sees the cards of its own chain.
 | `deposit_yousd` | USDC |  | min_out | USDC -> yoUSD via the Yo gateway |
 | `request_redeem_yousd` | yoUSD |  |  | yoUSD -> USDC to the Vault (instant when liquid, else when fulfilled) |
 
-## aave_v3_arbitrum: Aave v3 (Arbitrum One market) (chain arbitrum)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `supply` |  | LINK, WBTC, WETH, USDT0, AAVE, wstETH, USDC, ARB, weETH, GHO, USDG |  | token -> aToken (collateral when enabled), credited to the Vault |
-| `withdraw` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT0, AAVE, EURS, wstETH, MAI, rETH, LUSD, USDC, FRAX, ARB, weETH, GHO, ezETH, rsETH, tBTC, USDG |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
-| `borrow` |  | WBTC, WETH, USDT0, USDC, GHO, USDG |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
-| `repay` |  | DAI, WBTC, WETH, USDT0, EURS, MAI, USDC, GHO, USDG |  | repay the Vault's variable debt in token (frozen reserves included) |
-| `repay_with_atokens` |  | DAI, WBTC, WETH, USDT0, EURS, MAI, USDC, GHO, USDG |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
-| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
-| `enable_collateral` |  | LINK, WBTC, WETH, USDT0, AAVE, wstETH, USDC, ARB, weETH, GHO, USDG |  | use a supplied token as collateral |
-| `disable_collateral` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT0, AAVE, EURS, wstETH, MAI, rETH, LUSD, USDC, FRAX, ARB, weETH, GHO, ezETH, rsETH, tBTC, USDG |  | stop using a supplied token as collateral |
-| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
-
-## aave_v3_avalanche: Aave v3 (Avalanche C-Chain market) (chain avalanche)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `supply` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, sAVAX, BTC_b, AUSD, GHO, EURC, USDe, sUSDe |  | token -> aToken (collateral when enabled), credited to the Vault |
-| `withdraw` |  | DAI_e, LINK_e, USDC, WBTC_e, WETH_e, USDt, AAVE_e, WAVAX, sAVAX, FRAX, MAI, BTC_b, AUSD, GHO, EURC, USDe, sUSDe, wrsETH |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
-| `borrow` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, BTC_b, AUSD, GHO, EURC, USDe |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
-| `repay` |  | DAI_e, USDC, WBTC_e, WETH_e, USDt, WAVAX, MAI, BTC_b, AUSD, GHO, EURC, USDe |  | repay the Vault's variable debt in token (frozen reserves included) |
-| `repay_with_atokens` |  | DAI_e, USDC, WBTC_e, WETH_e, USDt, WAVAX, MAI, BTC_b, AUSD, GHO, EURC, USDe |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
-| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
-| `enable_collateral` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, sAVAX, BTC_b, AUSD, GHO, EURC, USDe, sUSDe |  | use a supplied token as collateral |
-| `disable_collateral` |  | DAI_e, LINK_e, USDC, WBTC_e, WETH_e, USDt, AAVE_e, WAVAX, sAVAX, FRAX, MAI, BTC_b, AUSD, GHO, EURC, USDe, sUSDe, wrsETH |  | stop using a supplied token as collateral |
-| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
-
 ## aave_v3_base: Aave v3 (Base market) (chain base)
 
 | action | input | tokens | --param | does |
@@ -724,98 +696,12 @@ sees the cards of its own chain.
 | `disable_collateral` |  | WETH, cbETH, USDbC, wstETH, USDC, weETH, cbBTC, ezETH, GHO, wrsETH, LBTC, EURC, AAVE, tBTC, syrupUSDC |  | stop using a supplied token as collateral |
 | `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
 
-## aave_v3_optimism: Aave v3 (OP Mainnet market) (chain optimism)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `supply` |  | LINK, WBTC, WETH, USDT, AAVE, OP, wstETH, USDC |  | token -> aToken (collateral when enabled), credited to the Vault |
-| `withdraw` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT, AAVE, sUSD, OP, wstETH, LUSD, MAI, rETH, USDC |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
-| `borrow` |  | WBTC, WETH, USDT, USDC |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
-| `repay` |  | DAI, WBTC, WETH, USDT, MAI, USDC |  | repay the Vault's variable debt in token (frozen reserves included) |
-| `repay_with_atokens` |  | DAI, WBTC, WETH, USDT, MAI, USDC |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
-| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
-| `enable_collateral` |  | LINK, WBTC, WETH, USDT, AAVE, OP, wstETH, USDC |  | use a supplied token as collateral |
-| `disable_collateral` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT, AAVE, sUSD, OP, wstETH, LUSD, MAI, rETH, USDC |  | stop using a supplied token as collateral |
-| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
-
-## aave_v3_plasma: Aave v3 (Plasma market) (chain plasma)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `supply` |  | USDT0, USDe, sUSDe, XAUt0, syrupUSDT, WXPL, GHO |  | token -> aToken (collateral when enabled), credited to the Vault |
-| `withdraw` |  | USDT0, USDe, sUSDe, XAUt0, weETH, WETH, wstETH, wrsETH, syrupUSDT, WXPL, GHO |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
-| `borrow` |  | USDT0, USDe, GHO |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
-| `repay` |  | USDT0, USDe, WETH, wstETH, GHO |  | repay the Vault's variable debt in token (frozen reserves included) |
-| `repay_with_atokens` |  | USDT0, USDe, WETH, wstETH, GHO |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
-| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
-| `enable_collateral` |  | USDT0, USDe, sUSDe, XAUt0, syrupUSDT, WXPL, GHO |  | use a supplied token as collateral |
-| `disable_collateral` |  | USDT0, USDe, sUSDe, XAUt0, weETH, WETH, wstETH, wrsETH, syrupUSDT, WXPL, GHO |  | stop using a supplied token as collateral |
-| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
-
-## aave_v4_arc: Aave v4 (Arc, main spoke on the core hub) (chain arc)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `supply` |  | USDC, EURC, cirBTC, WETH | reserve_id | token -> Spoke reserve `reserve_id` for the Vault (pass --param reserve_id=<id of that token's reserve>) |
-| `withdraw` |  |  | reserve_id | withdraw from reserve `reserve_id`; paid to msg.sender (the Vault) |
-| `borrow` |  |  | reserve_id | borrow from reserve `reserve_id`; paid to msg.sender (the Vault) |
-| `repay` |  | USDC, EURC, cirBTC, WETH | reserve_id | repay the Vault's debt on reserve `reserve_id` |
-| `enable_collateral` |  |  | reserve_id | use reserve `reserve_id` as collateral |
-| `disable_collateral` |  |  | reserve_id | stop using reserve `reserve_id` as collateral |
-| `update_risk_premium` |  |  |  | refresh the Vault's risk premium |
-| `update_dynamic_config` |  |  |  | refresh the Vault's dynamic reserve config |
-
-## cowswap_arbitrum: CoW Swap on Arbitrum One (pre-signed orders via the CowswapOrderSigner) (chain arbitrum)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
-| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
-
-## cowswap_avalanche: CoW Swap on Avalanche C-Chain (pre-signed orders via the CowswapOrderSigner) (chain avalanche)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
-| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
-
 ## cowswap_base: CoW Swap on Base (pre-signed orders via the CowswapOrderSigner) (chain base)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
 | `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
-
-## cowswap_plasma: CoW Swap on Plasma (pre-signed orders via the CowswapOrderSigner) (chain plasma)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
-| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
-
-## morpho_markets_arbitrum: Morpho Blue markets on Arbitrum One (direct supply, borrow, collateral) (chain arbitrum)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
-| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
-| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
-| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
-| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
-| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
-| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
-
-## morpho_markets_arc: Morpho Blue markets on Arc (direct supply, borrow, collateral) (chain arc)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
-| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
-| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
-| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
-| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
-| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
-| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
 
 ## morpho_markets_base: Morpho Blue markets on Base (direct supply, borrow, collateral) (chain base)
 
@@ -829,6 +715,21 @@ sees the cards of its own chain.
 | `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
 | `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
 
+## morpho_vaults_base: Morpho Vaults on Base (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain base)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
+| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
+| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+
+## tokens_base: Tokens on Base (token contracts only) (chain base)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
+
 ## morpho_markets_hyperevm: Morpho Blue markets on HyperEVM (direct supply, borrow, collateral) (chain hyperevm)
 
 | action | input | tokens | --param | does |
@@ -841,7 +742,43 @@ sees the cards of its own chain.
 | `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
 | `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
 
-## morpho_markets_optimism: Morpho Blue markets on OP Mainnet (direct supply, borrow, collateral) (chain optimism)
+## morpho_vaults_hyperevm: Morpho Vaults on HyperEVM (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain hyperevm)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
+| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
+| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+
+## tokens_hyperevm: Tokens on HyperEVM (token contracts only) (chain hyperevm)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | HYPE -> WHYPE (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WHYPE |  |  | WHYPE -> HYPE (lands on the caller, the Vault) |
+
+## aave_v3_arbitrum: Aave v3 (Arbitrum One market) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | LINK, WBTC, WETH, USDT0, AAVE, wstETH, USDC, ARB, weETH, GHO, USDG |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT0, AAVE, EURS, wstETH, MAI, rETH, LUSD, USDC, FRAX, ARB, weETH, GHO, ezETH, rsETH, tBTC, USDG |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | WBTC, WETH, USDT0, USDC, GHO, USDG |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | DAI, WBTC, WETH, USDT0, EURS, MAI, USDC, GHO, USDG |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | DAI, WBTC, WETH, USDT0, EURS, MAI, USDC, GHO, USDG |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | LINK, WBTC, WETH, USDT0, AAVE, wstETH, USDC, ARB, weETH, GHO, USDG |  | use a supplied token as collateral |
+| `disable_collateral` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT0, AAVE, EURS, wstETH, MAI, rETH, LUSD, USDC, FRAX, ARB, weETH, GHO, ezETH, rsETH, tBTC, USDG |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## cowswap_arbitrum: CoW Swap on Arbitrum One (pre-signed orders via the CowswapOrderSigner) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
+| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
+
+## morpho_markets_arbitrum: Morpho Blue markets on Arbitrum One (direct supply, borrow, collateral) (chain arbitrum)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
@@ -861,6 +798,38 @@ sees the cards of its own chain.
 | `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
 | `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
 
+## tokens_arbitrum: Tokens on Arbitrum One (token contracts only) (chain arbitrum)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
+
+## aave_v4_arc: Aave v4 (Arc, main spoke on the core hub) (chain arc)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | USDC, EURC, cirBTC, WETH | reserve_id | token -> Spoke reserve `reserve_id` for the Vault (pass --param reserve_id=<id of that token's reserve>) |
+| `withdraw` |  |  | reserve_id | withdraw from reserve `reserve_id`; paid to msg.sender (the Vault) |
+| `borrow` |  |  | reserve_id | borrow from reserve `reserve_id`; paid to msg.sender (the Vault) |
+| `repay` |  | USDC, EURC, cirBTC, WETH | reserve_id | repay the Vault's debt on reserve `reserve_id` |
+| `enable_collateral` |  |  | reserve_id | use reserve `reserve_id` as collateral |
+| `disable_collateral` |  |  | reserve_id | stop using reserve `reserve_id` as collateral |
+| `update_risk_premium` |  |  |  | refresh the Vault's risk premium |
+| `update_dynamic_config` |  |  |  | refresh the Vault's dynamic reserve config |
+
+## morpho_markets_arc: Morpho Blue markets on Arc (direct supply, borrow, collateral) (chain arc)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
+| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
+| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
+| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
+| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
+| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
+| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
+
 ## morpho_vaults_arc: Morpho Vaults on Arc (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain arc)
 
 | action | input | tokens | --param | does |
@@ -869,21 +838,59 @@ sees the cards of its own chain.
 | `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
 | `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
 
-## morpho_vaults_base: Morpho Vaults on Base (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain base)
+## aave_v3_avalanche: Aave v3 (Avalanche C-Chain market) (chain avalanche)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
-| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
-| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
-| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+| `supply` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, sAVAX, BTC_b, AUSD, GHO, EURC, USDe, sUSDe |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | DAI_e, LINK_e, USDC, WBTC_e, WETH_e, USDt, AAVE_e, WAVAX, sAVAX, FRAX, MAI, BTC_b, AUSD, GHO, EURC, USDe, sUSDe, wrsETH |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, BTC_b, AUSD, GHO, EURC, USDe |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | DAI_e, USDC, WBTC_e, WETH_e, USDt, WAVAX, MAI, BTC_b, AUSD, GHO, EURC, USDe |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | DAI_e, USDC, WBTC_e, WETH_e, USDt, WAVAX, MAI, BTC_b, AUSD, GHO, EURC, USDe |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | DAI_e, USDC, WETH_e, USDt, WAVAX, sAVAX, BTC_b, AUSD, GHO, EURC, USDe, sUSDe |  | use a supplied token as collateral |
+| `disable_collateral` |  | DAI_e, LINK_e, USDC, WBTC_e, WETH_e, USDt, AAVE_e, WAVAX, sAVAX, FRAX, MAI, BTC_b, AUSD, GHO, EURC, USDe, sUSDe, wrsETH |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
 
-## morpho_vaults_hyperevm: Morpho Vaults on HyperEVM (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain hyperevm)
+## cowswap_avalanche: CoW Swap on Avalanche C-Chain (pre-signed orders via the CowswapOrderSigner) (chain avalanche)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
-| `deposit_any` | the asset |  | vault_address | the vault's asset -> shares of vault `vault_address`, credited to the Vault |
-| `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
-| `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
+| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
+| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
+
+## tokens_avalanche: Tokens on Avalanche C-Chain (token contracts only) (chain avalanche)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `wrap` | ETH |  |  | AVAX -> WAVAX (input ETH = this chain's native coin, 18 decimals) |
+| `unwrap` | WAVAX |  |  | WAVAX -> AVAX (lands on the caller, the Vault) |
+
+## aave_v3_optimism: Aave v3 (OP Mainnet market) (chain optimism)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | LINK, WBTC, WETH, USDT, AAVE, OP, wstETH, USDC |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT, AAVE, sUSD, OP, wstETH, LUSD, MAI, rETH, USDC |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | WBTC, WETH, USDT, USDC |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | DAI, WBTC, WETH, USDT, MAI, USDC |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | DAI, WBTC, WETH, USDT, MAI, USDC |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | LINK, WBTC, WETH, USDT, AAVE, OP, wstETH, USDC |  | use a supplied token as collateral |
+| `disable_collateral` |  | DAI, LINK, USDC_e, WBTC, WETH, USDT, AAVE, sUSD, OP, wstETH, LUSD, MAI, rETH, USDC |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## morpho_markets_optimism: Morpho Blue markets on OP Mainnet (direct supply, borrow, collateral) (chain optimism)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` | the loanToken |  | market_id | loan token -> supply to market `market_id` (lend) |
+| `withdraw` | the loanToken |  | market_id | withdraw supplied loan token from market `market_id`; paid to the Vault |
+| `borrow` | the loanToken |  | market_id | borrow loan token from market `market_id` against the Vault's collateral; paid to the Vault |
+| `repay` | the loanToken |  | market_id | repay the Vault's debt in market `market_id` |
+| `supply_collateral` | the collateralToken |  | market_id | collateral token -> collateral of the Vault in market `market_id` |
+| `withdraw_collateral` | the collateralToken |  | market_id | withdraw the Vault's collateral from market `market_id`; paid to the Vault |
+| `accrue_interest` |  |  | market_id | accrue interest on market `market_id` (anyone may call it) |
 
 ## morpho_vaults_optimism: Morpho Vaults on OP Mainnet (MetaMorpho v1.1 / Vault v2, ERC-4626) (chain optimism)
 
@@ -893,40 +900,33 @@ sees the cards of its own chain.
 | `withdraw_any` | the asset |  |  | shares of vault `vault_address` -> an exact amount of its asset, paid to the Vault |
 | `redeem_any` | the asset |  | shares_raw | raw shares of vault `vault_address` (--param shares_raw) -> its asset, paid to the Vault |
 
-## tokens_arbitrum: Tokens on Arbitrum One (token contracts only) (chain arbitrum)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
-| `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
-
-## tokens_avalanche: Tokens on Avalanche C-Chain (token contracts only) (chain avalanche)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `wrap` | ETH |  |  | AVAX -> WAVAX (input ETH = this chain's native coin, 18 decimals) |
-| `unwrap` | WAVAX |  |  | WAVAX -> AVAX (lands on the caller, the Vault) |
-
-## tokens_base: Tokens on Base (token contracts only) (chain base)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
-| `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
-
-## tokens_hyperevm: Tokens on HyperEVM (token contracts only) (chain hyperevm)
-
-| action | input | tokens | --param | does |
-|---|---|---|---|---|
-| `wrap` | ETH |  |  | HYPE -> WHYPE (input ETH = this chain's native coin, 18 decimals) |
-| `unwrap` | WHYPE |  |  | WHYPE -> HYPE (lands on the caller, the Vault) |
-
 ## tokens_optimism: Tokens on OP Mainnet (token contracts only) (chain optimism)
 
 | action | input | tokens | --param | does |
 |---|---|---|---|---|
 | `wrap` | ETH |  |  | ETH -> WETH (input ETH = this chain's native coin, 18 decimals) |
 | `unwrap` | WETH |  |  | WETH -> ETH (lands on the caller, the Vault) |
+
+## aave_v3_plasma: Aave v3 (Plasma market) (chain plasma)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `supply` |  | USDT0, USDe, sUSDe, XAUt0, syrupUSDT, WXPL, GHO |  | token -> aToken (collateral when enabled), credited to the Vault |
+| `withdraw` |  | USDT0, USDe, sUSDe, XAUt0, weETH, WETH, wstETH, wrsETH, syrupUSDT, WXPL, GHO |  | aToken -> token, paid to the Vault (frozen reserves included: exits stay open) |
+| `borrow` |  | USDT0, USDe, GHO |  | borrow token at variable rate against the Vault's collateral; paid to the Vault |
+| `repay` |  | USDT0, USDe, WETH, wstETH, GHO |  | repay the Vault's variable debt in token (frozen reserves included) |
+| `repay_with_atokens` |  | USDT0, USDe, WETH, wstETH, GHO |  | repay the Vault's debt in token with its aTokens of the same token (no approve) |
+| `set_emode` |  |  | category | switch the Vault's e-mode category (0 = none) |
+| `enable_collateral` |  | USDT0, USDe, sUSDe, XAUt0, syrupUSDT, WXPL, GHO |  | use a supplied token as collateral |
+| `disable_collateral` |  | USDT0, USDe, sUSDe, XAUt0, weETH, WETH, wstETH, wrsETH, syrupUSDT, WXPL, GHO |  | stop using a supplied token as collateral |
+| `claim_rewards` |  |  | asset, reward | claim one reward token accrued on one aToken / debt token, paid to the Vault |
+
+## cowswap_plasma: CoW Swap on Plasma (pre-signed orders via the CowswapOrderSigner) (chain plasma)
+
+| action | input | tokens | --param | does |
+|---|---|---|---|---|
+| `swap` |  |  | buy_token, min_out, sell_token | sell token -> buy token via a pre-signed CoW order, proceeds to the Avatar |
+| `cancel` |  |  | buy_token, sell_token | withdraw a pre-signed order |
 
 ## tokens_plasma: Tokens on Plasma (token contracts only) (chain plasma)
 

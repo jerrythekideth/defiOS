@@ -16,7 +16,8 @@ Checklist for a new protocol, end to end:
 
 ## 0. A protocol you already have, on another chain
 
-1. Name the card `<card>_<chain>` (chain names: `defios/registry.py` `CHAIN_NAMES`) with that `chain_id`.
+1. Put it next to its siblings (`catalog/aave/v3/<chain>/`) and name it `<card>_<chain>` (chain names:
+   `defios/registry.py` `CHAIN_NAMES`) with that `chain_id`. The tests check the folder matches the chain.
 2. Tokens come from the chain's `tokens_<chain>` card; add missing ones there first (§2), with a proof from a
    contract of that chain (a pool's `getReservesList()`, a vault's `asset()`). Bridged tokens often report the
    same symbol as the native one (USDC.e on Arbitrum says `USDC`): key them apart (`USDC_e`) and say so.
@@ -29,7 +30,8 @@ Checklist for a new protocol, end to end:
 
 ## 1. A new protocol
 
-1. Create `catalog/<protocol>/card.yaml` with `protocol`, `name`, `chain_id`,
+1. Create `catalog/<protocol>/[<version>/]<chain>/card.yaml` (a market level below the chain only when a chain has several, like
+   `aave/v3/ethereum/prime`; no version level when the protocol has one version) with `protocol`, `name`, `chain_id`,
    `status: draft`, `reviewed: false` and `sources` (see `SCHEMA.md`).
 2. Add its **core contracts** first: the entry points (pool, router, vault,
    staking, minter, bridge) and the protocol's own registry, if it has one
@@ -42,7 +44,7 @@ Checklist for a new protocol, end to end:
 5. Add actions only for what you want an agent to do (see `SCHEMA.md`).
    A protocol with addresses and no actions is fine: `whois` can still name it.
 
-Addresses that no action or read uses go in `catalog/<protocol>/registry.yaml`
+Addresses that no action or read uses go in `catalog/<protocol>/[<version>/]<chain>/registry.yaml`
 (a top-level `contracts:` map, same fields), so `card.yaml` stays short and
 hand-written. See `REGISTRY.md`.
 

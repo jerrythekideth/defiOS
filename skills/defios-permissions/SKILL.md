@@ -21,7 +21,7 @@ see `skills/defios`. This skill doesn't need it.)
 | `catalog/SCOPING.md` | What each parameter `class` means, the recommended scope, the risk if you leave it free |
 | `catalog/TOKENS.md` | Token symbol → verified address and decimals |
 | `catalog/index.json` | Every deployment: verification status, proofs, proxy implementation |
-| `catalog/<protocol>/card.yaml` (+ `NOTES.md`) | The facts behind it all: sources, UI routes to avoid, `not_needed` permissions, notes |
+| `catalog/<protocol>/[<version>/]<chain>/card.yaml` (+ `NOTES.md`) | The facts behind it all: sources, UI routes to avoid, `not_needed` permissions, notes |
 
 ## Procedure
 

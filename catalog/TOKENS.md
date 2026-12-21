@@ -366,33 +366,6 @@ How to work with them: `skills/defios-tokens/SKILL.md`.
 | YT_stETH_30DEC2027 | ethereum | YT stETH 30DEC2027 | `0x04B7Fa1e727d7290D6E24fA9b426d0c940283a95` | 18 | pendle | receipt | pendle_yt | SY_stETH |
 | YT_sUSDE_26NOV2026 | ethereum | YT Ethena sUSDE 26NOV2026 | `0x89E6e5f7c3A60e7D6347F054051A29a272F4cE44` | 18 | pendle | receipt | pendle_yt | SY_sUSDE |
 | YT_sUSDS_26NOV2026 | ethereum | YT Savings USDS 26NOV2026 | `0xC7B8551C6B286Ce0b44952320e940Bd3Dee58A09` | 18 | pendle | receipt | pendle_yt | SY_sUSDS |
-| AAVE | optimism |  | `0x76FB31fb4af56892A25e32cFC43De717950c9278` | 18 | tokens_optimism | token | erc20 |  |
-| aOptLINK | optimism |  | `0x191c10Aa4AF7C30e871E70C95dB0E4eb77237530` | 18 | aave_v3_optimism | receipt | atoken |  |
-| DAI | optimism |  | `0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1` | 18 | tokens_optimism | token | erc20 |  |
-| LINK | optimism |  | `0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6` | 18 | tokens_optimism | token | erc20 |  |
-| LUSD | optimism |  | `0xc40F949F8a4e094D1b49a23ea9241D289B7b2819` | 18 | tokens_optimism | token | erc20 |  |
-| MAI | optimism |  | `0xdFA46478F9e5EA86d57387849598dbFB2e964b02` | 18 | tokens_optimism | token | erc20 |  |
-| OP | optimism |  | `0x4200000000000000000000000000000000000042` | 18 | tokens_optimism | token | erc20 |  |
-| rETH | optimism |  | `0x9Bcef72be871e61ED4fBbc7630889beE758eb81D` | 18 | tokens_optimism | token | erc20 |  |
-| sUSD | optimism |  | `0x8c6f28f2F1A3C87F0f938b96d27520d9751ec8d9` | 18 | tokens_optimism | token | erc20 |  |
-| USDC | optimism |  | `0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85` | 6 | tokens_optimism | token | erc20 |  |
-| USDC_e | optimism |  | `0x7F5c764cBc14f9669B88837ca1490cCa17c31607` | 6 | tokens_optimism | token | erc20 |  |
-| USDT | optimism |  | `0x94b008aA00579c1307B0EF2c499aD98a8ce58e58` | 6 | tokens_optimism | token | erc20 |  |
-| WBTC | optimism |  | `0x68f180fcCe6836688e9084f035309E29Bf0A2095` | 8 | tokens_optimism | token | erc20 |  |
-| WETH | optimism |  | `0x4200000000000000000000000000000000000006` | 18 | tokens_optimism | token | erc20 |  |
-| wstETH | optimism |  | `0x1F32b1c2345538c0c6f582fCB022739c4A194Ebb` | 18 | tokens_optimism | token | erc20 |  |
-| USDC | hyperevm |  | `0xb88339CB7199b77E23DB6E890353E22632Ba630f` | 6 | tokens_hyperevm | token | erc20 |  |
-| USDT0 | hyperevm |  | `0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb` | 6 | tokens_hyperevm | token | erc20 |  |
-| WHYPE | hyperevm |  | `0x5555555555555555555555555555555555555555` | 18 | tokens_hyperevm | token | erc20 |  |
-| cirBTC | arc |  | `0x171A4217b86A807A64eB94757Db6849fb4bDbAA0` | 8 | tokens_arc | token | erc20 |  |
-| core_cirbtc_tokenization_spoke | arc |  | `0x83D364DbAf4e7018E0b87dB3FaB3d1d8535a6F13` | 8 | aave_v4_arc | vault | erc4626 |  |
-| core_eurc_tokenization_spoke | arc |  | `0x5A10b1533C0f1f181DC8a428BF5Eb58B08fc8d2c` | 6 | aave_v4_arc | vault | erc4626 |  |
-| core_usdc_tokenization_spoke | arc |  | `0x42EAB64310E1D1c66b4d8aF7C9C4ce253885eB83` | 6 | aave_v4_arc | vault | erc4626 |  |
-| core_weth_tokenization_spoke | arc |  | `0xe8B890fea6e1E3915A337eD3136487F2f4f7e59D` | 18 | aave_v4_arc | vault | erc4626 |  |
-| EURC | arc |  | `0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1` | 6 | tokens_arc | token | erc20 |  |
-| syrupUSDC | arc |  | `0x0dC6b79F3c3854E4d74514fD4d29BE6c96Beee39` | 6 | tokens_arc | token | erc20 |  |
-| USDC | arc |  | `0x3600000000000000000000000000000000000000` | 6 | tokens_arc | token | erc20 |  |
-| WETH | arc |  | `0x128cC466B61f542da60c70e3aA11c10e19B84EDB` | 18 | tokens_arc | token | erc20 |  |
 | AAVE | base |  | `0x63706e401c06ac8513145b7687A14804d17f814b` | 18 | tokens_base | token | erc20 |  |
 | aBasWETH | base |  | `0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7` | 18 | aave_v3_base | receipt | atoken |  |
 | cbBTC | base |  | `0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf` | 8 | tokens_base | token | erc20 |  |
@@ -409,18 +382,9 @@ How to work with them: `skills/defios-tokens/SKILL.md`.
 | WETH | base |  | `0x4200000000000000000000000000000000000006` | 18 | tokens_base | token | erc20 |  |
 | wrsETH | base |  | `0xEDfa23602D0EC14714057867A78d01e94176BEA0` | 18 | tokens_base | token | erc20 |  |
 | wstETH | base |  | `0xc1CBa3fCea344f92D9239c08C0568f6F2F0ee452` | 18 | tokens_base | token | erc20 |  |
-| aPlaUSDT0 | plasma |  | `0x5D72a9d9A9510Cd8cBdBA12aC62593A58930a948` | 6 | aave_v3_plasma | receipt | atoken |  |
-| GHO | plasma |  | `0xb77E872A68C62CfC0dFb02C067Ecc3DA23B4bbf3` | 18 | tokens_plasma | token | erc20 |  |
-| sUSDe | plasma |  | `0x211Cc4DD073734dA055fbF44a2b4667d5E5fE5d2` | 18 | tokens_plasma | token | erc20 |  |
-| syrupUSDT | plasma |  | `0xC4374775489CB9C56003BF2C9b12495fC64F0771` | 6 | tokens_plasma | token | erc20 |  |
-| USDe | plasma |  | `0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34` | 18 | tokens_plasma | token | erc20 |  |
-| USDT0 | plasma |  | `0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb` | 6 | tokens_plasma | token | erc20 |  |
-| weETH | plasma |  | `0xA3D68b74bF0528fdD07263c60d6488749044914b` | 18 | tokens_plasma | token | erc20 |  |
-| WETH | plasma |  | `0x9895D81bB462A195b4922ED7De0e3ACD007c32CB` | 18 | tokens_plasma | token | erc20 |  |
-| wrsETH | plasma |  | `0xe561FE05C39075312Aa9Bc6af79DdaE981461359` | 18 | tokens_plasma | token | erc20 |  |
-| wstETH | plasma |  | `0xe48D935e6C9e735463ccCf29a7F11e32bC09136E` | 18 | tokens_plasma | token | erc20 |  |
-| WXPL | plasma |  | `0x6100E367285b01F48D07953803A2d8dCA5D19873` | 18 | tokens_plasma | token | erc20 |  |
-| XAUt0 | plasma |  | `0x1B64B9025EEbb9A6239575dF9Ea4b9Ac46D4d193` | 6 | tokens_plasma | token | erc20 |  |
+| USDC | hyperevm |  | `0xb88339CB7199b77E23DB6E890353E22632Ba630f` | 6 | tokens_hyperevm | token | erc20 |  |
+| USDT0 | hyperevm |  | `0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb` | 6 | tokens_hyperevm | token | erc20 |  |
+| WHYPE | hyperevm |  | `0x5555555555555555555555555555555555555555` | 18 | tokens_hyperevm | token | erc20 |  |
 | aArbLINK | arbitrum |  | `0x191c10Aa4AF7C30e871E70C95dB0E4eb77237530` | 18 | aave_v3_arbitrum | receipt | atoken |  |
 | AAVE | arbitrum |  | `0xba5DdD1f9d7F570dc94a51479a000E3BCE967196` | 18 | tokens_arbitrum | token | erc20 |  |
 | ARB | arbitrum |  | `0x912CE59144191C1204E64559FE8253a0e49E6548` | 18 | tokens_arbitrum | token | erc20 |  |
@@ -443,6 +407,15 @@ How to work with them: `skills/defios-tokens/SKILL.md`.
 | weETH | arbitrum |  | `0x35751007a407ca6FEFfE80b3cB397736D2cf4dbe` | 18 | tokens_arbitrum | token | erc20 |  |
 | WETH | arbitrum |  | `0x82aF49447D8a07e3bd95BD0d56f35241523fBab1` | 18 | tokens_arbitrum | token | erc20 |  |
 | wstETH | arbitrum |  | `0x5979D7b546E38E414F7E9822514be443A4800529` | 18 | tokens_arbitrum | token | erc20 |  |
+| cirBTC | arc |  | `0x171A4217b86A807A64eB94757Db6849fb4bDbAA0` | 8 | tokens_arc | token | erc20 |  |
+| core_cirbtc_tokenization_spoke | arc |  | `0x83D364DbAf4e7018E0b87dB3FaB3d1d8535a6F13` | 8 | aave_v4_arc | vault | erc4626 |  |
+| core_eurc_tokenization_spoke | arc |  | `0x5A10b1533C0f1f181DC8a428BF5Eb58B08fc8d2c` | 6 | aave_v4_arc | vault | erc4626 |  |
+| core_usdc_tokenization_spoke | arc |  | `0x42EAB64310E1D1c66b4d8aF7C9C4ce253885eB83` | 6 | aave_v4_arc | vault | erc4626 |  |
+| core_weth_tokenization_spoke | arc |  | `0xe8B890fea6e1E3915A337eD3136487F2f4f7e59D` | 18 | aave_v4_arc | vault | erc4626 |  |
+| EURC | arc |  | `0xbEf5f6d51CB62b58e6A8f77868681825C6fe21c1` | 6 | tokens_arc | token | erc20 |  |
+| syrupUSDC | arc |  | `0x0dC6b79F3c3854E4d74514fD4d29BE6c96Beee39` | 6 | tokens_arc | token | erc20 |  |
+| USDC | arc |  | `0x3600000000000000000000000000000000000000` | 6 | tokens_arc | token | erc20 |  |
+| WETH | arc |  | `0x128cC466B61f542da60c70e3aA11c10e19B84EDB` | 18 | tokens_arc | token | erc20 |  |
 | aAvaDAI | avalanche |  | `0x82E64f49Ed5EC1bC6e43DAD4FC8Af9bb3A2312EE` | 18 | aave_v3_avalanche | receipt | atoken |  |
 | AAVE_e | avalanche |  | `0x63a72806098Bd3D9520cC43356dD78afe5D386D9` | 18 | tokens_avalanche | token | erc20 |  |
 | AUSD | avalanche |  | `0x00000000eFE302BEAA2b3e6e1b18d08D69a9012a` | 6 | tokens_avalanche | token | erc20 |  |
@@ -462,6 +435,33 @@ How to work with them: `skills/defios-tokens/SKILL.md`.
 | WBTC_e | avalanche |  | `0x50b7545627a5162F82A992c33b87aDc75187B218` | 8 | tokens_avalanche | token | erc20 |  |
 | WETH_e | avalanche |  | `0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB` | 18 | tokens_avalanche | token | erc20 |  |
 | wrsETH | avalanche |  | `0x7bFd4CA2a6Cf3A3fDDd645D10B323031afe47FF0` | 18 | tokens_avalanche | token | erc20 |  |
+| AAVE | optimism |  | `0x76FB31fb4af56892A25e32cFC43De717950c9278` | 18 | tokens_optimism | token | erc20 |  |
+| aOptLINK | optimism |  | `0x191c10Aa4AF7C30e871E70C95dB0E4eb77237530` | 18 | aave_v3_optimism | receipt | atoken |  |
+| DAI | optimism |  | `0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1` | 18 | tokens_optimism | token | erc20 |  |
+| LINK | optimism |  | `0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6` | 18 | tokens_optimism | token | erc20 |  |
+| LUSD | optimism |  | `0xc40F949F8a4e094D1b49a23ea9241D289B7b2819` | 18 | tokens_optimism | token | erc20 |  |
+| MAI | optimism |  | `0xdFA46478F9e5EA86d57387849598dbFB2e964b02` | 18 | tokens_optimism | token | erc20 |  |
+| OP | optimism |  | `0x4200000000000000000000000000000000000042` | 18 | tokens_optimism | token | erc20 |  |
+| rETH | optimism |  | `0x9Bcef72be871e61ED4fBbc7630889beE758eb81D` | 18 | tokens_optimism | token | erc20 |  |
+| sUSD | optimism |  | `0x8c6f28f2F1A3C87F0f938b96d27520d9751ec8d9` | 18 | tokens_optimism | token | erc20 |  |
+| USDC | optimism |  | `0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85` | 6 | tokens_optimism | token | erc20 |  |
+| USDC_e | optimism |  | `0x7F5c764cBc14f9669B88837ca1490cCa17c31607` | 6 | tokens_optimism | token | erc20 |  |
+| USDT | optimism |  | `0x94b008aA00579c1307B0EF2c499aD98a8ce58e58` | 6 | tokens_optimism | token | erc20 |  |
+| WBTC | optimism |  | `0x68f180fcCe6836688e9084f035309E29Bf0A2095` | 8 | tokens_optimism | token | erc20 |  |
+| WETH | optimism |  | `0x4200000000000000000000000000000000000006` | 18 | tokens_optimism | token | erc20 |  |
+| wstETH | optimism |  | `0x1F32b1c2345538c0c6f582fCB022739c4A194Ebb` | 18 | tokens_optimism | token | erc20 |  |
+| aPlaUSDT0 | plasma |  | `0x5D72a9d9A9510Cd8cBdBA12aC62593A58930a948` | 6 | aave_v3_plasma | receipt | atoken |  |
+| GHO | plasma |  | `0xb77E872A68C62CfC0dFb02C067Ecc3DA23B4bbf3` | 18 | tokens_plasma | token | erc20 |  |
+| sUSDe | plasma |  | `0x211Cc4DD073734dA055fbF44a2b4667d5E5fE5d2` | 18 | tokens_plasma | token | erc20 |  |
+| syrupUSDT | plasma |  | `0xC4374775489CB9C56003BF2C9b12495fC64F0771` | 6 | tokens_plasma | token | erc20 |  |
+| USDe | plasma |  | `0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34` | 18 | tokens_plasma | token | erc20 |  |
+| USDT0 | plasma |  | `0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb` | 6 | tokens_plasma | token | erc20 |  |
+| weETH | plasma |  | `0xA3D68b74bF0528fdD07263c60d6488749044914b` | 18 | tokens_plasma | token | erc20 |  |
+| WETH | plasma |  | `0x9895D81bB462A195b4922ED7De0e3ACD007c32CB` | 18 | tokens_plasma | token | erc20 |  |
+| wrsETH | plasma |  | `0xe561FE05C39075312Aa9Bc6af79DdaE981461359` | 18 | tokens_plasma | token | erc20 |  |
+| wstETH | plasma |  | `0xe48D935e6C9e735463ccCf29a7F11e32bC09136E` | 18 | tokens_plasma | token | erc20 |  |
+| WXPL | plasma |  | `0x6100E367285b01F48D07953803A2d8dCA5D19873` | 18 | tokens_plasma | token | erc20 |  |
+| XAUt0 | plasma |  | `0x1B64B9025EEbb9A6239575dF9Ea4b9Ac46D4d193` | 6 | tokens_plasma | token | erc20 |  |
 
 ## Not verified (4): shown for reading, never acted on
 

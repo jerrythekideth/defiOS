@@ -15,9 +15,9 @@ non-Python agents load the static export `catalog/index.json`.
 Records are contracts with a fixed address, written in either of two files
 of a protocol folder:
 
-* `catalog/<protocol>/card.yaml` `contracts:`: the hand-written contracts the
+* `catalog/<protocol>/[<version>/]<chain>/card.yaml` `contracts:`: the hand-written contracts the
   card's actions and reads use.
-* `catalog/<protocol>/registry.yaml` (optional): the rest of the protocol's
+* `catalog/<protocol>/[<version>/]<chain>/registry.yaml` (optional): the rest of the protocol's
   addresses (markets, vaults, tokens, admin Safes …). Its only top-level key is
   `contracts:`, with the same fields as below. The engine merges it into the
   card, so card refs (`aave_v3.aWETH`), `whois`, `verify` and `export` see one

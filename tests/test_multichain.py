@@ -70,3 +70,18 @@ def test_frozen_reserves_are_exit_only():
     a = card.actions
     assert "USDC_e" in a["withdraw"]["tokens"] and "USDC_e" not in a["supply"]["tokens"]
     assert set(a["borrow"]["tokens"]) <= set(a["repay"]["tokens"])
+
+
+def test_folder_layout_is_protocol_version_chain(full):
+    """catalog/<protocol>/[<version or product>/]<chain>/[<market>/]card.yaml, chain = the card's chain_id."""
+    for proto, card in full.cards.items():
+        parts = card.path.parent.relative_to(ROOT / "catalog").parts
+        chain = CHAIN_NAMES[int(card.raw.get("chain_id") or 1)]
+        assert chain in parts[1:], f"{proto}: folder {'/'.join(parts)} must have its chain ({chain}) after the protocol"
+        assert len(parts) - 1 - parts.index(chain) <= 1, f"{proto}: at most one folder (the market) below the chain"
+
+
+def test_catalog_readme_is_up_to_date(full):
+    from defios.registry import Registry
+    assert (ROOT / "catalog" / "README.md").read_text() == Registry.from_catalog(full).catalog_md() + "\n", \
+        "run `defios registry export`"

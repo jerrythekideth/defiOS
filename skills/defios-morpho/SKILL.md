@@ -6,7 +6,7 @@ description: Use any Morpho vault (MetaMorpho v1 / v1.1, Vault V2) by its addres
 # defios Morpho: any vault, any market
 
 **Read `AGENTS.md` first.** Its rules override anything here. The cards are
-`catalog/morpho_vaults/card.yaml` (vaults) and `catalog/morpho_markets/card.yaml`
+`catalog/morpho/vaults/<chain>/card.yaml` (vaults) and `catalog/morpho/markets/<chain>/card.yaml`
 (Blue markets).
 
 ## You bring the vault or the market; defios brings the rest
